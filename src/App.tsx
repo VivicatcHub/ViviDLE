@@ -1,0 +1,265 @@
+import * as React from "react";
+import { useTranslation } from "react-i18next";
+import {
+  NavLink,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+} from "react-router-dom";
+import {
+  BarChart3,
+  Gamepad2,
+  IdCard,
+  Loader2,
+  TriangleAlert,
+} from "lucide-react";
+
+import { DatasetSwitcher } from "@/components/DatasetSwitcher";
+import { LanguageToggle } from "@/components/LanguageToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { UniverseBackdrop } from "@/components/UniverseArt";
+import { VictoryConfetti } from "@/components/VictoryConfetti";
+import {
+  DatasetProvider,
+  useDatasetContext,
+  useDatasetIndex,
+  useFallbackDatasetId,
+} from "@/data/DatasetProvider";
+import { useDatasetTheme } from "@/hooks/useDatasetTheme";
+import { GamePage } from "@/pages/GamePage";
+import { StatsPage } from "@/pages/StatsPage";
+import { VivreCardPage } from "@/pages/VivreCardPage";
+import { cn } from "@/lib/utils";
+
+const NAV = [
+  { path: "vivre-card", key: "nav.vivreCard", icon: IdCard },
+  { path: "game", key: "nav.game", icon: Gamepad2 },
+  { path: "stats", key: "nav.stats", icon: BarChart3 },
+] as const;
+
+/**
+ * Every screen lives under the universe it belongs to — `/naruto/game/classic`,
+ * `/onepiece/vivre-card`. The URL is the single source of truth for which
+ * dataset is loaded, so any link is shareable and switching universes is a
+ * plain navigation.
+ */
+export function App() {
+  return (
+    <Routes>
+      <Route path="/:datasetId/*" element={<DatasetRoutes />} />
+      {/* "/" and anything else that doesn't start with a universe. */}
+      <Route path="*" element={<DatasetRedirect />} />
+    </Routes>
+  );
+}
+
+function DatasetRoutes() {
+  const { datasetId = "" } = useParams();
+  const { datasets, loading, error } = useDatasetIndex();
+
+  // Not a known universe (or the index isn't in yet): let the redirect decide.
+  if (loading || error || !datasets.some((entry) => entry.id === datasetId)) {
+    return <DatasetRedirect />;
+  }
+
+  const home = `/${datasetId}/game/classic`;
+
+  return (
+    <DatasetProvider id={datasetId}>
+      <Shell datasetId={datasetId}>
+        <DatasetGate>
+          <Routes>
+            <Route index element={<Navigate to={home} replace />} />
+            <Route path="vivre-card" element={<VivreCardPage />} />
+            <Route path="stats" element={<StatsPage />} />
+            <Route path="game" element={<Navigate to={home} replace />} />
+            {/* Without a difficulty segment GamePage redirects to the preferred one. */}
+            <Route path="game/:mode" element={<GamePage />} />
+            <Route path="game/:mode/:difficulty" element={<GamePage />} />
+            <Route path="*" element={<Navigate to={home} replace />} />
+          </Routes>
+        </DatasetGate>
+      </Shell>
+    </DatasetProvider>
+  );
+}
+
+/**
+ * Sends a universe-less URL to the preferred universe, keeping the rest of the
+ * path: `/game/value` — an old bookmark — becomes `/naruto/game/value`.
+ */
+function DatasetRedirect() {
+  const location = useLocation();
+  const { loading, error } = useDatasetIndex();
+  const fallback = useFallbackDatasetId();
+  const { t } = useTranslation();
+
+  if (loading)
+    return (
+      <Shell>
+        <Loading />
+      </Shell>
+    );
+  if (error || !fallback) {
+    return (
+      <Shell>
+        <ErrorBox message={error ?? t("errors.noUniverse")} />
+      </Shell>
+    );
+  }
+
+  const keepsPath = /^\/(game|vivre-card|stats)(\/|$)/.test(location.pathname);
+  const rest = keepsPath ? location.pathname : "/game/classic";
+  return <Navigate to={`/${fallback}${rest}${location.search}`} replace />;
+}
+
+function Shell({
+  datasetId,
+  children,
+}: {
+  datasetId?: string;
+  children: React.ReactNode;
+}) {
+  const { datasets } = useDatasetIndex();
+  const { t } = useTranslation();
+  // The colour rides on the index entry, not the config, so the app is already
+  // in the right colour while the universe itself is still loading.
+  useDatasetTheme(
+    datasetId,
+    datasets.find((entry) => entry.id === datasetId)?.color,
+  );
+
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <UniverseBackdrop universe={datasetId} />
+      <VictoryConfetti />
+      {/* The band: the universe's colour, ViviDLE's layout. Same rows, same
+          controls, same order in every universe. */}
+      <header className="shell safe-top sticky top-0 z-40 shadow-[0_8px_24px_-16px_oklch(0.15_0.04_270/0.55)]">
+        <div className="mx-auto flex w-full max-w-4xl items-center gap-2 px-4 py-3">
+          <NavLink
+            to={datasetId ? `/${datasetId}/game` : "/"}
+            className="focus-visible:ring-ring/50 mr-auto flex items-center gap-2.5 rounded-lg focus-visible:ring-[3px] focus-visible:outline-none"
+          >
+            <span className="bg-shell-foreground text-shell flex size-8 items-center justify-center rounded-lg text-sm font-black">
+              V
+            </span>
+            <span className="flex flex-col gap-1 leading-none">
+              <span className="text-base font-extrabold tracking-tight">
+                ViviDLE
+              </span>
+              {datasetId && <DatasetName />}
+            </span>
+          </NavLink>
+          {datasetId && <DatasetSwitcher current={datasetId} />}
+          <LanguageToggle />
+          <ThemeToggle />
+        </div>
+
+        {datasetId && (
+          <nav
+            className="mx-auto flex w-full max-w-4xl gap-1 px-4 pb-2"
+            aria-label={t("nav.main")}
+          >
+            {NAV.map((item) => (
+              <NavLink
+                key={item.path}
+                to={`/${datasetId}/${item.path}`}
+                className={({ isActive }) =>
+                  cn(
+                    "flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors sm:flex-none sm:px-5",
+                    isActive
+                      ? "bg-primary text-primary-foreground border-transparent shadow-sm"
+                      : "text-muted-foreground hover:bg-accent hover:text-foreground border-transparent",
+                  )
+                }
+              >
+                <item.icon className="size-4" />
+                {t(item.key)}
+              </NavLink>
+            ))}
+          </nav>
+        )}
+      </header>
+
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-6">
+        <PageBoundary>{children}</PageBoundary>
+      </main>
+
+      <footer className="text-muted-foreground mx-auto w-full max-w-4xl px-4 pb-6 text-center text-xs">
+        {t("app.footer")}
+      </footer>
+    </div>
+  );
+}
+
+/**
+ * A page that throws takes only itself down: the band, the "V" and the
+ * navigation stay, so the visitor is still in ViviDLE and one tap from a
+ * working screen. Reset on every navigation.
+ */
+function PageBoundary({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  return (
+    <PageErrorBoundary key={location.pathname}>{children}</PageErrorBoundary>
+  );
+}
+
+class PageErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  { error: Error | null }
+> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) return <ErrorBox message={this.state.error.message} />;
+    return this.props.children;
+  }
+}
+
+/** The universe's own name, once its config has loaded. */
+function DatasetName() {
+  const { dataset } = useDatasetContext();
+  if (!dataset) return null;
+  return (
+    <span className="font-display text-[13px] leading-none opacity-85">
+      {dataset.config.name}
+    </span>
+  );
+}
+
+/** The pages assume a loaded dataset, so nothing renders until there is one. */
+function DatasetGate({ children }: { children: React.ReactNode }) {
+  const { dataset, loading, error } = useDatasetContext();
+  if (loading) return <Loading />;
+  if (error) return <ErrorBox message={error} />;
+  if (!dataset) return null;
+  return <>{children}</>;
+}
+
+function Loading() {
+  const { t } = useTranslation();
+  return (
+    <div className="text-muted-foreground flex flex-col items-center gap-3 py-24">
+      <Loader2 className="size-6 animate-spin" />
+      <p className="text-sm">{t("app.loading")}</p>
+    </div>
+  );
+}
+
+function ErrorBox({ message }: { message: string }) {
+  const { t } = useTranslation();
+  return (
+    <div className="border-destructive/40 bg-destructive/10 mx-auto flex max-w-md flex-col items-center gap-2 rounded-xl border p-6 text-center">
+      <TriangleAlert className="text-destructive size-6" />
+      <p className="font-semibold">{t("errors.dataTitle")}</p>
+      <p className="text-muted-foreground text-sm">{message}</p>
+    </div>
+  );
+}

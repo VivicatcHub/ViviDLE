@@ -1,0 +1,88 @@
+{
+  "id": "onepiece",
+  "name": "One Piece",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
+    { "key": "crew", "label": "Crew", "type": "text", "icon": "🏴‍☠️" },
+    { "key": "origin", "label": "Origin", "type": "text", "icon": "🌊" },
+    {
+      "key": "fruitType",
+      "label": "Devil Fruit",
+      "type": "text",
+      "icon": "🍎"
+    },
+    { "key": "haki", "label": "Haki", "type": "list", "icon": "💠" },
+    {
+      "key": "debutSaga",
+      "label": "Debut saga",
+      "type": "ordinal",
+      "icon": "📖",
+      "order": [
+        "East Blue",
+        "Alabasta",
+        "Sky Island",
+        "Water 7",
+        "Thriller Bark",
+        "Summit War",
+        "Fish-Man Island",
+        "Dressrosa",
+        "Whole Cake Island",
+        "Wano Country",
+        "Final Saga"
+      ]
+    },
+    {
+      "key": "bounty",
+      "label": "Bounty",
+      "type": "number",
+      "icon": "💰",
+      "unit": "M berries"
+    },
+    { "key": "age", "label": "Age", "type": "number", "icon": "🎂" },
+    { "key": "hairColor", "label": "Hair", "type": "text", "icon": "💇" },
+    { "key": "title", "label": "Title", "type": "text", "icon": "🏷️" },
+    {
+      "key": "signatureAttack",
+      "label": "Signature attack",
+      "type": "text",
+      "icon": "💥"
+    }
+  ],
+  "games": {
+    "classic": {
+      "attributes": [
+        "image",
+        "name",
+        "gender",
+        "crew",
+        "origin",
+        "fruitType",
+        "haki",
+        "debutSaga",
+        "bounty"
+      ]
+    },
+    "value": {
+      "attributes": ["title", "signatureAttack"]
+    },
+    "hidden": {
+      "levels": 6
+    },
+    "zoomed": {
+      "levels": 6
+    }
+  },
+  "portraits": {
+    "symbolKey": "crew",
+    "emblem": "flag"
+  },
+  "vivreCard": {
+    "highlight": ["crew", "origin", "fruitType", "debutSaga"],
+    "filters": ["crew", "origin", "fruitType", "gender"]
+  }
+}

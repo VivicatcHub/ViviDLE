@@ -1,0 +1,148 @@
+{
+  "id": "naruto",
+  "name": "Naruto",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
+    {
+      "key": "affiliations",
+      "label": "Affiliations",
+      "type": "list",
+      "icon": "🤝"
+    },
+    {
+      "key": "jutsus-types",
+      "label": "Jutsu Type",
+      "type": "list",
+      "icon": "🌀"
+    },
+    {
+      "key": "kekkei-genkais",
+      "label": "Kekkei Genkai",
+      "type": "list",
+      "icon": "🌀"
+    },
+    {
+      "key": "kekkei-genkais-type",
+      "label": "Kekkei Genkai Types",
+      "type": "list",
+      "icon": "🌀"
+    },
+    {
+      "key": "ninja-rank",
+      "label": "Ninja Rank",
+      "type": "ordinal",
+      "icon": "🌀",
+      "order": [
+        "Academy Student",
+        "Genin",
+        "Chūnin",
+        "Tokubetsu Jōnin",
+        "Jōnin",
+        "Anbu",
+        "Kage"
+      ]
+    },
+    {
+      "key": "occupation",
+      "label": "Occupation",
+      "icon": "🌀",
+      "type": "text"
+    },
+    {
+      "key": "nature-types",
+      "label": "Nature Types",
+      "type": "symbols",
+      "icon": "🌀",
+      "symbols": {
+        "Earth": "/data/naruto/assets/earthType.png",
+        "Fire": "/data/naruto/assets/fireType.png",
+        "Lightning": "/data/naruto/assets/lightningType.png",
+        "Water": "/data/naruto/assets/waterType.png",
+        "Wind": "/data/naruto/assets/windType.png"
+      }
+    },
+    { "key": "age", "label": "Age", "type": "number", "icon": "🌀" },
+    {
+      "key": "classifications",
+      "label": "Attributes",
+      "type": "list",
+      "icon": "🌀"
+    },
+    {
+      "key": "debut",
+      "label": "Debut Chapter",
+      "icon": "📖",
+      "type": "number"
+    },
+    { "key": "status", "label": "Status", "icon": "🌀", "type": "text" },
+    { "key": "species", "label": "Species", "icon": "🌀", "type": "text" },
+    {
+      "key": "debut-arc",
+      "label": "Debut arc",
+      "type": "ordinal",
+      "icon": "📖",
+      "order": [
+        "Prologue — Land of Waves",
+        "Chūnin Exams",
+        "Konoha Crush",
+        "Search for Tsunade",
+        "Sasuke Recovery Mission",
+        "Kakashi Gaiden",
+        "Kazekage Rescue Mission",
+        "Tenchi Bridge Reconnaissance Mission",
+        "Akatsuki Suppression Mission",
+        "Itachi Pursuit Mission",
+        "Tale of Jiraiya the Gallant",
+        "Fated Battle Between Brothers",
+        "Pain's Assault",
+        "Five Kage Summit",
+        "Fourth Shinobi World War: Countdown",
+        "Fourth Shinobi World War: Confrontation",
+        "Fourth Shinobi World War: Climax",
+        "Birth of the Ten-Tails' Jinchūriki",
+        "Kaguya Ōtsutsuki Strikes"
+      ]
+    },
+    {
+      "key": "signature-jutsu",
+      "label": "Jutsu signature",
+      "type": "image",
+      "icon": "🖼️"
+    },
+    { "key": "quote", "label": "Quote", "type": "list", "icon": "📖" }
+  ],
+  "games": {
+    "classic": {
+      "attributes": [
+        "image",
+        "name",
+        "gender",
+        "affiliations",
+        "jutsus-types",
+        "kekkei-genkais-type",
+        "nature-types",
+        "classifications",
+        "debut-arc"
+      ]
+    },
+    "value": {
+      "attributes": ["quote"]
+    },
+    "hidden": {
+      "imageKey": "signature-jutsu",
+      "levels": 6
+    },
+    "zoomed": {
+      "levels": 6
+    }
+  },
+  "vivreCard": {
+    "highlight": [],
+    "filters": ["gender"]
+  }
+}

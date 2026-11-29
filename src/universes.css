@@ -1,0 +1,277 @@
+/*
+ * Universe skins.
+ *
+ * `useDatasetTheme` puts the universe's id on <html> as `data-universe`; a
+ * skin here keys off it. A skin is a closed palette — every neutral tinted from
+ * its own world, no shared slate grey left over — plus a display face, the ink
+ * of its header band and the colour of its motif. The accent itself still
+ * comes from `index.json` through `src/lib/theme.ts`.
+ *
+ * A universe with no block here simply keeps the default palette in its own
+ * accent: new universes need no CSS to work, only to look like themselves.
+ */
+
+/* ---------------------------------------------------------------------------
+ * Naruto — chakra and fūinjutsu.
+ * Indigo night under Kurama's orange; seal ink for type; a brush display face.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="naruto"] {
+  --display-face: "Potta One", "Archivo Variable", sans-serif;
+
+  --background: oklch(0.966 0.012 286);
+  --foreground: oklch(0.22 0.055 283);
+  --card: oklch(0.993 0.004 286);
+  --card-foreground: oklch(0.22 0.055 283);
+  --popover: oklch(0.996 0.003 286);
+  --popover-foreground: oklch(0.22 0.055 283);
+  --secondary: oklch(0.928 0.022 286);
+  --secondary-foreground: oklch(0.28 0.055 283);
+  --muted: oklch(0.932 0.019 286);
+  --muted-foreground: oklch(0.47 0.05 283);
+  --accent: oklch(0.912 0.03 286);
+  --accent-foreground: oklch(0.24 0.055 283);
+  --border: oklch(0.858 0.03 286);
+  --input: oklch(0.83 0.035 286);
+
+  --shell-foreground: oklch(0.2 0.06 280);
+  --primary-foreground: var(--shell-foreground);
+  --motif: oklch(0.36 0.09 283 / 0.06);
+}
+
+:root.dark[data-universe="naruto"] {
+  --background: oklch(0.172 0.036 282);
+  --foreground: oklch(0.955 0.013 286);
+  --card: oklch(0.212 0.042 282);
+  --card-foreground: oklch(0.955 0.013 286);
+  --popover: oklch(0.232 0.045 282);
+  --popover-foreground: oklch(0.955 0.013 286);
+  --secondary: oklch(0.262 0.045 282);
+  --secondary-foreground: oklch(0.955 0.013 286);
+  --muted: oklch(0.262 0.045 282);
+  --muted-foreground: oklch(0.74 0.04 286);
+  --accent: oklch(0.298 0.055 282);
+  --accent-foreground: oklch(0.955 0.013 286);
+  --border: oklch(0.82 0.07 286 / 15%);
+  --input: oklch(0.82 0.07 286 / 20%);
+
+  --primary-foreground: var(--shell-foreground);
+  --motif: color-mix(in oklab, var(--primary) 7%, transparent);
+}
+
+:root[data-universe="naruto"] body {
+  /* Chakra light pooling under the seal, top right. */
+  background-image: radial-gradient(
+    52rem 40rem at 100% -6%,
+    color-mix(in oklab, var(--primary) 12%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * One Piece — devil fruits and Haki.
+ * The abyss a fruit user cannot swim in, Grand Line blue on the surface,
+ * armament black for the coat; a solid heavy gothic for display.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="onepiece"] {
+  --display-face: "Dela Gothic One", "Archivo Variable", sans-serif;
+
+  --background: oklch(0.97 0.013 222);
+  --foreground: oklch(0.23 0.06 247);
+  --card: oklch(0.995 0.004 222);
+  --card-foreground: oklch(0.23 0.06 247);
+  --popover: oklch(0.997 0.003 222);
+  --popover-foreground: oklch(0.23 0.06 247);
+  --secondary: oklch(0.93 0.022 226);
+  --secondary-foreground: oklch(0.29 0.06 247);
+  --muted: oklch(0.936 0.02 226);
+  --muted-foreground: oklch(0.47 0.055 242);
+  --accent: oklch(0.914 0.032 228);
+  --accent-foreground: oklch(0.25 0.06 247);
+  --border: oklch(0.862 0.032 228);
+  --input: oklch(0.835 0.036 228);
+
+  --shell-foreground: oklch(0.2 0.06 252);
+  --primary-foreground: var(--shell-foreground);
+  --motif: oklch(0.42 0.1 240 / 0.07);
+  --haki: oklch(0.17 0.016 262);
+}
+
+:root.dark[data-universe="onepiece"] {
+  --background: oklch(0.168 0.038 238);
+  --foreground: oklch(0.958 0.012 222);
+  --card: oklch(0.208 0.045 238);
+  --card-foreground: oklch(0.958 0.012 222);
+  --popover: oklch(0.228 0.048 238);
+  --popover-foreground: oklch(0.958 0.012 222);
+  --secondary: oklch(0.258 0.048 238);
+  --secondary-foreground: oklch(0.958 0.012 222);
+  --muted: oklch(0.258 0.048 238);
+  --muted-foreground: oklch(0.75 0.045 226);
+  --accent: oklch(0.295 0.058 238);
+  --accent-foreground: oklch(0.958 0.012 222);
+  --border: oklch(0.84 0.07 226 / 15%);
+  --input: oklch(0.84 0.07 226 / 20%);
+
+  --primary-foreground: var(--shell-foreground);
+  --motif: color-mix(in oklab, var(--primary) 7%, transparent);
+  --haki: oklch(0.13 0.014 262);
+}
+
+:root[data-universe="onepiece"] body {
+  /* Light falling through the surface of the sea, from the top down. */
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--primary) 11%, transparent),
+    transparent 30rem
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * The motif layer behind the page (UniverseBackdrop).
+ * ------------------------------------------------------------------------- */
+
+.universe-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  color: var(--motif);
+}
+
+/* Naruto: one monumental seal, half off the top-right corner. */
+.universe-backdrop__seal {
+  position: absolute;
+  top: calc(-0.22 * var(--seal-size));
+  right: calc(-0.26 * var(--seal-size));
+  --seal-size: min(78vmin, 46rem);
+  width: var(--seal-size);
+  height: var(--seal-size);
+}
+
+/* One Piece: curls composed along both outer margins, densest near the
+   surface and thinning with depth; the content column stays clear. */
+.universe-backdrop--surface {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 95%);
+}
+
+.universe-backdrop__strip {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: max(1.75rem, calc(50vw - 28rem - 0.5rem));
+}
+
+.universe-backdrop__strip--left {
+  left: 0;
+}
+
+.universe-backdrop__strip--right {
+  right: 0;
+}
+
+.universe-backdrop__crest {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .universe-backdrop__crest {
+    display: block;
+    position: absolute;
+    top: 6.5rem;
+    right: -12vw;
+    width: 72vw;
+    height: 72vw;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * The victory seal (UniverseSeal in the result panel) — the one signature
+ * move. Same slot, same timing in every universe; each skin performs it in
+ * its own power.
+ * ------------------------------------------------------------------------- */
+
+@keyframes seal-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes seal-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes seal-fill {
+  from {
+    fill-opacity: 0;
+  }
+}
+
+.seal-draw {
+  stroke-dasharray: 1 1;
+  animation: seal-draw 1.1s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.seal-mark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: seal-mark 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.seal-fill {
+  animation: seal-fill 0.5s ease-out backwards;
+}
+
+@keyframes haki-sheen {
+  from {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+  to {
+    transform: translateX(130%) skewX(-12deg);
+  }
+}
+
+/* The sweep across the coated fruit. The gloss itself is painted in the SVG,
+   so it stays once this has passed — and under reduced motion. */
+.haki-sheen {
+  position: absolute;
+  inset: 8% 6% 4% 6%;
+  border-radius: 50%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.haki-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 25%,
+    oklch(1 0 0 / 0.45) 50%,
+    transparent 75%
+  );
+  transform: translateX(-130%) skewX(-12deg);
+  animation: haki-sheen 1s 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seal-draw,
+  .seal-mark,
+  .seal-fill {
+    animation: none;
+  }
+
+  .haki-sheen {
+    display: none;
+  }
+}

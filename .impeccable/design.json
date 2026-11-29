@@ -1,0 +1,799 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T12:02:07+00:00",
+  "title": "Design System: ViviDLE",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Default Accent",
+        "canonical": "oklch(0.62 0.19 45)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 45)",
+          "oklch(0.26 0.079 45)",
+          "oklch(0.38 0.122 45)",
+          "oklch(0.50 0.164 45)",
+          "oklch(0.62 0.190 45)",
+          "oklch(0.74 0.150 45)",
+          "oklch(0.85 0.111 45)",
+          "oklch(0.95 0.076 45)"
+        ]
+      },
+      "primary-dark": {
+        "role": "primary",
+        "displayName": "Default Accent (dark)",
+        "canonical": "oklch(0.7 0.18 48)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 48)",
+          "oklch(0.26 0.079 48)",
+          "oklch(0.38 0.122 48)",
+          "oklch(0.50 0.164 48)",
+          "oklch(0.62 0.180 48)",
+          "oklch(0.74 0.150 48)",
+          "oklch(0.85 0.111 48)",
+          "oklch(0.95 0.076 48)"
+        ]
+      },
+      "shell": {
+        "role": "secondary",
+        "displayName": "Header Band",
+        "canonical": "oklch(0.76 0.15 48)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 48)",
+          "oklch(0.26 0.079 48)",
+          "oklch(0.38 0.122 48)",
+          "oklch(0.50 0.150 48)",
+          "oklch(0.62 0.150 48)",
+          "oklch(0.74 0.150 48)",
+          "oklch(0.85 0.111 48)",
+          "oklch(0.95 0.076 48)"
+        ]
+      },
+      "shell-ink": {
+        "role": "secondary",
+        "displayName": "Band Ink",
+        "canonical": "oklch(0.2 0.03 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 265)",
+          "oklch(0.26 0.030 265)",
+          "oklch(0.38 0.030 265)",
+          "oklch(0.50 0.030 265)",
+          "oklch(0.62 0.030 265)",
+          "oklch(0.74 0.030 265)",
+          "oklch(0.85 0.030 265)",
+          "oklch(0.95 0.030 265)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Slate Paper",
+        "canonical": "oklch(0.985 0.002 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 250)",
+          "oklch(0.26 0.002 250)",
+          "oklch(0.38 0.002 250)",
+          "oklch(0.50 0.002 250)",
+          "oklch(0.62 0.002 250)",
+          "oklch(0.74 0.002 250)",
+          "oklch(0.85 0.002 250)",
+          "oklch(0.95 0.002 250)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "oklch(0.21 0.03 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.030 265)",
+          "oklch(0.26 0.030 265)",
+          "oklch(0.38 0.030 265)",
+          "oklch(0.50 0.030 265)",
+          "oklch(0.62 0.030 265)",
+          "oklch(0.74 0.030 265)",
+          "oklch(0.85 0.030 265)",
+          "oklch(0.95 0.030 265)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "oklch(1 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.26 0.000 0)",
+          "oklch(0.38 0.000 0)",
+          "oklch(0.50 0.000 0)",
+          "oklch(0.62 0.000 0)",
+          "oklch(0.74 0.000 0)",
+          "oklch(0.85 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate Mist",
+        "canonical": "oklch(0.96 0.01 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.010 260)",
+          "oklch(0.26 0.010 260)",
+          "oklch(0.38 0.010 260)",
+          "oklch(0.50 0.010 260)",
+          "oklch(0.62 0.010 260)",
+          "oklch(0.74 0.010 260)",
+          "oklch(0.85 0.010 260)",
+          "oklch(0.95 0.010 260)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Slate Murmur",
+        "canonical": "oklch(0.55 0.02 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 265)",
+          "oklch(0.26 0.020 265)",
+          "oklch(0.38 0.020 265)",
+          "oklch(0.50 0.020 265)",
+          "oklch(0.62 0.020 265)",
+          "oklch(0.74 0.020 265)",
+          "oklch(0.85 0.020 265)",
+          "oklch(0.95 0.020 265)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Slate Rule",
+        "canonical": "oklch(0.92 0.01 260)",
+        "tonalRamp": [
+          "oklch(0.15 0.010 260)",
+          "oklch(0.26 0.010 260)",
+          "oklch(0.38 0.010 260)",
+          "oklch(0.50 0.010 260)",
+          "oklch(0.62 0.010 260)",
+          "oklch(0.74 0.010 260)",
+          "oklch(0.85 0.010 260)",
+          "oklch(0.95 0.010 260)"
+        ]
+      },
+      "background-dark": {
+        "role": "neutral",
+        "displayName": "Slate Night",
+        "canonical": "oklch(0.19 0.02 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 265)",
+          "oklch(0.26 0.020 265)",
+          "oklch(0.38 0.020 265)",
+          "oklch(0.50 0.020 265)",
+          "oklch(0.62 0.020 265)",
+          "oklch(0.74 0.020 265)",
+          "oklch(0.85 0.020 265)",
+          "oklch(0.95 0.020 265)"
+        ]
+      },
+      "card-dark": {
+        "role": "neutral",
+        "displayName": "Slate Night Card",
+        "canonical": "oklch(0.23 0.02 265)",
+        "tonalRamp": [
+          "oklch(0.15 0.020 265)",
+          "oklch(0.26 0.020 265)",
+          "oklch(0.38 0.020 265)",
+          "oklch(0.50 0.020 265)",
+          "oklch(0.62 0.020 265)",
+          "oklch(0.74 0.020 265)",
+          "oklch(0.85 0.020 265)",
+          "oklch(0.95 0.020 265)"
+        ]
+      },
+      "destructive": {
+        "role": "error",
+        "displayName": "Error Red",
+        "canonical": "oklch(0.58 0.22 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 27)",
+          "oklch(0.26 0.079 27)",
+          "oklch(0.38 0.122 27)",
+          "oklch(0.50 0.164 27)",
+          "oklch(0.62 0.193 27)",
+          "oklch(0.74 0.150 27)",
+          "oklch(0.85 0.111 27)",
+          "oklch(0.95 0.076 27)"
+        ]
+      },
+      "correct": {
+        "role": "feedback",
+        "displayName": "Correct Green",
+        "canonical": "oklch(0.62 0.16 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 150)",
+          "oklch(0.26 0.079 150)",
+          "oklch(0.38 0.122 150)",
+          "oklch(0.50 0.160 150)",
+          "oklch(0.62 0.160 150)",
+          "oklch(0.74 0.150 150)",
+          "oklch(0.85 0.111 150)",
+          "oklch(0.95 0.076 150)"
+        ]
+      },
+      "partial": {
+        "role": "feedback",
+        "displayName": "Partial Amber",
+        "canonical": "oklch(0.75 0.16 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 85)",
+          "oklch(0.26 0.079 85)",
+          "oklch(0.38 0.122 85)",
+          "oklch(0.50 0.160 85)",
+          "oklch(0.62 0.160 85)",
+          "oklch(0.74 0.150 85)",
+          "oklch(0.85 0.111 85)",
+          "oklch(0.95 0.076 85)"
+        ]
+      },
+      "wrong": {
+        "role": "feedback",
+        "displayName": "Wrong Red",
+        "canonical": "oklch(0.55 0.14 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 25)",
+          "oklch(0.26 0.079 25)",
+          "oklch(0.38 0.122 25)",
+          "oklch(0.50 0.140 25)",
+          "oklch(0.62 0.140 25)",
+          "oklch(0.74 0.140 25)",
+          "oklch(0.85 0.111 25)",
+          "oklch(0.95 0.076 25)"
+        ]
+      },
+      "correct-dark": {
+        "role": "feedback",
+        "displayName": "Correct Green (dark)",
+        "canonical": "oklch(0.58 0.15 150)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 150)",
+          "oklch(0.26 0.079 150)",
+          "oklch(0.38 0.122 150)",
+          "oklch(0.50 0.150 150)",
+          "oklch(0.62 0.150 150)",
+          "oklch(0.74 0.150 150)",
+          "oklch(0.85 0.111 150)",
+          "oklch(0.95 0.076 150)"
+        ]
+      },
+      "partial-dark": {
+        "role": "feedback",
+        "displayName": "Partial Amber (dark)",
+        "canonical": "oklch(0.7 0.15 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 85)",
+          "oklch(0.26 0.079 85)",
+          "oklch(0.38 0.122 85)",
+          "oklch(0.50 0.150 85)",
+          "oklch(0.62 0.150 85)",
+          "oklch(0.74 0.150 85)",
+          "oklch(0.85 0.111 85)",
+          "oklch(0.95 0.076 85)"
+        ]
+      },
+      "wrong-dark": {
+        "role": "feedback",
+        "displayName": "Wrong Red (dark)",
+        "canonical": "oklch(0.5 0.14 25)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 25)",
+          "oklch(0.26 0.079 25)",
+          "oklch(0.38 0.122 25)",
+          "oklch(0.50 0.140 25)",
+          "oklch(0.62 0.140 25)",
+          "oklch(0.74 0.140 25)",
+          "oklch(0.85 0.111 25)",
+          "oklch(0.95 0.076 25)"
+        ]
+      },
+      "feedback-foreground": {
+        "role": "feedback",
+        "displayName": "Feedback White",
+        "canonical": "oklch(0.99 0 0)",
+        "tonalRamp": [
+          "oklch(0.15 0.000 0)",
+          "oklch(0.26 0.000 0)",
+          "oklch(0.38 0.000 0)",
+          "oklch(0.50 0.000 0)",
+          "oklch(0.62 0.000 0)",
+          "oklch(0.74 0.000 0)",
+          "oklch(0.85 0.000 0)",
+          "oklch(0.95 0.000 0)"
+        ]
+      },
+      "naruto-chakra": {
+        "role": "primary",
+        "displayName": "Kurama Chakra Orange",
+        "canonical": "oklch(0.62 0.187 47.6)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 47.6)",
+          "oklch(0.26 0.079 47.6)",
+          "oklch(0.38 0.122 47.6)",
+          "oklch(0.50 0.164 47.6)",
+          "oklch(0.62 0.187 47.6)",
+          "oklch(0.74 0.150 47.6)",
+          "oklch(0.85 0.111 47.6)",
+          "oklch(0.95 0.076 47.6)"
+        ]
+      },
+      "naruto-chakra-band": {
+        "role": "secondary",
+        "displayName": "Chakra Band",
+        "canonical": "oklch(0.76 0.16 47.6)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 47.6)",
+          "oklch(0.26 0.079 47.6)",
+          "oklch(0.38 0.122 47.6)",
+          "oklch(0.50 0.160 47.6)",
+          "oklch(0.62 0.160 47.6)",
+          "oklch(0.74 0.150 47.6)",
+          "oklch(0.85 0.111 47.6)",
+          "oklch(0.95 0.076 47.6)"
+        ]
+      },
+      "naruto-seal-ink": {
+        "role": "secondary",
+        "displayName": "Seal Ink",
+        "canonical": "oklch(0.2 0.06 280)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 280)",
+          "oklch(0.26 0.060 280)",
+          "oklch(0.38 0.060 280)",
+          "oklch(0.50 0.060 280)",
+          "oklch(0.62 0.060 280)",
+          "oklch(0.74 0.060 280)",
+          "oklch(0.85 0.060 280)",
+          "oklch(0.95 0.060 280)"
+        ]
+      },
+      "naruto-dusk-paper": {
+        "role": "neutral",
+        "displayName": "Dusk Paper",
+        "canonical": "oklch(0.966 0.012 286)",
+        "tonalRamp": [
+          "oklch(0.15 0.012 286)",
+          "oklch(0.26 0.012 286)",
+          "oklch(0.38 0.012 286)",
+          "oklch(0.50 0.012 286)",
+          "oklch(0.62 0.012 286)",
+          "oklch(0.74 0.012 286)",
+          "oklch(0.85 0.012 286)",
+          "oklch(0.95 0.012 286)"
+        ]
+      },
+      "naruto-indigo-ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "oklch(0.22 0.055 283)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 283)",
+          "oklch(0.26 0.055 283)",
+          "oklch(0.38 0.055 283)",
+          "oklch(0.50 0.055 283)",
+          "oklch(0.62 0.055 283)",
+          "oklch(0.74 0.055 283)",
+          "oklch(0.85 0.055 283)",
+          "oklch(0.95 0.055 283)"
+        ]
+      },
+      "naruto-indigo-night": {
+        "role": "neutral",
+        "displayName": "Indigo Night",
+        "canonical": "oklch(0.172 0.036 282)",
+        "tonalRamp": [
+          "oklch(0.15 0.036 282)",
+          "oklch(0.26 0.036 282)",
+          "oklch(0.38 0.036 282)",
+          "oklch(0.50 0.036 282)",
+          "oklch(0.62 0.036 282)",
+          "oklch(0.74 0.036 282)",
+          "oklch(0.85 0.036 282)",
+          "oklch(0.95 0.036 282)"
+        ]
+      },
+      "naruto-night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "oklch(0.212 0.042 282)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 282)",
+          "oklch(0.26 0.042 282)",
+          "oklch(0.38 0.042 282)",
+          "oklch(0.50 0.042 282)",
+          "oklch(0.62 0.042 282)",
+          "oklch(0.74 0.042 282)",
+          "oklch(0.85 0.042 282)",
+          "oklch(0.95 0.042 282)"
+        ]
+      },
+      "onepiece-grand-line": {
+        "role": "primary",
+        "displayName": "Grand Line Blue",
+        "canonical": "oklch(0.62 0.148 237.3)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 237.3)",
+          "oklch(0.26 0.079 237.3)",
+          "oklch(0.38 0.122 237.3)",
+          "oklch(0.50 0.148 237.3)",
+          "oklch(0.62 0.148 237.3)",
+          "oklch(0.74 0.148 237.3)",
+          "oklch(0.85 0.111 237.3)",
+          "oklch(0.95 0.076 237.3)"
+        ]
+      },
+      "onepiece-grand-line-band": {
+        "role": "secondary",
+        "displayName": "Grand Line Band",
+        "canonical": "oklch(0.76 0.148 237.3)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 237.3)",
+          "oklch(0.26 0.079 237.3)",
+          "oklch(0.38 0.122 237.3)",
+          "oklch(0.50 0.148 237.3)",
+          "oklch(0.62 0.148 237.3)",
+          "oklch(0.74 0.148 237.3)",
+          "oklch(0.85 0.111 237.3)",
+          "oklch(0.95 0.076 237.3)"
+        ]
+      },
+      "onepiece-deep-ink": {
+        "role": "secondary",
+        "displayName": "Deep-Sea Ink",
+        "canonical": "oklch(0.2 0.06 252)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 252)",
+          "oklch(0.26 0.060 252)",
+          "oklch(0.38 0.060 252)",
+          "oklch(0.50 0.060 252)",
+          "oklch(0.62 0.060 252)",
+          "oklch(0.74 0.060 252)",
+          "oklch(0.85 0.060 252)",
+          "oklch(0.95 0.060 252)"
+        ]
+      },
+      "onepiece-sea-foam": {
+        "role": "neutral",
+        "displayName": "Sea Foam",
+        "canonical": "oklch(0.97 0.013 222)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 222)",
+          "oklch(0.26 0.013 222)",
+          "oklch(0.38 0.013 222)",
+          "oklch(0.50 0.013 222)",
+          "oklch(0.62 0.013 222)",
+          "oklch(0.74 0.013 222)",
+          "oklch(0.85 0.013 222)",
+          "oklch(0.95 0.013 222)"
+        ]
+      },
+      "onepiece-navy-ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "oklch(0.23 0.06 247)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 247)",
+          "oklch(0.26 0.060 247)",
+          "oklch(0.38 0.060 247)",
+          "oklch(0.50 0.060 247)",
+          "oklch(0.62 0.060 247)",
+          "oklch(0.74 0.060 247)",
+          "oklch(0.85 0.060 247)",
+          "oklch(0.95 0.060 247)"
+        ]
+      },
+      "onepiece-abyss": {
+        "role": "neutral",
+        "displayName": "Abyss",
+        "canonical": "oklch(0.168 0.038 238)",
+        "tonalRamp": [
+          "oklch(0.15 0.038 238)",
+          "oklch(0.26 0.038 238)",
+          "oklch(0.38 0.038 238)",
+          "oklch(0.50 0.038 238)",
+          "oklch(0.62 0.038 238)",
+          "oklch(0.74 0.038 238)",
+          "oklch(0.85 0.038 238)",
+          "oklch(0.95 0.038 238)"
+        ]
+      },
+      "onepiece-abyss-card": {
+        "role": "neutral",
+        "displayName": "Abyss Card",
+        "canonical": "oklch(0.208 0.045 238)",
+        "tonalRamp": [
+          "oklch(0.15 0.040 238)",
+          "oklch(0.26 0.045 238)",
+          "oklch(0.38 0.045 238)",
+          "oklch(0.50 0.045 238)",
+          "oklch(0.62 0.045 238)",
+          "oklch(0.74 0.045 238)",
+          "oklch(0.85 0.045 238)",
+          "oklch(0.95 0.045 238)"
+        ]
+      },
+      "onepiece-armament": {
+        "role": "tertiary",
+        "displayName": "Armament Black",
+        "canonical": "oklch(0.17 0.016 262)",
+        "tonalRamp": [
+          "oklch(0.15 0.016 262)",
+          "oklch(0.26 0.016 262)",
+          "oklch(0.38 0.016 262)",
+          "oklch(0.50 0.016 262)",
+          "oklch(0.62 0.016 262)",
+          "oklch(0.74 0.016 262)",
+          "oklch(0.85 0.016 262)",
+          "oklch(0.95 0.016 262)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (default)",
+        "purpose": "Page and game titles, the won line; swapped by a skin via --display-face."
+      },
+      "display-naruto": {
+        "displayName": "Potta One",
+        "purpose": "Naruto's brush display face, lent by the skin."
+      },
+      "display-onepiece": {
+        "displayName": "Dela Gothic One",
+        "purpose": "One Piece's heavy gothic display face, lent by the skin."
+      },
+      "clue": {
+        "displayName": "Clue",
+        "purpose": "The quoted value in the Value game."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Stats section headings."
+      },
+      "universe-name": {
+        "displayName": "Universe Name",
+        "purpose": "Under the wordmark in the band."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "ViviDLE, identical in every universe."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Answer name, ladder labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, hints, captions."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Buttons, tabs, nav."
+      },
+      "label": {
+        "displayName": "Data Label",
+        "purpose": "Uppercase labels for values: stat tiles, facts, grid headers. Never an eyebrow over a heading."
+      },
+      "cell": {
+        "displayName": "Cell",
+        "purpose": "Feedback grid cells, condensed via the width axis."
+      },
+      "numeral-hero": {
+        "displayName": "Hero Numeral",
+        "purpose": "Win rate; Archivo widened, tabular."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Inline stats, tiles; always Archivo, tabular."
+      }
+    },
+    "shadows": [
+      {
+        "name": "resting",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Cards, tab bar, ladder steps, buttons, inputs."
+      },
+      {
+        "name": "band",
+        "value": "0 8px 24px -16px oklch(0.15 0.04 270 / 0.55)",
+        "purpose": "Sticky header band over scrolling content."
+      },
+      {
+        "name": "lifted",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "ImageGame portrait frame; Vivre Card tile on hover with a 2px lift."
+      },
+      {
+        "name": "floating",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Search suggestion popover (shadow-xl); dialogs use shadow-2xl."
+      }
+    ],
+    "motion": [
+      {
+        "name": "cell-reveal",
+        "value": "0.45s ease-out, 110ms stagger per column",
+        "purpose": "Newest guess row flips in."
+      },
+      {
+        "name": "pop-in",
+        "value": "0.3s ease-out, translateY(8px) scale(0.98) → none",
+        "purpose": "Result panel, guess rows, popovers."
+      },
+      {
+        "name": "ease-seal",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Victory seal draw/mark and haki sheen."
+      },
+      {
+        "name": "seal-draw",
+        "value": "1.1s ease-seal, stroke-dashoffset 1 → 0",
+        "purpose": "Naruto rings / One Piece curls draw on."
+      },
+      {
+        "name": "seal-mark",
+        "value": "0.4s ease-seal, scale 0.4 → 1 with fade",
+        "purpose": "Naruto trigrams stamp in."
+      },
+      {
+        "name": "seal-fill",
+        "value": "0.5s ease-out, fill-opacity 0 → 1",
+        "purpose": "Armament Black coats the devil fruit."
+      },
+      {
+        "name": "haki-sheen",
+        "value": "1s ease-seal, 0.6s delay, one sweep",
+        "purpose": "Gloss sweep across the coated fruit; hidden under reduced motion."
+      },
+      {
+        "name": "confetti",
+        "value": "var(--confetti-duration, 3s) cubic-bezier(0.2, 0.6, 0.5, 1)",
+        "purpose": "Win confetti; never cued under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Header Band",
+      "kind": "nav",
+      "refersTo": "shell-band",
+      "description": "Sticky band in the universe colour; tokens inside are re-pointed to band + ink so ordinary controls repaint themselves.",
+      "html": "<header class=\"ds-shell\"><div class=\"ds-shell-row\"><span class=\"ds-shell-v\">V</span><span class=\"ds-shell-brand\"><span class=\"ds-shell-word\">ViviDLE</span><span class=\"ds-shell-uni\">Naruto</span></span></div><nav class=\"ds-shell-nav\"><a href=\"#\">Vivre Card</a><a href=\"#\" class=\"is-active\">Jeu</a><a href=\"#\">Stats</a></nav></header>",
+      "css": ".ds-shell{background:var(--shell,oklch(0.76 0.16 47.6));color:var(--shell-foreground,oklch(0.2 0.06 280));padding:12px 16px 8px;box-shadow:0 8px 24px -16px oklch(0.15 0.04 270/0.55);font-family:'Archivo Variable',sans-serif}.ds-shell-row{display:flex;align-items:center;gap:10px}.ds-shell-v{display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:12px;background:var(--shell-foreground,oklch(0.2 0.06 280));color:var(--shell,oklch(0.76 0.16 47.6));font-weight:900;font-size:14px}.ds-shell-brand{display:flex;flex-direction:column;gap:4px;line-height:1}.ds-shell-word{font-weight:800;font-size:16px;letter-spacing:-0.025em}.ds-shell-uni{font-family:var(--display-face,'Potta One'),sans-serif;font-size:13px;opacity:.85}.ds-shell-nav{display:flex;gap:4px;margin-top:12px}.ds-shell-nav a{padding:8px 20px;border-radius:12px;font-size:14px;font-weight:500;color:color-mix(in oklab,var(--shell-foreground,oklch(0.2 0.06 280)) 76%,var(--shell,oklch(0.76 0.16 47.6)));text-decoration:none;transition:background .15s,color .15s}.ds-shell-nav a:hover{background:color-mix(in oklab,var(--shell-foreground,oklch(0.2 0.06 280)) 12%,var(--shell,oklch(0.76 0.16 47.6)));color:var(--shell-foreground,oklch(0.2 0.06 280))}.ds-shell-nav a.is-active{background:var(--shell-foreground,oklch(0.2 0.06 280));color:var(--shell,oklch(0.76 0.16 47.6))}.ds-shell-nav a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--shell-foreground,oklch(0.2 0.06 280)) 50%,transparent)}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Accent fill; ink text in skinned universes. Share, Propose.",
+      "html": "<button class=\"ds-btn-primary\">Partager le résultat</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:36px;padding:8px 16px;border:0;border-radius:10px;background:var(--primary,oklch(0.62 0.187 47.6));color:var(--primary-foreground,oklch(0.2 0.06 280));font:500 14px/1.43 'Archivo Variable',sans-serif;box-shadow:0 1px 3px rgb(0 0 0/.1);cursor:pointer;transition:all .15s}.ds-btn-primary:hover{background:color-mix(in oklab,var(--primary,oklch(0.62 0.187 47.6)) 90%,transparent)}.ds-btn-primary:active{transform:scale(.98)}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,oklch(0.62 0.187 65.6)) 50%,transparent)}.ds-btn-primary:disabled{opacity:.5;pointer-events:none}"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Card fill with 1px rule; secondary actions.",
+      "html": "<button class=\"ds-btn-outline\">Voir la Vivre Card</button>",
+      "css": ".ds-btn-outline{display:inline-flex;align-items:center;height:36px;padding:8px 16px;border:1px solid var(--border,oklch(0.858 0.03 286));border-radius:10px;background:var(--card,oklch(0.993 0.004 286));color:var(--foreground,oklch(0.22 0.055 283));font:500 14px/1.43 'Archivo Variable',sans-serif;box-shadow:0 1px 3px rgb(0 0 0/.1);cursor:pointer;transition:all .15s}.ds-btn-outline:hover{background:var(--accent,oklch(0.912 0.03 286))}.ds-btn-outline:active{transform:scale(.98)}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,oklch(0.62 0.187 65.6)) 50%,transparent)}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "The primary action on every game screen.",
+      "html": "<input class=\"ds-input-search\" placeholder=\"Tapez un nom de personnage…\" />",
+      "css": ".ds-input-search{width:100%;height:44px;padding:8px 12px;border:1px solid var(--input,oklch(0.83 0.035 286));border-radius:12px;background:var(--card,oklch(0.993 0.004 286));color:var(--foreground,oklch(0.22 0.055 283));font:400 16px 'Archivo Variable',sans-serif;box-shadow:0 1px 3px rgb(0 0 0/.1);caret-color:var(--primary,oklch(0.62 0.187 47.6));transition:border-color .15s,box-shadow .15s}.ds-input-search::placeholder{color:var(--muted-foreground,oklch(0.47 0.05 283))}.ds-input-search:focus-visible{outline:none;border-color:var(--ring,oklch(0.62 0.187 65.6));box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,oklch(0.62 0.187 65.6)) 40%,transparent)}"
+    },
+    {
+      "name": "Game Tabs",
+      "kind": "nav",
+      "refersTo": "game-tab-active",
+      "description": "Four-game tab bar: opaque card strip, accent-filled active tab.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\" class=\"is-active\">Personnage</a><a href=\"#\">Valeur</a><a href=\"#\">Flou</a><a href=\"#\">Zoom</a></nav>",
+      "css": ".ds-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border:1px solid var(--border,oklch(0.858 0.03 286));border-radius:16px;background:var(--card,oklch(0.993 0.004 286));box-shadow:0 1px 3px rgb(0 0 0/.1);font-family:'Archivo Variable',sans-serif}.ds-tabs a{display:flex;justify-content:center;padding:8px 12px;border-radius:12px;font-size:14px;font-weight:500;color:var(--muted-foreground,oklch(0.47 0.05 283));text-decoration:none;transition:background .15s,color .15s}.ds-tabs a:hover{background:var(--accent,oklch(0.912 0.03 286));color:var(--accent-foreground,oklch(0.24 0.055 283))}.ds-tabs a.is-active{background:var(--primary,oklch(0.62 0.187 47.6));color:var(--primary-foreground,oklch(0.2 0.06 280));box-shadow:0 1px 3px rgb(0 0 0/.1)}.ds-tabs a:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,oklch(0.62 0.187 65.6)) 50%,transparent)}"
+    },
+    {
+      "name": "Difficulty Ladder",
+      "kind": "custom",
+      "refersTo": "ladder-step-open",
+      "description": "One state vocabulary in every universe: open, current, done, locked.",
+      "html": "<nav class=\"ds-ladder\"><a href=\"#\" class=\"ds-step is-current\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 6 9 17l-5-5\"/></svg><b>Facile</b><small>24 personnages</small></a><div class=\"ds-step is-locked\" aria-disabled=\"true\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg><b>Difficile</b><small>Terminez Facile</small></div></nav>",
+      "css": ".ds-ladder{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-family:'Archivo Variable',sans-serif}.ds-step{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:1px solid var(--border,oklch(0.858 0.03 286));border-radius:16px;background:var(--card,oklch(0.993 0.004 286));color:var(--muted-foreground,oklch(0.47 0.05 283));box-shadow:0 1px 3px rgb(0 0 0/.1);text-decoration:none;transition:background .15s,color .15s}.ds-step b{font-size:14px;font-weight:600}.ds-step small{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}.ds-step:hover{background:var(--accent,oklch(0.912 0.03 286));color:var(--foreground,oklch(0.22 0.055 283))}.ds-step.is-current{border-color:var(--primary,oklch(0.62 0.187 47.6));background:color-mix(in oklab,var(--primary,oklch(0.62 0.187 47.6)) 15%,var(--card,oklch(0.993 0.004 286)));color:var(--foreground,oklch(0.22 0.055 283))}.ds-step.is-locked{background:var(--muted,oklch(0.932 0.019 286));border-style:dashed;box-shadow:none;cursor:not-allowed}.ds-step:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,oklch(0.62 0.187 65.6)) 50%,transparent)}"
+    },
+    {
+      "name": "Feedback Cells",
+      "kind": "custom",
+      "refersTo": "cell-correct",
+      "description": "Identical in every universe; condensed Archivo, chevron hints, never colour alone.",
+      "html": "<div class=\"ds-cells\"><div class=\"ds-cell ds-correct\" title=\"Konoha: correct\">Konoha</div><div class=\"ds-cell ds-partial\" title=\"Partial\">Ninjutsu, Taijutsu</div><div class=\"ds-cell ds-wrong\" title=\"Higher\">Prologue<svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m18 15-6-6-6 6\"/></svg></div></div>",
+      "css": ".ds-cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:300px}.ds-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:80px;padding:4px;border-radius:12px;color:oklch(0.99 0 0);font:600 12px/1.25 'Archivo Variable',sans-serif;font-stretch:86%;text-align:center;animation:ds-reveal .45s ease-out backwards}.ds-correct{background:oklch(0.62 0.16 150)}.ds-partial{background:oklch(0.75 0.16 85)}.ds-wrong{background:oklch(0.55 0.14 25)}.ds-cell:nth-child(2){animation-delay:110ms}.ds-cell:nth-child(3){animation-delay:220ms}@keyframes ds-reveal{0%{opacity:0;transform:rotateX(-90deg) scale(.9)}60%{opacity:1;transform:rotateX(10deg) scale(1.02)}100%{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ds-cell{animation:none}}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Opaque card with 1px rule and resting shadow; result panel shape.",
+      "html": "<div class=\"ds-card\"><p class=\"ds-card-title\">Trouvé !</p><p class=\"ds-card-body\">Résolu en 1 essai.</p><dl class=\"ds-card-stats\"><div><dd>12</dd><dt>Série · Facile</dt></div><div><dd>30</dd><dt>Meilleure série</dt></div></dl></div>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:8px;padding:20px;border:1px solid var(--border,oklch(0.858 0.03 286));border-radius:16px;background:var(--card,oklch(0.993 0.004 286));color:var(--card-foreground,oklch(0.22 0.055 283));box-shadow:0 1px 3px rgb(0 0 0/.1);font-family:'Archivo Variable',sans-serif}.ds-card-title{margin:0;font-family:var(--display-face,'Potta One'),sans-serif;font-size:24px;line-height:1.25}.ds-card-body{margin:0;font-size:14px;color:var(--muted-foreground,oklch(0.47 0.05 283))}.ds-card-stats{display:flex;gap:24px;margin:0;padding:12px 0;border-top:1px solid var(--border,oklch(0.858 0.03 286));border-bottom:1px solid var(--border,oklch(0.858 0.03 286))}.ds-card-stats div{display:flex;align-items:baseline;gap:6px}.ds-card-stats dd{order:-1;margin:0;font-size:18px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.ds-card-stats dt{font-size:14px;color:var(--muted-foreground,oklch(0.47 0.05 283))}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Skeleton, Many Skins",
+    "overview": "ViviDLE is one game wearing many series. The skeleton is shared and fixed: Archivo for every working word, one 12px radius family, one 1px rule, a 56rem column, the same header band, the same tab bar, the same difficulty ladder, the same feedback grid in the same places. A universe's skin sits on top of that skeleton. Each series is dressed by its power system: Naruto by chakra and fūinjutsu, One Piece by devil fruits and Haki. The skin colours the band, tints every neutral from its own world, lends a display face, puts a faint motif behind the page and plays the victory seal. Recognising the series takes a glance, and nothing has moved.\n\nThe look is dense and calm. Surfaces are opaque, tinted cards with a 1px border and a whisper of shadow. Colour is spent in three places: the accent band at the top, the green/amber/red feedback cells, and the portraits, which stay the most saturated thing on the screen. The motif is drawn at 6-7% ink behind content and never over it. Motion is short and functional (cells flip in, panels pop in). The one exception is the victory seal, which is the system's single signature move.\n\nA universe with no skin still works. It keeps the default slate palette, retinted to the hue of the `color` in its `index.json`, and gets a plain ring for its seal. Skinning is additive: a block in `universes.css` and three art slots in `UniverseArt.tsx`. Every motif and seal is drawn in code; no official series logo or artwork is used as decoration (whether logos may ever appear is still open in PRODUCT.md).",
+    "keyCharacteristics": [
+      "One shared skeleton. Skins retint tokens, swap the display face and lend a motif, nothing more.",
+      "Closed palettes: every neutral in a skin is tinted from that world, with no shared slate grey left behind.",
+      "The header band is the universe's colour, with ViviDLE's \"V\" and wordmark always on it.",
+      "Feedback colours are the same in every universe.",
+      "Display faces are for headings, the universe name and clue text. Numbers are always Archivo.",
+      "Flat, opaque cards with tonal layering and small ambient shadows. No glass and no decorative blur."
+    ],
+    "rules": [
+      {
+        "name": "The Closed Palette Rule",
+        "body": "A skin tints every neutral from its own world: background, card, popover, secondary, muted, accent, border and input. If a skin leaves one default slate grey behind, it is not finished.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sacred Feedback Rule",
+        "body": "`--correct`, `--partial`, `--wrong` and `--feedback-foreground` are defined once in `index.css` and are identical in every universe. A skin block must never declare them. Universe accents must keep their hue clear of the feedback hues (150, 85, 25); `test/datasets.test.ts` checks this.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hue-Only Accent Rule",
+        "body": "A universe contributes a hue, not a colour. `theme.ts` fixes the lightness and chroma per theme, so any `index.json` colour lands at a legible, consistent strength.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Are Archivo Rule",
+        "body": "Display faces are for headings, the universe name and clue text. They are never used for numbers. Every count, streak, percentage, timer and ladder total is Archivo with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Axis Rule",
+        "body": "Density is handled with Archivo's width axis, not with smaller sizes. Cells condense (86–88%) and hero numerals widen (110%).",
+        "section": "typography"
+      },
+      {
+        "name": "The Fixed Positions Rule",
+        "body": "A skin may never change radius, spacing, layout, control positions or the order of things. A player who knows one universe already knows where everything is in the next.",
+        "section": "layout"
+      },
+      {
+        "name": "The Opaque Card Rule",
+        "body": "Cards are opaque. Glass panels and decorative blur are not used. The motif shows around the content and never through it. (The Blurred game's portrait blur is gameplay, not decoration.)",
+        "section": "elevation"
+      },
+      {
+        "name": "The Behind-Not-Over Rule",
+        "body": "The motif sits behind content at ≤7% ink and never competes with a portrait.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** skin a universe by adding a `:root[data-universe=\"id\"]` block (and its `.dark` variant) to `universes.css` that retints every neutral, sets `--display-face`, `--shell-foreground`, `--primary-foreground` and `--motif`, plus its three slots (Mark, Backdrop, Seal) in `UniverseArt.tsx`.",
+      "**Do** let a new universe ship with no CSS. It keeps the default palette in its `index.json` hue and the plain seal.",
+      "**Do** use `font-display` only for headings, the universe name and clue text.",
+      "**Do** set every number in Archivo with tabular figures. Widen hero numerals to 110% and condense cells to 86–88%.",
+      "**Do** keep cards opaque with a 1px border and `shadow-sm`.",
+      "**Do** theme the small things: selection at 32% accent, caret and `accent-color` in the accent, scrollbars from `--foreground` at 22%.",
+      "**Do** give every animation a `prefers-reduced-motion` exit that leaves the final state visible."
+    ],
+    "donts": [
+      "**Don't** change radius, spacing, layout, control positions or the order of things in a skin.",
+      "**Don't** declare `--correct`, `--partial`, `--wrong` or `--feedback-foreground` in a skin, or pick an accent hue near them.",
+      "**Don't** set numbers, counts or timers in Potta One, Dela Gothic One or any display face.",
+      "**Don't** use decorative blur, glass or translucent cards. The motif goes behind content, never over it or through it.",
+      "**Don't** leave a default slate neutral inside a skin.",
+      "**Don't** hide ViviDLE: the \"V\" tile and wordmark stay on the band in every universe."
+    ]
+  }
+}

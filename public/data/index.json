@@ -1,0 +1,15 @@
+{
+  "default": "naruto",
+  "datasets": [
+    {
+      "id": "naruto",
+      "name": "Naruto",
+      "color": "#f97316"
+    },
+    {
+      "id": "onepiece",
+      "name": "One Piece",
+      "color": "#0ea5e9"
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+/*
+ * The drawn half of a universe skin (the tokens live in universes.css).
+ *
+ * Every universe gets the same three slots — a mark beside its name, a motif
+ * behind the page and an emblem around the answer in the result panel — and
+ * fills them from its own power system: Naruto with a fūinjutsu seal, One
+ * Piece with a devil fruit and the black coat of armament Haki. A universe
+ * with no art here falls back to plain defaults, so adding one stays
+ * data-only.
+ */
+
+type Point = [number, number];
+
+const rad = (deg: number) => (deg * Math.PI) / 180;
+const fmt = (n: number) => Number(n.toFixed(2));
+
+function toPath(points: Point[]): string {
+  return points
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${fmt(x)} ${fmt(y)}`)
+    .join(" ");
+}
+
+/** Archimedean spiral from `r0` to `r1` over `turns`, sampled every `step`°. */
+function spiral(
+  cx: number,
+  cy: number,
+  r0: number,
+  r1: number,
+  turns: number,
+  start = 0,
+  direction = 1,
+  step = 5,
+): Point[] {
+  const count = Math.round((turns * 360) / step);
+  return Array.from({ length: count + 1 }, (_, i) => {
+    const t = i / count;
+    const angle = rad(start + direction * i * step);
+    const r = r0 + (r1 - r0) * t;
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  });
+}
+
+/* ------------------------------------------------------------------------ */
+/* Naruto — the seal                                                        */
+/* ------------------------------------------------------------------------ */
+
+/** The eight trigrams, outer bar first: ☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷. 1 = unbroken. */
+const TRIGRAMS = [
+  [1, 1, 1],
+  [0, 1, 1],
+  [1, 0, 1],
+  [0, 0, 1],
+  [1, 1, 0],
+  [0, 1, 0],
+  [1, 0, 0],
+  [0, 0, 0],
+];
+
+/** Each trigram's bars as tangential segments around (cx, cy). */
+function trigrams(cx: number, cy: number, outer: number, pitch: number) {
+  return TRIGRAMS.map((bits, index) => {
+    const angle = rad(-90 + index * 45);
+    const [cos, sin] = [Math.cos(angle), Math.sin(angle)];
+    const half = pitch * 1.1;
+    const gap = pitch * 0.3;
+    return bits
+      .flatMap((bit, row) => {
+        const r = outer - row * pitch;
+        const [x, y] = [cx + r * cos, cy + r * sin];
+        const at = (s: number): Point => [x - sin * s, y + cos * s];
+        const spans: [number, number][] = bit
+          ? [[-half, half]]
+          : [
+              [-half, -gap],
+              [gap, half],
+            ];
+        return spans.map(([a, b]) => toPath([at(a), at(b)]));
+      })
+      .join(" ");
+  });
+}
+
+/** Ink dots between the trigrams, like the beats of a sealing formula. */
+function beats(cx: number, cy: number, r: number): Point[] {
+  return Array.from({ length: 8 }, (_, index): Point => {
+    const angle = rad(-90 + 22.5 + index * 45);
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  });
+}
+
+const SEAL_SPIRAL = toPath(spiral(100, 100, 2, 42, 3.25, -90));
+const SEAL_TRIGRAMS = trigrams(100, 100, 84, 9);
+const SEAL_DOTS = beats(100, 100, 75);
+const MARK_SPIRAL = toPath(spiral(100, 100, 4, 50, 2.5, -90, 1, 8));
+
+/** The full seal, at hairline weight: the watermark behind the page. */
+function NarutoSeal({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d={SEAL_SPIRAL} strokeWidth={3.5} strokeLinecap="round" />
+      <circle cx={100} cy={100} r={54} strokeWidth={1.75} />
+      <circle cx={100} cy={100} r={95} strokeWidth={1.75} />
+      {SEAL_TRIGRAMS.map((d, index) => (
+        <path key={index} d={d} strokeWidth={2.25} />
+      ))}
+      {SEAL_DOTS.map(([cx, cy], index) => (
+        <circle
+          key={index}
+          cx={fmt(cx)}
+          cy={fmt(cy)}
+          r={1.3}
+          fill="currentColor"
+          stroke="none"
+        />
+      ))}
+    </svg>
+  );
+}
+
+function NarutoMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d={MARK_SPIRAL} strokeWidth={16} strokeLinecap="round" />
+      <circle cx={100} cy={100} r={86} strokeWidth={14} />
+    </svg>
+  );
+}
+
+/*
+ * The emblems share one frame: a 200-unit square whose centre (100, 104)
+ * holds the answer's portrait, a circle of radius 46. Both universes draw
+ * around that same hole, so the moment is staged identically.
+ */
+const CX = 100;
+const CY = 104;
+
+const FRAME_TRIGRAMS = trigrams(CX, CY, 86, 8.5);
+const FRAME_DOTS = beats(CX, CY, 77.5);
+
+/** The seal closing over the answer: rings draw, then the trigrams land. */
+function NarutoFrame({ sealed }: { sealed: boolean }) {
+  const draw = sealed ? "seal-draw" : undefined;
+  const mark = sealed ? "seal-mark" : undefined;
+  const delay = (ms: number) =>
+    sealed ? { animationDelay: `${ms}ms` } : undefined;
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <circle cx={CX} cy={CY} r={95} fill="currentColor" fillOpacity={0.08} stroke="none" />
+      <circle cx={CX} cy={CY} r={53} strokeWidth={3.5} pathLength={1} className={draw} />
+      <circle
+        cx={CX}
+        cy={CY}
+        r={60}
+        strokeWidth={1.5}
+        pathLength={1}
+        className={draw}
+        style={delay(120)}
+      />
+      <circle
+        cx={CX}
+        cy={CY}
+        r={95}
+        strokeWidth={3}
+        pathLength={1}
+        className={draw}
+        style={delay(260)}
+      />
+      {FRAME_TRIGRAMS.map((d, index) => (
+        <path
+          key={index}
+          d={d}
+          strokeWidth={4}
+          className={mark}
+          style={delay(380 + index * 55)}
+        />
+      ))}
+      {FRAME_DOTS.map(([cx, cy], index) => (
+        <circle
+          key={index}
+          cx={fmt(cx)}
+          cy={fmt(cy)}
+          r={2.4}
+          fill="currentColor"
+          stroke="none"
+          className={mark}
+          style={delay(410 + index * 55)}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* One Piece — the devil fruit                                              */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * One swirl of a devil fruit's skin: a tight coil whose last quarter turn
+ * hooks back in on itself, closed rather than trailing off.
+ */
+function curl(
+  cx: number,
+  cy: number,
+  size: number,
+  rotation: number,
+  direction = 1,
+): string {
+  const coil = spiral(0, 0, size * 0.06, size, 2.2, 0, direction, 10);
+  const last = 2.2 * 360;
+  const hook: Point[] = Array.from({ length: 9 }, (_, i) => {
+    const t = (i + 1) / 9;
+    const angle = rad(direction * (last + t * 80));
+    const r = size * (1 - 0.22 * t * t);
+    return [r * Math.cos(angle), r * Math.sin(angle)];
+  });
+  const cos = Math.cos(rad(rotation));
+  const sin = Math.sin(rad(rotation));
+  return toPath(
+    [...coil, ...hook].map(
+      ([x, y]): Point => [cx + x * cos - y * sin, cy + x * sin + y * cos],
+    ),
+  );
+}
+
+const MARK_CURL = curl(100, 116, 34, 210);
+
+/** Curls etched into the coat, in the band between portrait and rim. */
+const COAT_CURLS = Array.from({ length: 7 }, (_, index) => {
+  const angle = -90 + 40 + index * 45;
+  const r = 74;
+  return curl(
+    CX + r * Math.cos(rad(angle)),
+    CY + r * Math.sin(rad(angle)),
+    index % 2 ? 9 : 11,
+    angle * 2.3,
+    index % 2 ? -1 : 1,
+  );
+}).join(" ");
+
+/**
+ * The fruit coated in armament Haki: a black, glossy body around the answer,
+ * its swirls etched in the universe's blue. The gloss is painted, so it stays
+ * after the sweep and under reduced motion.
+ */
+function DevilFruitFrame({ coated }: { coated: boolean }) {
+  const id = React.useId();
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <defs>
+        <radialGradient id={`${id}-gloss`} cx="34%" cy="26%" r="72%">
+          <stop offset="0" stopColor="#fff" stopOpacity={0.38} />
+          <stop offset="0.45" stopColor="#fff" stopOpacity={0.06} />
+          <stop offset="1" stopColor="#fff" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      <path d="M100 17 C99 10 104 4 113 2" strokeWidth={5} />
+      <path d={curl(115, 5, 4, 120, -1)} strokeWidth={4} />
+      <circle
+        cx={CX}
+        cy={CY}
+        r={88}
+        fill={coated ? "var(--haki)" : "currentColor"}
+        fillOpacity={coated ? 1 : 0.08}
+        stroke="none"
+        className={coated ? "seal-fill" : undefined}
+        style={coated ? { animationDelay: "200ms" } : undefined}
+      />
+      <path
+        d={COAT_CURLS}
+        strokeWidth={3.2}
+        pathLength={1}
+        className={coated ? "seal-draw" : undefined}
+        style={coated ? { animationDelay: "380ms" } : undefined}
+      />
+      <circle cx={CX} cy={CY} r={88} strokeWidth={3} />
+      {coated && (
+        <>
+          <circle cx={CX} cy={CY} r={88} fill={`url(#${id}-gloss)`} stroke="none" />
+          <path
+            d="M38 66 A72 72 0 0 1 92 30"
+            stroke="#fff"
+            strokeOpacity={0.55}
+            strokeWidth={4}
+          />
+          <circle
+            cx={CX}
+            cy={CY}
+            r={86.5}
+            stroke="#fff"
+            strokeOpacity={0.16}
+            strokeWidth={1.5}
+          />
+        </>
+      )}
+      <circle cx={CX} cy={CY} r={50} strokeWidth={3} />
+    </svg>
+  );
+}
+
+function DevilFruitMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M100 38 C98 26 106 16 120 12" strokeWidth={14} />
+      <circle cx={100} cy={116} r={74} strokeWidth={14} />
+      <path d={MARK_CURL} strokeWidth={14} />
+    </svg>
+  );
+}
+
+/*
+ * The curl field behind the One Piece page: two composed strips hugging the
+ * outer margins, densest near the surface, the content column left clear.
+ * Each strip is anchored to its inner edge, so on a phone only the curls
+ * nearest the screen edge peek in.
+ */
+type Curl = [x: number, y: number, size: number, rotation: number, dir: 1 | -1];
+
+const RIGHT_FIELD: Curl[] = [
+  [64, 150, 22, 30, 1],
+  [190, 196, 14, 200, -1],
+  [118, 286, 11, 110, 1],
+  [256, 300, 26, 320, -1],
+  [40, 392, 10, 80, -1],
+  [170, 436, 17, 250, 1],
+  [272, 528, 12, 140, 1],
+  [88, 566, 19, 10, -1],
+  [206, 684, 10, 300, 1],
+  [128, 806, 13, 190, -1],
+];
+
+const LEFT_FIELD: Curl[] = [
+  [262, 140, 18, 160, -1],
+  [136, 212, 24, 40, 1],
+  [282, 336, 11, 280, 1],
+  [58, 330, 14, 120, -1],
+  [176, 452, 21, 350, 1],
+  [52, 526, 11, 200, 1],
+  [266, 604, 15, 70, -1],
+  [140, 706, 9, 220, -1],
+  [226, 822, 18, 130, 1],
+];
+
+const fieldPath = (field: Curl[]) =>
+  field.map(([x, y, size, rot, dir]) => curl(x, y, size, rot, dir)).join(" ");
+
+const RIGHT_PATH = fieldPath(RIGHT_FIELD);
+
+/** On a phone the margins vanish, so a cluster crests the top right instead. */
+const CREST_PATH = fieldPath([
+  [150, 70, 30, 40, 1],
+  [70, 120, 18, 220, -1],
+  [196, 168, 14, 300, 1],
+  [112, 200, 10, 120, -1],
+]);
+const LEFT_PATH = fieldPath(LEFT_FIELD);
+
+function CurlStrip({ side }: { side: "left" | "right" }) {
+  return (
+    <svg
+      viewBox="0 0 320 900"
+      preserveAspectRatio={side === "left" ? "xMaxYMin slice" : "xMinYMin slice"}
+      className={`universe-backdrop__strip universe-backdrop__strip--${side}`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      aria-hidden
+    >
+      <path d={side === "left" ? LEFT_PATH : RIGHT_PATH} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* The three slots                                                          */
+/* ------------------------------------------------------------------------ */
+
+/** The universe's sigil, beside its name in the header. */
+export function UniverseMark({
+  universe,
+  className,
+}: {
+  universe: string | undefined;
+  className?: string;
+}) {
+  if (universe === "naruto") return <NarutoMark className={className} />;
+  if (universe === "onepiece") return <DevilFruitMark className={className} />;
+  return (
+    <span
+      aria-hidden
+      className={cn("rounded-full bg-current", className, "scale-75")}
+    />
+  );
+}
+
+/** What the universe draws behind the page, in `--motif`. */
+export function UniverseBackdrop({
+  universe,
+}: {
+  universe: string | undefined;
+}) {
+  if (universe === "naruto") {
+    return (
+      <div className="universe-backdrop" aria-hidden>
+        <NarutoSeal className="universe-backdrop__seal" />
+      </div>
+    );
+  }
+  if (universe === "onepiece") {
+    return (
+      <div className="universe-backdrop universe-backdrop--surface" aria-hidden>
+        <CurlStrip side="left" />
+        <CurlStrip side="right" />
+        <svg
+          viewBox="0 0 240 240"
+          className="universe-backdrop__crest"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.4}
+          strokeLinecap="round"
+        >
+          <path d={CREST_PATH} />
+        </svg>
+      </div>
+    );
+  }
+  return null;
+}
+
+/**
+ * The signature move: the emblem around the answer in the result panel.
+ *
+ * Won, the universe's power closes over the portrait — Naruto's seal draws
+ * its rings and trigrams around it; the devil fruit is coated in glossy
+ * armament Haki. Lost, the same frame stays inert and muted. One slot, one
+ * size, one timing in every universe, so the moment reads the same anywhere.
+ */
+export function UniverseSeal({
+  universe,
+  won,
+  children,
+}: {
+  universe: string | undefined;
+  won: boolean;
+  /** The answer's portrait, cropped to the emblem's centre. */
+  children: React.ReactNode;
+}) {
+  const frame =
+    universe === "naruto" ? (
+      <NarutoFrame sealed={won} />
+    ) : universe === "onepiece" ? (
+      <DevilFruitFrame coated={won} />
+    ) : (
+      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
+        <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
+      </svg>
+    );
+
+  const skinned = universe === "naruto" || universe === "onepiece";
+  return (
+    <div
+      className={cn(
+        "relative size-28 shrink-0 sm:size-34",
+        !won && "text-muted-foreground",
+        won && (skinned ? "text-primary" : "text-correct"),
+      )}
+    >
+      {frame}
+      <div className="absolute top-[52%] left-1/2 size-[46%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-full">
+        {children}
+      </div>
+      {universe === "onepiece" && won && (
+        <span className="haki-sheen" aria-hidden />
+      )}
+    </div>
+  );
+}
