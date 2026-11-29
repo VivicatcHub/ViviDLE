@@ -221,6 +221,18 @@
   animation: pop-in 0.3s ease-out backwards;
 }
 
+/* The universe's logo breathing while a whole page loads (BrandLoader) */
+@keyframes brand-pulse {
+  50% {
+    opacity: 0.8;
+    transform: scale(0.94);
+  }
+}
+
+.animate-brand-pulse {
+  animation: brand-pulse 1.6s ease-in-out infinite;
+}
+
 /* A won puzzle rains confetti from the top of the viewport */
 @keyframes confetti {
   0% {
@@ -244,7 +256,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-cell-reveal,
-  .animate-pop-in {
+  .animate-pop-in,
+  .animate-brand-pulse {
     animation: none;
   }
 

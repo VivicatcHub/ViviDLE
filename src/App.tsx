@@ -16,6 +16,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 
+import { BrandLoader, BrandLogo } from "@/components/BrandLogo";
 import { DatasetSwitcher } from "@/components/DatasetSwitcher";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -31,6 +32,7 @@ import { useDatasetTheme } from "@/hooks/useDatasetTheme";
 import { GamePage } from "@/pages/GamePage";
 import { StatsPage } from "@/pages/StatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
+import { applyBrandIcons } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -130,6 +132,8 @@ function Shell({
     datasetId,
     datasets.find((entry) => entry.id === datasetId)?.color,
   );
+  // The tab and home-screen icon follow the universe too.
+  React.useEffect(() => applyBrandIcons(datasetId), [datasetId]);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -143,9 +147,7 @@ function Shell({
             to={datasetId ? `/${datasetId}/game` : "/"}
             className="focus-visible:ring-ring/50 mr-auto flex items-center gap-2.5 rounded-lg focus-visible:ring-[3px] focus-visible:outline-none"
           >
-            <span className="bg-shell-foreground text-shell flex size-8 items-center justify-center rounded-lg text-sm font-black">
-              V
-            </span>
+            <BrandLogo universe={datasetId} className="-my-1" />
             <span className="flex flex-col gap-1 leading-none">
               <span className="text-base font-extrabold tracking-tight">
                 ViviDLE
@@ -237,7 +239,8 @@ function DatasetName() {
 /** The pages assume a loaded dataset, so nothing renders until there is one. */
 function DatasetGate({ children }: { children: React.ReactNode }) {
   const { dataset, loading, error } = useDatasetContext();
-  if (loading) return <Loading />;
+  const { datasetId } = useParams();
+  if (loading) return <BrandLoader universe={datasetId} />;
   if (error) return <ErrorBox message={error} />;
   if (!dataset) return null;
   return <>{children}</>;

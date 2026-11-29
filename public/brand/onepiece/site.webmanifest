@@ -1,0 +1,16 @@
+{
+  "name": "ViviDLE · One Piece",
+  "short_name": "ViviDLE",
+  "description": "Un personnage One Piece à deviner chaque jour.",
+  "start_url": "../../onepiece/game/classic",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#00111d",
+  "theme_color": "#00111d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

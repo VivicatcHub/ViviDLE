@@ -4,17 +4,71 @@
 <html lang="fr" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Each universe has its own logo (public/brand/<id>/). These point at the
+         default universe; the script below and src/lib/brand.ts swap them for
+         the one in the URL. -->
+    <link id="brand-ico" rel="icon" href="/brand/naruto/favicon.ico" sizes="48x48" />
+    <link id="brand-32" rel="icon" type="image/png" sizes="32x32" href="/brand/naruto/favicon-32x32.png" />
+    <link id="brand-16" rel="icon" type="image/png" sizes="16x16" href="/brand/naruto/favicon-16x16.png" />
+    <link id="brand-touch" rel="apple-touch-icon" sizes="180x180" href="/brand/naruto/apple-touch-icon.png" />
+    <link id="brand-manifest" rel="manifest" href="/brand/naruto/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#0b0f19" />
+    <meta name="theme-color" content="#0d0d1f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ViviDLE" />
     <title>ViviDLE</title>
     <meta
       name="description"
       content="Un jeu quotidien de devinettes de personnages, alimenté par une base JSON."
     />
+    <style>
+      .boot-splash {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #0d0d1f;
+      }
+      .boot-splash[data-universe="onepiece"] { background: #00111d; }
+      .boot-splash img {
+        width: min(40vw, 180px);
+        height: auto;
+        animation: boot-pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes boot-pulse {
+        50% { transform: scale(0.94); opacity: 0.8; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-splash img { animation: none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- Shown until React mounts and replaces #root's children. -->
+    <div id="root">
+      <div class="boot-splash">
+        <img id="boot-logo" src="/brand/naruto/icon-512.png" alt="" width="512" height="512" />
+      </div>
+    </div>
+    <script>
+      // Before first paint: pick the universe's logo from the URL so the tab
+      // and the splash don't flash the default one. Mirrors src/lib/brand.ts.
+      (function () {
+        var base = "%BASE_URL%".replace(/\/$/, "");
+        var id = location.pathname.slice(base.length).split("/")[1];
+        if (id !== "onepiece" && id !== "naruto") return;
+        var dir = base + "/brand/" + id + "/";
+        var set = function (el, attr, file) { if (el) el.setAttribute(attr, dir + file); };
+        set(document.getElementById("brand-ico"), "href", "favicon.ico");
+        set(document.getElementById("brand-32"), "href", "favicon-32x32.png");
+        set(document.getElementById("brand-16"), "href", "favicon-16x16.png");
+        set(document.getElementById("brand-touch"), "href", "apple-touch-icon.png");
+        set(document.getElementById("brand-manifest"), "href", "site.webmanifest");
+        set(document.getElementById("boot-logo"), "src", "icon-512.png");
+        document.querySelector(".boot-splash").setAttribute("data-universe", id);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
