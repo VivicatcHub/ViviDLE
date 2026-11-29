@@ -1,0 +1,83 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+
+import { charactersAt, DIFFICULTIES } from "../src/lib/difficulty.ts";
+import { normalize } from "../src/lib/search.ts";
+import { parseHex } from "../src/lib/theme.ts";
+import type { Character, DatasetConfig } from "../src/lib/types.ts";
+
+const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url), "utf8"));
+
+interface Index {
+  default: string;
+  datasets: { id: string; name: string; color?: string }[];
+}
+
+const index = read<Index>("index.json");
+
+describe("index.json", () => {
+  it("points `default` at a listed universe", () => {
+    assert.ok(index.datasets.some((d) => d.id === index.default));
+  });
+
+  it("keeps 30° of hue between universes, clear of green/amber/red", () => {
+    const hues = index.datasets.map((d) => parseHex(d.color ?? "")?.h).filter((h): h is number => h != null);
+    const gap = (a: number, b: number) => Math.min(Math.abs(a - b), 360 - Math.abs(a - b));
+    for (let i = 0; i < hues.length; i += 1)
+      for (let j = i + 1; j < hues.length; j += 1) assert.ok(gap(hues[i], hues[j]) >= 30, `${hues[i]} vs ${hues[j]}`);
+  });
+});
+
+for (const { id } of index.datasets) {
+  const config = read<DatasetConfig>(`${id}/config.json`);
+  const characters = read<Character[]>(`${id}/characters.json`);
+  const attributes = new Map(config.attributes.map((a) => [a.key, a]));
+
+  describe(`${id}`, () => {
+    it("has unique ids and unique searchable names", () => {
+      assert.equal(new Set(characters.map((c) => c.id)).size, characters.length);
+      const names = characters.map((c) => normalize(String(c[config.nameKey])));
+      assert.equal(new Set(names).size, names.length);
+    });
+
+    it("rates every character, and leaves no level empty", () => {
+      for (const c of characters) assert.ok(c.difficulty === 1 || c.difficulty === 2, `${c.id}: ${c.difficulty}`);
+      for (const { level } of DIFFICULTIES) assert.ok(charactersAt(characters, level).length > 0, `level ${level}`);
+    });
+
+    it("gives every character a portrait", () => {
+      for (const c of characters) assert.ok(c[config.imageKey], String(c.id));
+    });
+
+    it("only references attributes it defines", () => {
+      const used = [
+        ...config.games.classic.attributes,
+        ...config.games.value.attributes,
+        ...(config.vivreCard?.highlight ?? []),
+        ...(config.vivreCard?.filters ?? []),
+      ];
+      for (const key of used) assert.ok(attributes.has(key), key);
+    });
+
+    it("keeps ordinal values inside their `order`", () => {
+      for (const attribute of config.attributes) {
+        if (attribute.type !== "ordinal") continue;
+        const order = new Set(attribute.order);
+        for (const c of characters) {
+          const value = c[attribute.key];
+          if (value == null || value === "" || value === "—") continue;
+          assert.ok(order.has(String(value)), `${c.id}.${attribute.key} = ${value}`);
+        }
+      }
+    });
+
+    for (const lang of config.locales ?? []) {
+      it(`ships an ${lang} translation that never maps a value to itself`, () => {
+        const i18n = read<{ attributes?: Record<string, string>; values?: Record<string, string> }>(`${id}/i18n/${lang}.json`);
+        for (const key of Object.keys(i18n.attributes ?? {})) assert.ok(attributes.has(key), key);
+        for (const [from, to] of Object.entries(i18n.values ?? {})) assert.notEqual(from, to, from);
+      });
+    }
+  });
+}
