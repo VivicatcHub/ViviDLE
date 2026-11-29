@@ -1,0 +1,218 @@
+# Datasets
+
+A universe is three JSON files in `public/data/<id>/`, plus one line in `public/data/index.json`.
+Nothing else in the app knows about Naruto or One Piece.
+
+- [Adding your own universe](#adding-your-own-universe)
+- [`config.json`](#configjson)
+- [`characters.json`](#charactersjson)
+- [Translating a universe](#translating-a-universe)
+- [A colour per universe](#a-colour-per-universe)
+- [Portraits](#portraits)
+- [Data accuracy](#data-accuracy)
+
+## Adding your own universe
+
+1. Create `public/data/<your-id>/config.json` and `characters.json`.
+2. Optionally translate it: `i18n/<lang>.json` plus a `locales` entry in the config.
+3. Register it in `public/data/index.json`:
+
+```json
+{
+  "default": "naruto",
+  "datasets": [
+    { "id": "naruto", "name": "Naruto", "color": "#f97316" },
+    { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9" }
+  ]
+}
+```
+
+The `id` is the first segment of every URL for that universe. With more than one entry a switcher
+appears in the header; `default` decides where a universe-less URL lands for a first-time visitor.
+
+> [!TIP]
+> `npm test` validates every universe listed here: unique ids and names, a difficulty on every
+> character, no empty level, ordinal values inside their `order`, and translations that actually
+> translate.
+
+## `config.json`
+
+```jsonc
+{
+  "id": "naruto",
+  "name": "Naruto",
+  "nameKey": "name", // character field holding the display name
+  "imageKey": "image", // character field holding the portrait URL
+  "locales": ["fr"], // languages with a file in i18n/
+  "attributes": [
+    { "key": "village", "label": "Village", "type": "text" },
+    { "key": "affiliations", "label": "Affiliations", "type": "list" },
+    { "key": "age", "label": "Age", "type": "number", "unit": "years" },
+    {
+      "key": "rank",
+      "label": "Rank",
+      "type": "ordinal",
+      "order": ["Genin", "Chūnin", "Jōnin", "Kage"],
+    },
+  ],
+  "games": {
+    "classic": { "attributes": ["image", "village", "rank"] },
+    "value": { "attributes": ["title", "signatureJutsu"] },
+    "hidden": { "levels": 6 }, // the Blurred game; "imageKey" can point it at another image field
+    "zoomed": { "levels": 6 },
+  },
+  "portraits": {
+    "symbolKey": "village", // field the placeholder generator draws a symbol for
+    "emblem": "headband", // "headband" (default) or "flag"
+  },
+  "vivreCard": {
+    "highlight": ["village", "rank"], // shown under each card
+    "filters": ["village", "rank"], // offered as filter chips
+  },
+}
+```
+
+Attribute types decide how a guess is scored:
+
+| Type      | 🟩 Green                                 | 🟨 Yellow                              | 🟥 Red                                      |
+| --------- | ---------------------------------------- | -------------------------------------- | ------------------------------------------- |
+| `text`    | exact match                              | —                                      | anything else                               |
+| `list`    | same set                                 | overlapping, a value missing or extra  | no value in common                          |
+| `symbols` | same as `list`, drawn as icons           |                                        |                                             |
+| `number`  | equal                                    | —                                      | wrong, **with an arrow** towards the answer |
+| `ordinal` | same entry in `order`                    | —                                      | wrong, **with an arrow** towards the answer |
+| `image`   | never coloured, just shows the portrait  |                                        |                                             |
+
+`value` picks one of its `attributes` per day, so the clue rotates too.
+
+## `characters.json`
+
+An array of objects. `id` is required and must be stable: it is the `localStorage` key and the
+`?character=` link target. `difficulty` is `1` (Easy) or `2` (Hard) and defaults to 1. `aliases` are
+extra spellings accepted by the search box. Everything else is whatever your `attributes` reference.
+
+```json
+{
+  "id": 2,
+  "name": "Naruto Uzumaki",
+  "difficulty": 1,
+  "aliases": ["Seventh Hokage"],
+  "image": "https://static.wikia.nocookie.net/naruto/images/7/7d/Naruto_Part_II.png/revision/latest/scale-to-width-down/600",
+  "ninja-rank": "Genin",
+  "affiliations": ["Konoha", "Mount Myōboku"],
+  "age": 17
+}
+```
+
+`id` can be a number (Naruto) or a slug (One Piece uses `"monkey-d-luffy"`).
+
+Search ignores case and accents, so `Hyuga` finds `Hyūga`.
+
+## Translating a universe
+
+The app's own words live in TypeScript (see [internals](internals.md#languages)). A universe's words
+are JSON, in `public/data/<id>/i18n/<lang>.json`:
+
+```jsonc
+{
+  "attributes": { "village": "Village", "debutArc": "Arc d'apparition" }, // column labels
+  "values": { "Male": "Homme", "Land of Waves": "Le Pays des Vagues" }, // and their contents
+}
+```
+
+- `characters.json` stays canonical. Comparison, ordinal `order`, filter chips and storage keys all
+  run on the canonical strings, so switching language never changes whether a guess is green.
+- `values` is one flat map: a value means the same thing wherever it appears. Units (`"M berries"`)
+  are keyed there too.
+- Only list entries that actually differ. Proper nouns (Konohagakure, Akatsuki, East Blue) stay
+  out, and the tests reject an entry that translates a value to itself.
+- Character **names** are never translated: they are what the search box indexes. French names
+  (Itachi Uchiwa, Baggy, Kobby…) are added as `aliases` instead.
+
+A universe opts in with `"locales": ["fr"]`. A missing or broken file costs the translation, not the
+game: the universe falls back to its canonical text.
+
+## A colour per universe
+
+`color` in `index.json` is the universe's accent: logo, active tab, buttons, focus ring, switcher
+swatch and page backdrop all follow it. It lives in `index.json` rather than `config.json` so the
+colour is up before the universe has loaded.
+
+Only the **hue** of the hex reaches the page. `src/lib/theme.ts` converts it to OKLCH and rebuilds
+`--primary`, `--primary-foreground` and `--ring` at the lightness each theme was designed around.
+Chroma is clamped, and `--ring` sits 18° further round the wheel for the logo gradient.
+
+> [!NOTE]
+> Pick a hue clear of green, amber and red (the Classic grid's feedback colours). The tests require
+> 30° of hue between any two universes.
+
+## Portraits
+
+Both universes point `image` at the wikis' own infobox art: the official MediaWiki thumbnail URL
+(`…/scale-to-width-down/600` for Narutopedia, `/400` for the One Piece Wiki), **hot-linked** rather
+than copied.
+
+> [!WARNING]
+> The Fandom CDN refuses scripted downloads (HTTP 403) but serves browsers that send a normal
+> `Referer`. If it ever starts refusing other sites too, every portrait falls back to the
+> character's initials and the Blurred and Zoomed games become unplayable. Don't add a
+> `no-referrer` policy: requests without a referer are the ones it refuses today.
+
+- Naruto uses the Part II portrait where the infobox has one.
+- One Piece art is full-body, so portraits are cropped from the top (`object-top` in
+  `CharacterAvatar`, `center top` in the image games).
+- Naruto's Blurred game reads `signature-jutsu` instead: the infobox image of one emblematic jutsu per
+  character (80 of them), so only those characters can be its answer.
+- `assetUrl()` in `src/lib/utils.ts` leaves absolute URLs alone and puts local paths under
+  `BASE_URL`, so both kinds work from a sub-path deploy.
+
+### Fallback: generated placeholders
+
+`npm run portraits [dataset]` is a fallback for a universe with no artwork. It draws one SVG per
+character into `public/images/<dataset>/` from `hairStyle`, `hairColor`, `eyeColor` and `accent`, plus
+an emblem for the field named by `portraits.symbolKey`:
+
+| Emblem     | Looks like                                          | Fits                       |
+| ---------- | --------------------------------------------------- | -------------------------- |
+| `headband` | A forehead protector plate, hair cut straight above | Naruto, keyed on `village` |
+| `flag`     | A jolly roger on a pole beside the character        | One Piece, keyed on `crew` |
+
+The bundled universes don't use it any more. To switch back, point each character's `image` at
+`/images/<dataset>/<id>.svg`. A value the generator doesn't know falls back to a plain circle and grey
+hair; any `.png`/`.jpg` you drop in that folder is left alone.
+
+## Data accuracy
+
+Every field was checked against the Fandom wikis (English for the facts, French for the French words)
+instead of being written from memory. The pipeline that did it lives in
+[`scripts/data/`](../scripts/data/README.md).
+
+### Naruto: [Narutopedia](https://naruto.fandom.com)
+
+| Field                              | Source                                                                                                      |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| gender, status, species, age, rank | infobox; age and rank are the Part II values (Part I when there is no Part II)                              |
+| affiliations                       | infobox, kept to villages, Akatsuki, Root and the three summoning lands; anime-only entries dropped         |
+| nature types, kekkei genkai        | infobox `nature type`, `Kekkei Genkai` / `Tota` / `Mora`                                                    |
+| classifications                    | infobox (Sensor Type, Jinchūriki, Sage, S-rank, Sannin…)                                                    |
+| jutsu types                        | every jutsu the wiki lists for the character, cooperation jutsu excluded: Ninjutsu from 3, others from 2    |
+| debut, debut arc                   | manga debut chapter → the arc the wiki gives that chapter; the 19 manga arcs, fillers excluded              |
+| quote                              | an English quote and its French counterpart, paired by chapter/page reference                               |
+
+> [!NOTE]
+> The data stops at chapter 700: nothing from _Boruto_ (Naruto, Sasuke and Hinata are alive, Ōnoki
+> is alive, Temari and Karui are Suna and Kumo, Moegi has no Wood Release).
+
+### One Piece: [One Piece Wiki](https://onepiece.fandom.com)
+
+- Gender and Haki come from the categories, debut saga from the first chapter (a silhouette-only
+  first appearance is skipped when a real one follows).
+- Bounty is in millions (the live one, else the last struck-through one), age is after the timeskip.
+- `crew` is the main group the character is known by.
+- `title` is the official epithet with `…` standing in for the character's own name
+  ("… of the Beasts"), in English from the English wiki and in French from the French one.
+- `signatureAttack` only lists moves found on one of the two wikis; the French text is the
+  romanised name the French wiki uses.
+- `hairColor` is not in the infobox and is **not** wiki-checked.
+
+A few values are genuinely unknown in canon and are stored as `—` or left out.
