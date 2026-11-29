@@ -5,7 +5,7 @@ import { loadHistory, loadStats, subscribeToProgress } from "@/lib/storage";
 import type { StatsCell } from "@/lib/stats";
 import type { Difficulty } from "@/lib/types";
 
-const LEVELS: Difficulty[] = [1, 2, 3];
+const LEVELS: Difficulty[] = [1, 2];
 
 function readCells(datasetId: string): StatsCell[] {
   return GAME_IDS.flatMap((game) =>

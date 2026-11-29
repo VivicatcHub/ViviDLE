@@ -50,11 +50,13 @@ export const fr: Catalogue = {
   difficulty: {
     easy: {
       label: "Facile",
+      blurb: "Les noms que tous les fans connaissent par cœur.",
     },
     hard: {
       label: "Difficile",
+      blurb: "Les seconds rôles — même les fans ne s'en souviennent pas tous.",
     },
-    tooltip: "{{label}}",
+    tooltip: "{{label}} — {{blurb}}",
   },
 
   games: {

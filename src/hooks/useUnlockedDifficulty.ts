@@ -4,7 +4,7 @@ import { unlockedThrough } from "@/lib/difficulty";
 import { loadProgress, subscribeToProgress } from "@/lib/storage";
 import type { Difficulty, GameId } from "@/lib/types";
 
-const LEVELS: Difficulty[] = [1, 2, 3];
+const LEVELS: Difficulty[] = [1, 2];
 
 export function useUnlockedDifficulty(
   datasetId: string,
@@ -13,11 +13,11 @@ export function useUnlockedDifficulty(
   counts: Record<Difficulty, number>,
 ): Difficulty {
   const snapshot = React.useCallback((): Difficulty => {
-    const finished = { 1: false, 2: false, 3: false } as Record<
+    const finished = { 1: false, 2: false } as Record<
       Difficulty,
       boolean
     >;
-    const playable = { 1: false, 2: false, 3: false } as Record<
+    const playable = { 1: false, 2: false } as Record<
       Difficulty,
       boolean
     >;

@@ -1,6 +1,6 @@
 import type { Character, Difficulty } from "./types";
 
-export type DifficultySlug = "easy" | "medium" | "hard";
+export type DifficultySlug = "easy" | "hard";
 
 export interface DifficultyDef {
   level: Difficulty;
@@ -15,7 +15,7 @@ export const DIFFICULTIES: readonly DifficultyDef[] = [
 export const DEFAULT_DIFFICULTY: Difficulty = 1;
 
 export function isDifficulty(value: unknown): value is Difficulty {
-  return value === 1 || value === 2 || value === 3;
+  return value === 1 || value === 2;
 }
 
 export function difficultyFromSlug(
@@ -49,7 +49,7 @@ export function charactersAt(
 export function difficultyCounts(
   characters: Character[],
 ): Record<Difficulty, number> {
-  const counts: Record<Difficulty, number> = { 1: 0, 2: 0, 3: 0 };
+  const counts: Record<Difficulty, number> = { 1: 0, 2: 0 };
   for (const character of characters)
     counts[characterDifficulty(character)] += 1;
   return counts;
@@ -60,7 +60,7 @@ export function unlockedThrough(
   playable: Record<Difficulty, boolean>,
 ): Difficulty {
   let unlocked: Difficulty = 1;
-  for (const level of [2, 3] as const) {
+  for (const level of [2] as const) {
     const below = (level - 1) as Difficulty;
     if (playable[below] && !finished[below]) break;
     unlocked = level;

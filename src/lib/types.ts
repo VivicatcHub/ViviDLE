@@ -52,7 +52,7 @@ export interface DatasetConfig {
 
 export type AttributeValue = string | number | string[] | null | undefined;
 
-export type Difficulty = 1 | 2 | 3;
+export type Difficulty = 1 | 2;
 
 export interface Character {
   id: number;

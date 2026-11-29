@@ -57,11 +57,13 @@ export const en = {
   difficulty: {
     easy: {
       label: "Easy",
+      blurb: "The names every fan knows by heart.",
     },
     hard: {
       label: "Hard",
+      blurb: "Deep cuts — not every fan remembers the name.",
     },
-    tooltip: "{{label}}",
+    tooltip: "{{label}} — {{blurb}}",
   },
 
   games: {
