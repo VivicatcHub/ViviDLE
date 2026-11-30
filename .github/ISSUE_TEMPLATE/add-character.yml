@@ -1,0 +1,27 @@
+name: Ajouter un personnage / Add a character
+description: Un personnage manque au jeu. / A character is missing from the game.
+labels: ["data", "new character"]
+body:
+  - type: dropdown
+    id: universe
+    attributes:
+      label: Univers / Universe
+      options: [naruto, onepiece]
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Personnage / Character
+      placeholder: Kakuzu
+    validations:
+      required: true
+  - type: input
+    id: wiki
+    attributes:
+      label: Lien wiki (facultatif) / Wiki link (optional)
+      placeholder: https://naruto.fandom.com/wiki/Kakuzu
+  - type: textarea
+    id: notes
+    attributes:
+      label: Remarques / Notes

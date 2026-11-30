@@ -18,6 +18,7 @@ import {
 
 import { BrandLoader, BrandLogo } from "@/components/BrandLogo";
 import { DatasetSwitcher } from "@/components/DatasetSwitcher";
+import { FeedbackButton } from "@/components/FeedbackButton";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { UniverseBackdrop } from "@/components/UniverseArt";
@@ -157,6 +158,7 @@ function Shell({
           </NavLink>
           {datasetId && <DatasetSwitcher current={datasetId} />}
           <LanguageToggle />
+          <FeedbackButton universe={datasetId} />
           <ThemeToggle />
         </div>
 

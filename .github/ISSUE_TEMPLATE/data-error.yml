@@ -1,0 +1,22 @@
+name: Signaler une erreur / Report a mistake
+description: Une info fausse sur un personnage, un bug, une faute. / Wrong data, a bug, a typo.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: universe
+    attributes:
+      label: Univers / Universe
+      options: [naruto, onepiece]
+    validations:
+      required: true
+  - type: input
+    id: character
+    attributes:
+      label: Personnage concerné (si besoin) / Character (if any)
+  - type: textarea
+    id: what
+    attributes:
+      label: Qu'est-ce qui ne va pas ? / What is wrong?
+      placeholder: "Âge affiché : 17, devrait être 19 (après l'ellipse)."
+    validations:
+      required: true

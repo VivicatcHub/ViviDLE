@@ -1,0 +1,10 @@
+name: Autre retour / Other feedback
+description: Une idée, un avis, une suggestion. / An idea or suggestion.
+labels: ["feedback"]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: Votre retour / Your feedback
+    validations:
+      required: true
