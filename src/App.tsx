@@ -143,13 +143,13 @@ function Shell({
       {/* The band: the universe's colour, ViviDLE's layout. Same rows, same
           controls, same order in every universe. */}
       <header className="shell safe-top sticky top-0 z-40 shadow-[0_8px_24px_-16px_oklch(0.15_0.04_270/0.55)]">
-        <div className="mx-auto flex w-full max-w-4xl items-center gap-2 px-4 py-3">
+        <div className="mx-auto flex w-full max-w-4xl items-center gap-1.5 px-4 py-3 sm:gap-2">
           <NavLink
             to={datasetId ? `/${datasetId}/game` : "/"}
-            className="focus-visible:ring-ring/50 mr-auto flex items-center gap-2.5 rounded-lg focus-visible:ring-[3px] focus-visible:outline-none"
+            className="focus-visible:ring-ring/50 mr-auto flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:ring-[3px] focus-visible:outline-none"
           >
             <BrandLogo universe={datasetId} className="-my-1" />
-            <span className="flex flex-col gap-1 leading-none">
+            <span className="hidden min-w-0 flex-col gap-1 leading-none min-[360px]:flex">
               <span className="text-base font-extrabold tracking-tight">
                 ViviDLE
               </span>
@@ -173,7 +173,7 @@ function Shell({
                 to={`/${datasetId}/${item.path}`}
                 className={({ isActive }) =>
                   cn(
-                    "flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition-colors sm:flex-none sm:px-5",
+                    "flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:flex-none sm:gap-2 sm:px-5",
                     isActive
                       ? "bg-primary text-primary-foreground border-transparent shadow-sm"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground border-transparent",

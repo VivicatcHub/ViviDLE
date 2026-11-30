@@ -131,6 +131,13 @@
     @apply border-border outline-ring/50;
   }
 
+  html,
+  body {
+    /* Nothing may push the page sideways on a phone. `clip`, not `hidden`, so
+       the sticky header keeps sticking. */
+    overflow-x: clip;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     accent-color: var(--primary);

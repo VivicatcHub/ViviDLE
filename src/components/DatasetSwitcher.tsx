@@ -36,10 +36,14 @@ export function DatasetSwitcher({ current }: { current: string }) {
       <select
         value={current}
         onChange={(event) => swap(event.target.value)}
-        className="border-input bg-card focus-visible:ring-ring/50 h-9 appearance-none rounded-lg border py-0 pr-3 pl-8 text-sm font-semibold focus-visible:ring-[3px] focus-visible:outline-none"
+        className="border-input bg-card focus-visible:ring-ring/50 h-9 w-9 appearance-none rounded-lg border py-0 pl-8 text-sm font-semibold text-transparent focus-visible:ring-[3px] focus-visible:outline-none sm:w-auto sm:pr-3 sm:text-current"
       >
         {datasets.map((dataset) => (
-          <option key={dataset.id} value={dataset.id}>
+          <option
+            key={dataset.id}
+            value={dataset.id}
+            className="text-foreground bg-card"
+          >
             {dataset.name}
           </option>
         ))}
