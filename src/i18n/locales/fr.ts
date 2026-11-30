@@ -35,8 +35,7 @@ export const fr: Catalogue = {
     title: "ViviDLE",
     description:
       "Un jeu quotidien de devinettes de personnages, alimenté par une base JSON.",
-    footer:
-      "Une nouvelle énigme pour chaque mini-jeu, chaque jour. Projet de fan par Vivicaty (GUINET Valentin).",
+    footer: "De nouvelles énigmes chaque jour. Projet de fan par Vivicaty.",
     loading: "Chargement de la base de personnages…",
   },
 
@@ -64,29 +63,25 @@ export const fr: Catalogue = {
     classic: {
       label: "Personnage",
       title: "Personnage DLE",
-      description:
-        "Devinez le personnage du jour. Le vert signale une correspondance exacte, le jaune une correspondance partielle, et les flèches pointent vers la réponse.",
+      description: "Vert : exact. Jaune : partiel. Flèches : plus ou moins.",
       shareLabel: "Personnage",
     },
     value: {
       label: "Valeur",
       title: "Valeur DLE",
-      description:
-        "Un indice, un seul champ. Quel personnage correspond au champ « {{attribute}} » du jour ?",
+      description: "À qui cela appartient-il ?",
       shareLabel: "Valeur",
     },
     hidden: {
       label: "Flou",
       title: "Flou DLE",
-      description:
-        "Qui se cache derrière le flou ? Chaque mauvaise réponse rend l'image plus nette.",
+      description: "Chaque erreur rend l'image plus nette.",
       shareLabel: "Flou",
     },
     zoomed: {
       label: "Zoom",
       title: "Zoom DLE",
-      description:
-        "Devinez le personnage à partir d'un gros plan minuscule. Chaque mauvaise réponse dézoome un peu.",
+      description: "Chaque erreur dézoome.",
       shareLabel: "Zoom",
     },
   },
@@ -100,30 +95,36 @@ export const fr: Catalogue = {
     lockedHint:
       "Terminez l'énigme {{previous}} du jour pour débloquer {{label}}",
     emptyHint: "Aucun personnage n'est classé {{label}}",
-    unlockNext: "Terminez l'énigme du jour pour débloquer {{label}}.",
-    ownStreak: "Chaque difficulté a sa propre énigme et sa propre série.",
     emptyLevel:
       "Aucun personnage de cet univers n'est classé <1>{{label}}</1> : il n'y a donc pas d'énigme à jouer ici.",
   },
 
   play: {
     giveUp: "Abandonner",
-    freeRow: "La réponse d'hier — offerte, non comptée",
-    classicHint:
-      "Faites votre première proposition — chaque colonne vous apprend quelque chose sur la réponse.",
-    classicFreeHint: "La réponse d'hier est sur la grille pour vous lancer.",
-    valueHint:
-      "Aucun indice ici — seulement celui du dessus. Les mauvaises réponses passent au rouge.",
+    freeRow: "Réponse d'hier · offerte",
     clue: "Indice",
-    answerWas: "La réponse était <1>{{name}}</1>.",
     mystery: "Personnage mystère",
     noImage: "Aucune image pour ce personnage",
     revealed: "Entièrement révélé",
-    reveal:
-      "Révélation {{step}}/{{levels}} — une mauvaise réponse en dévoile un peu plus",
+    reveal: "Révélation {{step}}/{{levels}}",
     cell: "{{attribute}} : {{value}}",
     cellHigher: "{{attribute}} : {{value}} — la réponse est plus élevée",
     cellLower: "{{attribute}} : {{value}} — la réponse est plus basse",
+  },
+
+  hints: {
+    aria: "Indices",
+    reveal: "Voir",
+    in_one: "encore {{count}} erreur",
+    in_other: "encore {{count}} erreurs",
+  },
+
+  feedback: {
+    title: "Un retour ?",
+    character: "Proposer un personnage",
+    error: "Signaler une erreur",
+    other: "Autre chose",
+    errorOn: "Signaler une erreur sur cette fiche",
   },
 
   search: {
@@ -148,8 +149,7 @@ export const fr: Catalogue = {
 
   vivreCard: {
     title: "Vivre Card",
-    subtitle:
-      "Tous les personnages du jeu, avec les détails à partir desquels les énigmes sont construites.",
+    subtitle: "Tous les personnages du jeu.",
     search: "Rechercher parmi {{count}} personnages…",
     searchAria: "Rechercher un personnage",
     filters: "Filtres",
@@ -161,20 +161,16 @@ export const fr: Catalogue = {
 
   stats: {
     title: "Stats",
-    empty:
-      "Rien de joué dans {{universe}} pour l'instant — l'univers ci-dessous est compté malgré tout.",
-    subtitle_one:
-      "{{count}} énigme terminée dans {{universe}}, découpée sous tous les angles.",
-    subtitle_other:
-      "{{count}} énigmes terminées dans {{universe}}, découpées sous tous les angles.",
+    empty: "Rien de joué dans {{universe}} pour l'instant.",
+    subtitle_one: "{{count}} énigme terminée dans {{universe}}.",
+    subtitle_other: "{{count}} énigmes terminées dans {{universe}}.",
 
     winRate: "Taux de réussite",
     winRateScoped: "Taux de réussite · {{scope}}",
     wonOf: "{{wins}} gagnées sur {{played}} terminées",
     playOne: "Jouez-en une pour lancer le compteur",
     currentStreak: "Série en cours",
-    currentStreakHint:
-      "La plus longue série encore en vie dans cette sélection — un jour manqué y met fin.",
+    currentStreakHint: "Un jour manqué y met fin.",
     averageGuesses: "Essais moy.",
 
     distribution: "Répartition des essais",
@@ -191,13 +187,11 @@ export const fr: Catalogue = {
     activity: "Activité",
     activityCaption:
       "{{days}} jours joués · plus longue série quotidienne {{run}} · première le {{date}}",
-    activityEmptyCaption: "Chaque jour des six derniers mois, une case chacun.",
-    activityNote:
-      "Le journal jour par jour démarre à la première énigme terminée — les résultats antérieurs comptent tout de même dans les totaux ci-dessus.",
+    activityEmptyCaption: "Les six derniers mois.",
+    activityNote: "Le journal démarre à votre première énigme terminée.",
 
     matrix: "Chaque jeu, chaque niveau",
-    matrixCaption:
-      "Le taux de réussite, et sur combien d'énigmes il repose. Choisissez une case pour y restreindre la page.",
+    matrixCaption: "Touchez une case pour filtrer la page.",
     matrixCell: "{{game}} · {{level}} : {{wins}} gagnées sur {{played}}",
     unplayed: "jamais joué",
     playedCount_one: "{{count}} partie",
@@ -214,7 +208,7 @@ export const fr: Catalogue = {
     guessesUnit: "essais",
 
     roster: "Le casting de {{universe}}",
-    rosterCaption: "Ce dans quoi les énigmes puisent — sans avoir à jouer.",
+    rosterCaption: "Ce dans quoi les énigmes puisent.",
   },
 
   roster: {

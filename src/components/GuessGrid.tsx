@@ -128,13 +128,13 @@ export function GuessGrid({ attributes, rows, config }: GuessGridProps) {
     <div className="scrollbar-thin -mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
       <div className="min-w-[40rem] sm:min-w-full">
         <div
-          className="text-muted-foreground mb-1.5 grid gap-1.5 text-[10px] font-semibold tracking-wide uppercase [font-stretch:88%] sm:text-xs"
+          className="text-muted-foreground mb-1.5 grid items-end gap-1.5 text-[10px] leading-tight font-semibold tracking-wide uppercase [font-stretch:88%] sm:text-xs"
           style={{ gridTemplateColumns: template }}
         >
           {attributes.map((attribute) => (
             <div
               key={attribute.key}
-              className="truncate px-1 text-center"
+              className="line-clamp-2 px-0.5 text-center break-words hyphens-auto"
               title={attribute.label}
             >
               {attribute.label}

@@ -87,7 +87,6 @@ export function GamePage() {
   if (difficulty > unlocked) return <Navigate to={link(unlocked)} replace />;
 
   const def = difficultyDef(difficulty);
-  const next = DIFFICULTIES.find((level) => level.level === difficulty + 1);
 
   return (
     <div className="flex flex-col gap-6">
@@ -189,12 +188,6 @@ export function GamePage() {
             );
           })}
         </nav>
-        <p className="text-muted-foreground text-center text-xs text-balance">
-          {difficultyBlurb(t, difficulty)}{" "}
-          {next && next.level > unlocked
-            ? t("ladder.unlockNext", { label: difficultyLabel(t, next.level) })
-            : t("ladder.ownStreak")}
-        </p>
       </div>
 
       {counts[difficulty] === 0 ? (

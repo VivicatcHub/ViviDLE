@@ -42,8 +42,7 @@ export const en = {
   app: {
     title: "ViviDLE",
     description: "A daily character guessing game driven by a JSON database.",
-    footer:
-      "A new puzzle for every mini game, every day. Fan project by Vivicaty (GUINET Valentin).",
+    footer: "New puzzles every day. Fan project by Vivicaty.",
     loading: "Loading the character database…",
   },
 
@@ -71,29 +70,25 @@ export const en = {
     classic: {
       label: "Character",
       title: "Character DLE",
-      description:
-        "Guess today's character. Green means an exact match, yellow a partial one, and arrows point towards the answer.",
+      description: "Green: exact. Yellow: partial. Arrows: higher or lower.",
       shareLabel: "Classic",
     },
     value: {
       label: "Value",
       title: "Value DLE",
-      description:
-        "One clue, one field. Which character matches today's {{attribute}}?",
+      description: "Who does this belong to?",
       shareLabel: "Value",
     },
     hidden: {
       label: "Blurred",
       title: "Blurred DLE",
-      description:
-        "Who is behind the blur? Every wrong guess sharpens the picture.",
+      description: "Each miss sharpens the picture.",
       shareLabel: "Blurred",
     },
     zoomed: {
       label: "Zoomed",
       title: "Zoomed DLE",
-      description:
-        "Guess the character from a tiny crop. Every wrong guess zooms out a little.",
+      description: "Each miss zooms out.",
       shareLabel: "Zoomed",
     },
   },
@@ -106,29 +101,37 @@ export const en = {
     done: "Finished today",
     lockedHint: "Finish today's {{previous}} puzzle to unlock {{label}}",
     emptyHint: "No character is rated {{label}}",
-    unlockNext: "Finish today's puzzle to unlock {{label}}.",
-    ownStreak: "Every difficulty has its own puzzle and its own streak.",
     emptyLevel:
       "No character in this universe is rated <1>{{label}}</1>, so there is no puzzle to play here.",
   },
 
   play: {
     giveUp: "Give up",
-    freeRow: "Yesterday's answer — free, not counted",
-    classicHint:
-      "Make your first guess — every column tells you something about the answer.",
-    classicFreeHint: "Yesterday's answer is on the board to get you started.",
-    valueHint: "No hints here — just the clue above. Wrong guesses turn red.",
+    freeRow: "Yesterday's answer · free",
     clue: "Clue",
-    answerWas: "The answer was <1>{{name}}</1>.",
     mystery: "Mystery character",
     noImage: "No image for this character",
     revealed: "Fully revealed",
-    reveal: "Reveal {{step}}/{{levels}} — a wrong guess reveals a little more",
+    reveal: "Reveal {{step}}/{{levels}}",
     /** Read out for one cell of the Classic grid. */
     cell: "{{attribute}}: {{value}}",
     cellHigher: "{{attribute}}: {{value}} — the answer is higher",
     cellLower: "{{attribute}}: {{value}} — the answer is lower",
+  },
+
+  hints: {
+    aria: "Hints",
+    reveal: "Show",
+    in_one: "{{count}} more miss",
+    in_other: "{{count}} more misses",
+  },
+
+  feedback: {
+    title: "Feedback",
+    character: "Suggest a character",
+    error: "Report a mistake",
+    other: "Something else",
+    errorOn: "Report a mistake on this card",
   },
 
   search: {
@@ -154,8 +157,7 @@ export const en = {
 
   vivreCard: {
     title: "Vivre Card",
-    subtitle:
-      "Every character in the game, with the details the puzzles are built from.",
+    subtitle: "Every character in the game.",
     search: "Search {{count}} characters…",
     searchAria: "Search characters",
     filters: "Filters",
@@ -167,20 +169,16 @@ export const en = {
 
   stats: {
     title: "Stats",
-    empty:
-      "Nothing played in {{universe}} yet — the universe below is counted all the same.",
-    subtitle_one:
-      "{{count}} puzzle finished in {{universe}}, sliced every way.",
-    subtitle_other:
-      "{{count}} puzzles finished in {{universe}}, sliced every way.",
+    empty: "Nothing played in {{universe}} yet.",
+    subtitle_one: "{{count}} puzzle finished in {{universe}}.",
+    subtitle_other: "{{count}} puzzles finished in {{universe}}.",
 
     winRate: "Win rate",
     winRateScoped: "Win rate · {{scope}}",
     wonOf: "{{wins}} won of {{played}} finished",
     playOne: "Play one to start counting",
     currentStreak: "Current streak",
-    currentStreakHint:
-      "The longest streak still alive in this slice — a missed day ends one.",
+    currentStreakHint: "A missed day ends it.",
     averageGuesses: "Avg. guesses",
 
     distribution: "Guess distribution",
@@ -199,13 +197,11 @@ export const en = {
     activity: "Activity",
     activityCaption:
       "{{days}} days played · longest daily run {{run}} · first on {{date}}",
-    activityEmptyCaption: "Every day of the last six months, one cell each.",
-    activityNote:
-      "The day-by-day log starts when a puzzle is first finished — results from before it existed still count in the totals above.",
+    activityEmptyCaption: "The last six months.",
+    activityNote: "Daily log starts at your first finished puzzle.",
 
     matrix: "Every game, every level",
-    matrixCaption:
-      "Win rate, and how many puzzles it is built on. Pick a cell to scope the page to it.",
+    matrixCaption: "Tap a cell to filter the page.",
     matrixCell: "{{game}} · {{level}}: {{wins}} won of {{played}}",
     unplayed: "unplayed",
     playedCount_one: "{{count}} played",
@@ -222,7 +218,7 @@ export const en = {
     guessesUnit: "guesses",
 
     roster: "The {{universe}} roster",
-    rosterCaption: "What the puzzles are drawn from — no playing required.",
+    rosterCaption: "What the puzzles are drawn from.",
   },
 
   roster: {
