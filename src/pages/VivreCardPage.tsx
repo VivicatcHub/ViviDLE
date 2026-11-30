@@ -2,6 +2,7 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import {
+  Bug,
   Check,
   ChevronDown,
   IdCard,
@@ -26,6 +27,7 @@ import { useFoundCharacters } from "@/hooks/useFoundCharacters";
 import { difficultyBlurb, difficultyLabel } from "@/i18n/labels";
 import { formatValue, toList, UNKNOWN } from "@/lib/compare";
 import { characterDifficulty, DIFFICULTIES } from "@/lib/difficulty";
+import { feedbackUrl } from "@/lib/feedback";
 import { characterName, normalize } from "@/lib/search";
 import type { Character, Difficulty } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -48,7 +50,7 @@ export function VivreCardPage() {
   const selected = React.useMemo(() => {
     const id = params.get("character");
     return id
-      ? (characters.find((character) => character.id === Number(id)) ?? null)
+      ? (characters.find((character) => String(character.id) === id) ?? null)
       : null;
   }, [params, characters]);
 
@@ -409,6 +411,19 @@ export function VivreCardPage() {
                     </div>
                   ))}
               </dl>
+
+              <a
+                href={feedbackUrl("error", {
+                  universe: config.id,
+                  character: characterName(selected, config),
+                })}
+                target="_blank"
+                rel="noreferrer"
+                className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 justify-self-start text-xs underline-offset-4 hover:underline"
+              >
+                <Bug className="size-3.5" />
+                {translate("feedback.errorOn")}
+              </a>
             </>
           )}
         </DialogContent>
