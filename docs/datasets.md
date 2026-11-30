@@ -1,7 +1,8 @@
 # Datasets
 
 A universe is three JSON files in `public/data/<id>/`, plus one line in `public/data/index.json`.
-Nothing else in the app knows about Naruto or One Piece.
+Nothing else in the app knows about Naruto, One Piece or Tower of God (bar the optional skin and logo:
+see [A colour per universe](#a-colour-per-universe)).
 
 - [Adding your own universe](#adding-your-own-universe)
 - [`config.json`](#configjson)
@@ -22,7 +23,8 @@ Nothing else in the app knows about Naruto or One Piece.
   "default": "naruto",
   "datasets": [
     { "id": "naruto", "name": "Naruto", "color": "#f97316" },
-    { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9" }
+    { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9" },
+    { "id": "towerofgod", "name": "Tower of God", "color": "#8b5cf6" }
   ]
 }
 ```
@@ -216,3 +218,22 @@ instead of being written from memory. The pipeline that did it lives in
 - `hairColor` is not in the infobox and is **not** wiki-checked.
 
 A few values are genuinely unknown in canon and are stored as `—` or left out.
+
+### Tower of God: [Tower of God Wiki](https://towerofgod.fandom.com)
+
+Built by `scripts/data/tog_fetch.py` then `tog_build.py` (see `scripts/data/README.md`).
+
+- The roster is the wiki's _Characters_ category ranked by article length, plus the main cast;
+  minor Lo Po Bias are capped at 12, or Part 3's long articles would fill the Hard roster.
+  Easy is a hand-picked list of the cast every reader knows (`EASY` in `tog_build.py`).
+- Gender falls back on the _Males_ / _Females_ categories; the debut on the French wiki.
+- `rank` is the current one, folded to Regular → Ranker → High Ranker. `family` is the Great
+  Family (or Zahard), else `None`.
+- `debutArc` folds the first appearance (volume + chapter) into 8 story parts, using the chapter
+  ranges of the wiki's _List of Arcs_.
+- Hair and eye colours are folded to a base palette. Colours that are also a character's name
+  (White, Grey) stay untranslated, since the value map is shared with the name column.
+- `quote` is the shortest English quote that ends a sentence and does not say the speaker's own
+  name. Its French comes from the French wiki when it has the same quote (same chapter);
+  otherwise it is a translation made for the game, in `scripts/data/tog_quotes_fr.json`.
+- Portraits are the wiki's page images: webtoon panels, so some carry speech bubbles.

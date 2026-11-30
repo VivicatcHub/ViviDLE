@@ -1,7 +1,7 @@
 {
   "name": "vividle",
   "version": "0.1.0",
-  "description": "A daily character-guessing game for Naruto and One Piece, driven entirely by JSON.",
+  "description": "A daily character-guessing game for Naruto, One Piece and Tower of God, driven entirely by JSON.",
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Vivicaty",
   "scripts": {

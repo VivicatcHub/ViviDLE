@@ -31,10 +31,10 @@ the same character within a level.
 
 Every character carries a `difficulty`, and each level is played as its own game:
 
-| Level | In the UI | Who is in it                                    | Naruto | One Piece |
-| ----- | --------- | ----------------------------------------------- | ------ | --------- |
-| 1     | Easy      | The names every fan knows by heart              | 85     | 75        |
-| 2     | Hard      | Deep cuts: not every fan remembers the name     | 85     | 92        |
+| Level | In the UI | Who is in it                                    | Naruto | One Piece | Tower of God |
+| ----- | --------- | ----------------------------------------------- | ------ | --------- | ------------ |
+| 1     | Easy      | The names every fan knows by heart              | 85     | 75        | 57           |
+| 2     | Hard      | Deep cuts: not every fan remembers the name     | 85     | 92        | 123          |
 
 A difficulty is a **roster**, not a scoring rule: it decides which characters the answer is drawn
 from _and_ which ones the search box accepts. Each level keeps its own progress, distribution and

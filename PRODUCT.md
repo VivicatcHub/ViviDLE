@@ -8,7 +8,7 @@ web
 
 ## Users
 
-Fans of the bundled series (Naruto, One Piece) who land on the site from a shared link or a search, often with no prior context, and play the day's puzzles in a few minutes. They play as much on a phone (commute, break) as on a desktop. Many come back daily for their streak, and some play more than one universe in the same sitting.
+Fans of the bundled series (Naruto, One Piece, Tower of God) who land on the site from a shared link or a search, often with no prior context, and play the day's puzzles in a few minutes. They play as much on a phone (commute, break) as on a desktop. Many come back daily for their streak, and some play more than one universe in the same sitting.
 
 ## Product Purpose
 
