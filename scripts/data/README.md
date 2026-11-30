@@ -38,6 +38,16 @@ pip install -r requirements.txt
 | 6     | `op_i18n.py`          | Writes `public/data/onepiece/i18n/fr.json`                     |
 | 7     | `op_extras.py`        | Adds devil fruit names, status, occupation (+ FR); bounties in berries |
 
+## Tower of God (Tower of God Wiki)
+
+| Order | Script         | Does                                                                          |
+| ----- | -------------- | ----------------------------------------------------------------------------- |
+| 1     | `tog_fetch.py` | Fetches EN + FR infoboxes of the ~260 most-developed characters (slow: ~40 min) |
+| 2     | `tog_build.py` | Writes `public/data/towerofgod/characters.json` + `i18n/fr.json`, and a report |
+
+`tog_quotes_fr.json` holds the French of the quotes the French wiki lacks; `tog_build.py` lists any
+new one to translate under `quotes_to_translate` in `.cache/tog_report.json`.
+
 ## Helpers
 
 - `wiki.py` — cached MediaWiki API client shared by every script.

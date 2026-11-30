@@ -1,0 +1,76 @@
+{
+  "id": "towerofgod",
+  "name": "Tower of God",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
+    { "key": "species", "label": "Species", "type": "text", "icon": "🧬" },
+    { "key": "affiliation", "label": "Affiliation", "type": "text", "icon": "🤝" },
+    { "key": "family", "label": "Family", "type": "text", "icon": "👑" },
+    {
+      "key": "rank",
+      "label": "Rank",
+      "type": "ordinal",
+      "icon": "⭐",
+      "order": ["Regular", "Ranker", "High Ranker"]
+    },
+    { "key": "position", "label": "Position", "type": "text", "icon": "🎯" },
+    {
+      "key": "debutArc",
+      "label": "Debut arc",
+      "type": "ordinal",
+      "icon": "📖",
+      "order": [
+        "Part 1",
+        "The Prince of Zahard",
+        "The Workshop Battle",
+        "The Hell Train",
+        "The Last Station",
+        "Wolhaiksong",
+        "The Nest",
+        "The Lo Po Bia War"
+      ]
+    },
+    { "key": "status", "label": "Status", "type": "text", "icon": "💓" },
+    { "key": "age", "label": "Age", "type": "number", "icon": "🎂" },
+    { "key": "hairColor", "label": "Hair", "type": "text", "icon": "💇" },
+    { "key": "eyeColor", "label": "Eyes", "type": "text", "icon": "👁️" },
+    { "key": "location", "label": "Location", "type": "text", "icon": "🗼" },
+    { "key": "occupation", "label": "Occupation", "type": "text", "icon": "💼" },
+    { "key": "sobriquet", "label": "Nickname", "type": "text", "icon": "🏷️" },
+    { "key": "quote", "label": "Quote", "type": "text", "icon": "💬" }
+  ],
+  "games": {
+    "classic": {
+      "attributes": [
+        "image",
+        "name",
+        "gender",
+        "species",
+        "affiliation",
+        "family",
+        "rank",
+        "position",
+        "debutArc"
+      ]
+    },
+    "value": {
+      "attributes": ["quote"]
+    },
+    "hidden": {
+      "levels": 6
+    },
+    "zoomed": {
+      "levels": 6
+    }
+  },
+  "hints": ["status", "hairColor", "location", "eyeColor", "age"],
+  "vivreCard": {
+    "highlight": ["family", "affiliation", "position", "debutArc"],
+    "filters": ["family", "rank", "position", "gender"]
+  }
+}
