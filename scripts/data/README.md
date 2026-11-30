@@ -36,6 +36,7 @@ pip install -r requirements.txt
 | 4     | `op_attacks_check.py` | Checks every attack against the character's EN and FR pages    |
 | 5     | `op_final.py`         | Writes `public/data/onepiece/characters.json` + i18n values     |
 | 6     | `op_i18n.py`          | Writes `public/data/onepiece/i18n/fr.json`                     |
+| 7     | `op_extras.py`        | Adds devil fruit names, status, occupation (+ FR); bounties in berries |
 
 ## Helpers
 

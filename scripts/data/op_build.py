@@ -120,10 +120,7 @@ def bounty(raw_html):
         n = int(re.sub(r"[,.]", "", m.group()))
         (struck if "<s>" in seg else live).append(n)
     n = live[0] if live else (struck[0] if struck else None)
-    if n is None:
-        return None
-    m = n / 1_000_000
-    return int(m) if m == int(m) else round(m, 4)
+    return n  # whole berries; the app formats them compactly
 
 
 def first_chapter(first):

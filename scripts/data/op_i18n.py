@@ -17,7 +17,7 @@ CREW_OVERRIDE = {
 }
 
 VOCAB = {
-    "M berries": "M de berrys",
+    "berries": "berrys",
     "Male": "Homme", "Female": "Femme", "Other": "Autre",
     "None": "Aucun",
     "Armament": "Armement", "Conqueror's": "des Rois",
@@ -43,7 +43,7 @@ def main():
             for item in v if isinstance(v, list) else [v]:
                 if isinstance(item, str):
                     used.add(item)
-    used.add("M berries")
+    used.add("berries")
     values = {}
     for crew in {c["crew"] for c in CHARS}:
         fr = CREW_OVERRIDE.get(crew, CREW_FR.get(crew))
