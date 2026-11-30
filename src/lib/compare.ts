@@ -46,9 +46,22 @@ export function formatValue(
   if (!hasValue(value)) return UNKNOWN;
   if (Array.isArray(value))
     return value.map((entry) => localize(String(entry))).join(", ");
-  if (attribute.type === "number" && attribute.unit)
-    return `${value} ${attribute.unit}`;
+  if (attribute.type === "number") {
+    const number =
+      attribute.format === "compact" && typeof value === "number"
+        ? compactNumber(value, attribute.locale)
+        : String(value);
+    return attribute.unit ? `${number} ${attribute.unit}` : number;
+  }
   return localize(String(value));
+}
+
+/** 3,000,000,000 → "3B" (en) / "3 Md" (fr); three significant digits. */
+export function compactNumber(value: number, locale = "en"): string {
+  return new Intl.NumberFormat(locale, {
+    notation: "compact",
+    maximumSignificantDigits: 3,
+  }).format(value);
 }
 
 function ordinalIndex(value: AttributeValue, attribute: AttributeDef): number {

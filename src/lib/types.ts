@@ -14,6 +14,10 @@ export interface AttributeDef {
   type: AttributeType;
   order?: string[];
   unit?: string;
+  /** `compact` writes big numbers short: 3,000,000,000 → "3B" / "3 Md". */
+  format?: "compact";
+  /** BCP 47 language the numbers are written in; set by `localizeConfig`. */
+  locale?: string;
   icon?: string;
   symbols?: Record<string, string>;
 }
@@ -44,6 +48,11 @@ export interface DatasetConfig {
     hidden: ImageGameConfig;
     zoomed: ImageGameConfig;
   };
+  /**
+   * Fields offered as hints after enough wrong guesses, weakest first. A game
+   * skips the ones it already shows, and the answer's empty ones.
+   */
+  hints?: string[];
   vivreCard?: {
     highlight: string[];
     filters?: string[];

@@ -150,7 +150,7 @@ export function DatasetProvider({
           : null;
         if (cancelled) return;
         const sorted = [...characters].sort((a, b) => a.id - b.id);
-        const localized = localizeConfig(config, messages);
+        const localized = localizeConfig(config, messages, language);
         setState({
           id,
           language,

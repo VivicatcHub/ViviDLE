@@ -40,16 +40,16 @@ export function valueLocalizer(messages: DatasetMessages | null): ValueLocalizer
 export function localizeConfig(
   config: DatasetConfig,
   messages: DatasetMessages | null,
+  language = "en",
 ): DatasetConfig {
-  if (!messages?.attributes && !messages?.values) return config;
-
-  const labels = messages.attributes ?? {};
-  const values = messages.values ?? {};
+  const labels = messages?.attributes ?? {};
+  const values = messages?.values ?? {};
 
   const attributes: AttributeDef[] = config.attributes.map((attribute) => ({
     ...attribute,
     label: labels[attribute.key] ?? attribute.label,
     ...(attribute.unit ? { unit: values[attribute.unit] ?? attribute.unit } : {}),
+    ...(attribute.type === "number" ? { locale: language } : {}),
   }));
 
   return { ...config, attributes };

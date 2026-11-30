@@ -41,7 +41,8 @@
       "label": "Bounty",
       "type": "number",
       "icon": "💰",
-      "unit": "M berries"
+      "unit": "berries",
+      "format": "compact"
     },
     { "key": "age", "label": "Age", "type": "number", "icon": "🎂" },
     { "key": "hairColor", "label": "Hair", "type": "text", "icon": "💇" },
@@ -51,6 +52,19 @@
       "label": "Signature attack",
       "type": "text",
       "icon": "💥"
+    },
+    {
+      "key": "devilFruit",
+      "label": "Fruit name",
+      "type": "text",
+      "icon": "🍎"
+    },
+    { "key": "status", "label": "Status", "type": "text", "icon": "💓" },
+    {
+      "key": "occupation",
+      "label": "Occupation",
+      "type": "text",
+      "icon": "⚓"
     }
   ],
   "games": {
@@ -68,7 +82,7 @@
       ]
     },
     "value": {
-      "attributes": ["title", "signatureAttack"]
+      "attributes": ["devilFruit"]
     },
     "hidden": {
       "levels": 6
@@ -77,6 +91,7 @@
       "levels": 6
     }
   },
+  "hints": ["status", "age", "occupation", "title"],
   "portraits": {
     "symbolKey": "crew",
     "emblem": "flag"
