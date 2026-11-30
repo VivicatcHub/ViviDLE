@@ -1,17 +1,18 @@
 import * as React from "react";
-import { Trans, useTranslation } from "react-i18next";
+import { useTranslation } from "react-i18next";
 import { Grid3x3 } from "lucide-react";
 
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
 import { GuessGrid, type GuessRow } from "@/components/GuessGrid";
+import { HintPanel } from "@/components/HintPanel";
 import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame } from "@/hooks/useDailyGame";
 import { difficultyLabel, gameShareLabel } from "@/i18n/labels";
 import { compareCharacter, resultsToEmoji } from "@/lib/compare";
-import { characterName } from "@/lib/search";
+import { pickHints } from "@/lib/hints";
 import type { AttributeDef, Difficulty } from "@/lib/types";
 
 export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
@@ -29,6 +30,18 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   );
 
   const game = useDailyGame("classic", difficulty);
+
+  const hints = React.useMemo(
+    () =>
+      pickHints(
+        game.answer,
+        config,
+        attributeMap,
+        settings.attributes,
+        localizeValue,
+      ),
+    [game.answer, config, attributeMap, settings.attributes, localizeValue],
+  );
 
   const guessRows = React.useMemo<GuessRow[]>(
     () =>
@@ -148,25 +161,12 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
         />
       )}
 
-      {game.guesses.length === 0 && (
-        <p className="text-muted-foreground rounded-lg border border-dashed p-6 text-center text-sm">
-          {t("play.classicHint")}
-          {freeRow && ` ${t("play.classicFreeHint")}`}
-        </p>
+      {game.status === "playing" && (
+        <HintPanel key={game.answer.id} hints={hints} wrong={game.wrong} />
       )}
 
       {rows.length > 0 && (
         <GuessGrid attributes={attributes} rows={rows} config={config} />
-      )}
-
-      {game.status !== "playing" && (
-        <p className="text-muted-foreground text-center text-sm">
-          <Trans
-            i18nKey="play.answerWas"
-            values={{ name: characterName(game.answer, config) }}
-            components={[<strong key="name" />]}
-          />
-        </p>
       )}
     </div>
   );

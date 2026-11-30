@@ -21,6 +21,10 @@ export interface DailyGame {
   day: number;
   difficulty: Difficulty;
   answer: Character;
+  /** The guess that won — the answer itself, or a twin `matches` accepted. */
+  solvedBy: Character | undefined;
+  /** Guesses that missed. */
+  wrong: number;
   previousAnswer: Character | undefined;
   guesses: Character[];
   status: GameStatus;
@@ -43,6 +47,11 @@ export function useDailyGame(
   gameId: GameId,
   difficulty: Difficulty,
   eligible?: (character: Character) => boolean,
+  /**
+   * Also counts a guess as right when it is not the answer but cannot be told
+   * apart from it — two characters who ate the same fruit, say.
+   */
+  matches?: (guess: Character, answer: Character) => boolean,
 ): DailyGame {
   const { dataset, datasetId } = useDatasetContext();
   const day = usePuzzleDay();
@@ -136,9 +145,9 @@ export function useDailyGame(
       const next = [...guesses, character];
       setGuesses(next);
 
-      if (character.id === answer.id) {
+      if (character.id === answer.id || matches?.(character, answer)) {
         finish(next, "won");
-        markCharacterFound(datasetId, answer.id);
+        markCharacterFound(datasetId, character.id);
         celebrateVictory();
       } else {
         saveProgress(datasetId, gameId, difficulty, {
@@ -148,7 +157,7 @@ export function useDailyGame(
         });
       }
     },
-    [answer.id, datasetId, day, difficulty, finish, gameId, guesses, status],
+    [answer, datasetId, day, difficulty, finish, gameId, guesses, matches, status],
   );
 
   const giveUp = React.useCallback(() => {
@@ -164,10 +173,15 @@ export function useDailyGame(
     [characters, guesses],
   );
 
+  const solvedBy = status === "won" ? guesses[guesses.length - 1] : undefined;
+  const wrong = guesses.length - (solvedBy ? 1 : 0);
+
   return {
     day,
     difficulty,
     answer,
+    solvedBy,
+    wrong,
     previousAnswer,
     guesses,
     status,

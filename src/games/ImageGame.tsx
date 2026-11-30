@@ -5,6 +5,7 @@ import { Eye, ZoomIn } from "lucide-react";
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
 import { GuessList } from "@/components/GuessList";
+import { HintPanel } from "@/components/HintPanel";
 import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
@@ -12,6 +13,7 @@ import { useDailyGame } from "@/hooks/useDailyGame";
 import { difficultyLabel, gameShareLabel } from "@/i18n/labels";
 import { hasValue } from "@/lib/compare";
 import { dailyPick } from "@/lib/daily";
+import { pickHints } from "@/lib/hints";
 import { characterName } from "@/lib/search";
 import type { Character, Difficulty } from "@/lib/types";
 import { assetUrl } from "@/lib/utils";
@@ -39,7 +41,7 @@ interface ImageGameProps {
 export function ImageGame({ mode, difficulty }: ImageGameProps) {
   const { t: translate } = useTranslation();
   const dataset = useDataset();
-  const { config } = dataset;
+  const { config, attributeMap, localizeValue } = dataset;
   const settings = config.games[mode];
   const levels = settings.levels ?? 6;
   const imageKey = settings.imageKey ?? config.imageKey;
@@ -53,6 +55,11 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
 
   const game = useDailyGame(mode, difficulty, eligible);
   const solved = game.status !== "playing";
+
+  const hints = React.useMemo(
+    () => pickHints(game.answer, config, attributeMap, [], localizeValue),
+    [game.answer, config, attributeMap, localizeValue],
+  );
 
   const step = Math.min(game.guesses.length, levels);
   const progress = solved ? 1 : step / levels;
@@ -171,7 +178,15 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
           )}
         </div>
 
-        <div className="flex w-full max-w-xs items-center gap-1.5" aria-hidden>
+        <div
+          className="flex w-full max-w-xs items-center gap-1.5"
+          role="img"
+          aria-label={
+            solved
+              ? translate("play.revealed")
+              : translate("play.reveal", { step, levels })
+          }
+        >
           {Array.from({ length: levels }, (_, index) => (
             <div
               key={index}
@@ -181,12 +196,11 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
             />
           ))}
         </div>
-        <p className="text-muted-foreground text-xs">
-          {solved
-            ? translate("play.revealed")
-            : translate("play.reveal", { step, levels })}
-        </p>
       </div>
+
+      {game.status === "playing" && (
+        <HintPanel key={game.answer.id} hints={hints} wrong={game.wrong} />
+      )}
 
       {game.status === "playing" ? (
         <div className="flex flex-col gap-2">

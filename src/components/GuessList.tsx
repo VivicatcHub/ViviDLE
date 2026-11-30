@@ -1,4 +1,3 @@
-import type * as React from "react";
 import { Check, X } from "lucide-react";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
@@ -10,22 +9,15 @@ interface GuessListProps {
   guesses: Character[];
   answer: Character;
   config: DatasetConfig;
-  /**
-   * Optional per-guess annotation shown between the name and the result icon.
-   * The Value game uses it to reveal each guess's own value for the clued
-   * attribute, so the player can see how close they were.
-   */
-  valueFor?: (character: Character) => React.ReactNode;
 }
 
-export function GuessList({ guesses, answer, config, valueFor }: GuessListProps) {
+export function GuessList({ guesses, answer, config }: GuessListProps) {
   if (guesses.length === 0) return null;
 
   return (
     <ul className="flex flex-col gap-1.5">
       {[...guesses].reverse().map((character) => {
         const correct = character.id === answer.id;
-        const value = valueFor?.(character);
         return (
           <li
             key={character.id}
@@ -41,18 +33,8 @@ export function GuessList({ guesses, answer, config, valueFor }: GuessListProps)
               name={characterName(character, config)}
               className="size-10 shrink-0 rounded-md"
             />
-            <span className="flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:gap-3">
-              <span className="max-w-full truncate">
-                {characterName(character, config)}
-              </span>
-              {value != null && value !== "" && (
-                <span
-                  title={typeof value === "string" ? value : undefined}
-                  className="line-clamp-2 min-w-0 rounded-md bg-black/15 px-2 py-0.5 text-xs font-semibold tabular-nums sm:ml-auto sm:max-w-[60%] sm:text-right"
-                >
-                  {value}
-                </span>
-              )}
+            <span className="min-w-0 flex-1 truncate">
+              {characterName(character, config)}
             </span>
             {correct ? (
               <Check className="size-4 shrink-0" />

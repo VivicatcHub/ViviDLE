@@ -141,6 +141,7 @@
       "levels": 6
     }
   },
+  "hints": ["status", "age", "occupation", "ninja-rank", "species"],
   "vivreCard": {
     "highlight": [],
     "filters": ["gender"]
