@@ -31,6 +31,7 @@
         background: #0d0d1f;
       }
       .boot-splash[data-universe="onepiece"] { background: #00111d; }
+      .boot-splash[data-universe="towerofgod"] { background: #0e0917; }
       .boot-splash img {
         width: min(40vw, 180px);
         height: auto;
@@ -57,7 +58,7 @@
       (function () {
         var base = "%BASE_URL%".replace(/\/$/, "");
         var id = location.pathname.slice(base.length).split("/")[1];
-        if (id !== "onepiece" && id !== "naruto") return;
+        if (["naruto", "onepiece", "towerofgod"].indexOf(id) < 0) return;
         var dir = base + "/brand/" + id + "/";
         var set = function (el, attr, file) { if (el) el.setAttribute(attr, dir + file); };
         set(document.getElementById("brand-ico"), "href", "favicon.ico");

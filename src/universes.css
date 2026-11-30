@@ -129,6 +129,70 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Tower of God — shinsu.
+ * Void black lit by Bam's violet shinsu; the Tower rising off the page; the
+ * house sans pushed to its widest and heaviest for display.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="towerofgod"] {
+  --display-face: "Archivo Variable", "Segoe UI", sans-serif;
+
+  --background: oklch(0.966 0.012 300);
+  --foreground: oklch(0.21 0.05 298);
+  --card: oklch(0.994 0.004 300);
+  --card-foreground: oklch(0.21 0.05 298);
+  --popover: oklch(0.996 0.003 300);
+  --popover-foreground: oklch(0.21 0.05 298);
+  --secondary: oklch(0.928 0.022 300);
+  --secondary-foreground: oklch(0.27 0.05 298);
+  --muted: oklch(0.932 0.019 300);
+  --muted-foreground: oklch(0.47 0.045 298);
+  --accent: oklch(0.912 0.03 300);
+  --accent-foreground: oklch(0.23 0.05 298);
+  --border: oklch(0.86 0.028 300);
+  --input: oklch(0.83 0.033 300);
+
+  --shell-foreground: oklch(0.18 0.05 298);
+  --primary-foreground: var(--shell-foreground);
+  --motif: oklch(0.36 0.12 298 / 0.07);
+}
+
+:root.dark[data-universe="towerofgod"] {
+  --background: oklch(0.155 0.03 298);
+  --foreground: oklch(0.955 0.012 300);
+  --card: oklch(0.195 0.038 298);
+  --card-foreground: oklch(0.955 0.012 300);
+  --popover: oklch(0.215 0.042 298);
+  --popover-foreground: oklch(0.955 0.012 300);
+  --secondary: oklch(0.25 0.042 298);
+  --secondary-foreground: oklch(0.955 0.012 300);
+  --muted: oklch(0.25 0.042 298);
+  --muted-foreground: oklch(0.74 0.04 300);
+  --accent: oklch(0.285 0.052 298);
+  --accent-foreground: oklch(0.955 0.012 300);
+  --border: oklch(0.82 0.08 300 / 15%);
+  --input: oklch(0.82 0.08 300 / 20%);
+
+  --primary-foreground: var(--shell-foreground);
+  --motif: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+:root[data-universe="towerofgod"] .font-display {
+  font-stretch: 125%;
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+
+:root[data-universe="towerofgod"] body {
+  /* Shinsu welling up from below, where the Tower stands. */
+  background-image: radial-gradient(
+    60rem 34rem at 50% 108%,
+    color-mix(in oklab, var(--primary) 13%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
  * The motif layer behind the page (UniverseBackdrop).
  * ------------------------------------------------------------------------- */
 
@@ -149,6 +213,16 @@
   --seal-size: min(78vmin, 46rem);
   width: var(--seal-size);
   height: var(--seal-size);
+}
+
+/* Tower of God: the Tower along the right edge, rising out of sight. */
+.universe-backdrop__tower {
+  position: absolute;
+  bottom: 0;
+  right: max(-2rem, calc(50vw - 36rem));
+  height: 100%;
+  width: auto;
+  aspect-ratio: 120 / 600;
 }
 
 /* One Piece: curls composed along both outer margins, densest near the

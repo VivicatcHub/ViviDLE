@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
  * Every universe gets the same three slots — a mark beside its name, a motif
  * behind the page and an emblem around the answer in the result panel — and
  * fills them from its own power system: Naruto with a fūinjutsu seal, One
- * Piece with a devil fruit and the black coat of armament Haki. A universe
+ * Piece with a devil fruit and the black coat of armament Haki, Tower of God
+ * with shinsu — a baang and its orbits — and the Tower itself. A universe
  * with no art here falls back to plain defaults, so adding one stays
  * data-only.
  */
@@ -410,6 +411,135 @@ function CurlStrip({ side }: { side: "left" | "right" }) {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Tower of God — shinsu                                                    */
+/* ------------------------------------------------------------------------ */
+
+/** A point on an ellipse centred on (cx, cy), tilted by `tilt`°. */
+function onOrbit(
+  cx: number,
+  cy: number,
+  rx: number,
+  ry: number,
+  tilt: number,
+  angle: number,
+): Point {
+  const [a, t] = [rad(angle), rad(tilt)];
+  const [x, y] = [rx * Math.cos(a), ry * Math.sin(a)];
+  return [cx + x * Math.cos(t) - y * Math.sin(t), cy + x * Math.sin(t) + y * Math.cos(t)];
+}
+
+/** Two shinsu orbits crossing around the answer, and the baang each carries. */
+const ORBITS = [
+  { tilt: -28, orb: onOrbit(CX, CY, 94, 36, -28, -38) },
+  { tilt: 28, orb: onOrbit(CX, CY, 94, 36, 28, 152) },
+];
+
+/** A baang — a ball of shinsu with its orbit: the header mark. */
+function BaangMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <circle cx={100} cy={100} r={38} fill="currentColor" stroke="none" />
+      <ellipse
+        cx={100}
+        cy={100}
+        rx={88}
+        ry={34}
+        strokeWidth={14}
+        transform="rotate(-28 100 100)"
+      />
+    </svg>
+  );
+}
+
+/**
+ * The shinsu closing in: two orbits draw around the answer and a baang lands
+ * on each. Lost, the orbits stay, still and muted.
+ */
+function ShinsuFrame({ charged }: { charged: boolean }) {
+  const draw = charged ? "seal-draw" : undefined;
+  const mark = charged ? "seal-mark" : undefined;
+  const delay = (ms: number) =>
+    charged ? { animationDelay: `${ms}ms` } : undefined;
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <circle cx={CX} cy={CY} r={62} fill="currentColor" fillOpacity={0.1} stroke="none" />
+      <circle cx={CX} cy={CY} r={53} strokeWidth={3.5} pathLength={1} className={draw} />
+      {ORBITS.map(({ tilt, orb }, index) => (
+        <React.Fragment key={tilt}>
+          <ellipse
+            cx={CX}
+            cy={CY}
+            rx={94}
+            ry={36}
+            strokeWidth={index ? 2 : 3}
+            transform={`rotate(${tilt} ${CX} ${CY})`}
+            pathLength={1}
+            className={draw}
+            style={delay(160 + index * 140)}
+          />
+          <circle
+            cx={fmt(orb[0])}
+            cy={fmt(orb[1])}
+            r={index ? 6 : 8}
+            fill="currentColor"
+            stroke="none"
+            className={mark}
+            style={delay(520 + index * 120)}
+          />
+        </React.Fragment>
+      ))}
+    </svg>
+  );
+}
+
+/** Floors of the Tower, bottom up: the band each one draws around the shaft. */
+const TOWER_FLOORS = Array.from({ length: 14 }, (_, index) => {
+  const y = 590 - index * 44 - index * index * 0.9;
+  const half = 34 - (590 - y) * 0.045;
+  return { y: fmt(y), half: fmt(Math.max(half, 6)) };
+});
+
+/** The Tower, a tapered shaft rising off the top of the page, its floors banded. */
+function TowerShaft({ className }: { className?: string }) {
+  const last = TOWER_FLOORS[TOWER_FLOORS.length - 1];
+  return (
+    <svg
+      viewBox="0 0 120 600"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      className={className}
+      aria-hidden
+    >
+      <path d={`M${60 - 34} 600 L${60 - last.half} 0 M${60 + 34} 600 L${60 + last.half} 0`} strokeWidth={2} />
+      {TOWER_FLOORS.map(({ y, half }) => (
+        <ellipse key={y} cx={60} cy={y} rx={half} ry={fmt(half * 0.22)} strokeWidth={1.4} />
+      ))}
+      {[
+        [18, 470, 3],
+        [104, 360, 2.2],
+        [12, 250, 1.8],
+        [100, 150, 2.6],
+      ].map(([cx, cy, r]) => (
+        <circle key={cy} cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
+      ))}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
 /* The three slots                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -423,6 +553,7 @@ export function UniverseMark({
 }) {
   if (universe === "naruto") return <NarutoMark className={className} />;
   if (universe === "onepiece") return <DevilFruitMark className={className} />;
+  if (universe === "towerofgod") return <BaangMark className={className} />;
   return (
     <span
       aria-hidden
@@ -462,6 +593,13 @@ export function UniverseBackdrop({
       </div>
     );
   }
+  if (universe === "towerofgod") {
+    return (
+      <div className="universe-backdrop" aria-hidden>
+        <TowerShaft className="universe-backdrop__tower" />
+      </div>
+    );
+  }
   return null;
 }
 
@@ -488,13 +626,18 @@ export function UniverseSeal({
       <NarutoFrame sealed={won} />
     ) : universe === "onepiece" ? (
       <DevilFruitFrame coated={won} />
+    ) : universe === "towerofgod" ? (
+      <ShinsuFrame charged={won} />
     ) : (
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
         <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
       </svg>
     );
 
-  const skinned = universe === "naruto" || universe === "onepiece";
+  const skinned =
+    universe === "naruto" ||
+    universe === "onepiece" ||
+    universe === "towerofgod";
   return (
     <div
       className={cn(
