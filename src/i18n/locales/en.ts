@@ -119,6 +119,12 @@ export const en = {
     cellLower: "{{attribute}}: {{value}} — the answer is lower",
   },
 
+  notFound: {
+    title: "Page not found",
+    message: "This page doesn't exist — or not anymore.",
+    home: "Back to the game",
+  },
+
   hints: {
     aria: "Hints",
     reveal: "Show",

@@ -31,6 +31,7 @@ import {
 } from "@/data/DatasetProvider";
 import { useDatasetTheme } from "@/hooks/useDatasetTheme";
 import { GamePage } from "@/pages/GamePage";
+import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
 import { applyBrandIcons } from "@/lib/brand";
@@ -81,7 +82,7 @@ function DatasetRoutes() {
             {/* Without a difficulty segment GamePage redirects to the preferred one. */}
             <Route path="game/:mode" element={<GamePage />} />
             <Route path="game/:mode/:difficulty" element={<GamePage />} />
-            <Route path="*" element={<Navigate to={home} replace />} />
+            <Route path="*" element={<NotFoundPage universe={datasetId} />} />
           </Routes>
         </DatasetGate>
       </Shell>
@@ -91,7 +92,8 @@ function DatasetRoutes() {
 
 /**
  * Sends a universe-less URL to the preferred universe, keeping the rest of the
- * path: `/game/value` — an old bookmark — becomes `/naruto/game/value`.
+ * path: `/game/value` — an old bookmark — becomes `/naruto/game/value`. Any
+ * other unknown address gets the 404 page.
  */
 function DatasetRedirect() {
   const location = useLocation();
@@ -114,6 +116,14 @@ function DatasetRedirect() {
   }
 
   const keepsPath = /^\/(game|vivre-card|stats)(\/|$)/.test(location.pathname);
+  // Neither the home page nor an old bookmark: an address that never existed.
+  if (!keepsPath && location.pathname !== "/") {
+    return (
+      <Shell>
+        <NotFoundPage />
+      </Shell>
+    );
+  }
   const rest = keepsPath ? location.pathname : "/game/classic";
   return <Navigate to={`/${fallback}${rest}${location.search}`} replace />;
 }

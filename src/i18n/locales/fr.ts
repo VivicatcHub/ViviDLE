@@ -112,6 +112,12 @@ export const fr: Catalogue = {
     cellLower: "{{attribute}} : {{value}} — la réponse est plus basse",
   },
 
+  notFound: {
+    title: "Page introuvable",
+    message: "Cette page n'existe pas — ou plus.",
+    home: "Retour au jeu",
+  },
+
   hints: {
     aria: "Indices",
     reveal: "Voir",
