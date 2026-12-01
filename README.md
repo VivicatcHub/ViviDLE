@@ -13,13 +13,13 @@ and you have a new game.
 Ships with **170 Naruto**, **167 One Piece** and **180 Tower of God** characters, checked against
 the English and French Fandom wikis. In French by default, English one tap away.
 
-| Naruto                                              | One Piece                                                 |
-| --------------------------------------------------- | --------------------------------------------------------- |
-| ![Classic game, Naruto](docs/screenshots/naruto-classic.webp) | ![Classic game, One Piece](docs/screenshots/onepiece-classic.webp) |
+| Naruto                                                        | One Piece                                                          | Tower of God                                                             |
+| ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| ![Classic game, Naruto](docs/screenshots/naruto-classic.webp) | ![Classic game, One Piece](docs/screenshots/onepiece-classic.webp) | ![Classic game, Tower of God](docs/screenshots/towerofgod-classic.webp) |
 
-| Vivre Card                                               | Mobile                                                  |
-| -------------------------------------------------------- | ------------------------------------------------------- |
-| ![Vivre Card, One Piece](docs/screenshots/vivre-card.webp) | <img src="docs/screenshots/mobile.webp" alt="Value game on mobile" width="260"> |
+| Vivre Card                                                 | Mobile                                                                                        |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ![Vivre Card, One Piece](docs/screenshots/vivre-card.webp) | <img src="docs/screenshots/mobile.webp" alt="Value game on mobile, Tower of God" width="260"> |
 
 ## Games
 
