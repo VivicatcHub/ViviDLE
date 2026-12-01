@@ -24,7 +24,7 @@ see [A colour per universe](#a-colour-per-universe)).
   "datasets": [
     { "id": "naruto", "name": "Naruto", "color": "#f97316" },
     { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9" },
-    { "id": "towerofgod", "name": "Tower of God", "color": "#8b5cf6" }
+    { "id": "towerofgod", "name": "Tower of God", "color": "#e01a4f" }
   ]
 }
 ```
