@@ -521,7 +521,11 @@ def main():
         },
         "values": dict(sorted(values.items())),
     }
-    json.dump(fr, open(os.path.join(OUT, "i18n/fr.json"), "w"), ensure_ascii=False, indent=2)
+    # `games` (what the universe calls its mini games) is hand-written: carry it over.
+    fr_path = os.path.join(OUT, "i18n/fr.json")
+    if os.path.exists(fr_path):
+        fr = {"attributes": fr["attributes"], "games": json.load(open(fr_path)).get("games", {}), "values": fr["values"]}
+    json.dump(fr, open(fr_path, "w"), ensure_ascii=False, indent=2)
     open(os.path.join(OUT, "i18n/fr.json"), "a").write("\n")
 
     report["quotes_to_translate"] = [c["quote"] for c in chars if c.get("quote") and c["quote"] not in values]

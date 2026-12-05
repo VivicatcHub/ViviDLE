@@ -1,6 +1,20 @@
 /** Dispatched the instant a puzzle is solved so a mounted overlay can party. */
 export const VICTORY_EVENT = "vividle:victory";
 
+/** How long the confetti falls: long enough to outlast the slowest piece. */
+export const CELEBRATION_MS = 4200;
+
+let celebratedAt = Number.NEGATIVE_INFINITY;
+
+/**
+ * Milliseconds left in the confetti shower, 0 when none is falling. The result
+ * card waits this long before offering the next puzzle, so the offer lands
+ * once the party is over rather than under it.
+ */
+export function celebrationLeft(now: number = Date.now()): number {
+  return Math.max(0, celebratedAt + CELEBRATION_MS - now);
+}
+
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
@@ -20,5 +34,8 @@ export function celebrateVictory(): void {
   requestAnimationFrame(() =>
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }),
   );
-  if (!reduce) window.dispatchEvent(new Event(VICTORY_EVENT));
+  if (!reduce) {
+    celebratedAt = Date.now();
+    window.dispatchEvent(new Event(VICTORY_EVENT));
+  }
 }

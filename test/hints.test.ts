@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { compactNumber, formatValue } from "../src/lib/compare.ts";
-import { HINT_THRESHOLDS, pickHints } from "../src/lib/hints.ts";
+import { HINT_THRESHOLDS, hintKeys, pickHints } from "../src/lib/hints.ts";
 import type { AttributeDef, Character, DatasetConfig } from "../src/lib/types.ts";
 
 const attrs: AttributeDef[] = [
@@ -12,19 +12,28 @@ const attrs: AttributeDef[] = [
   { key: "rank", label: "Rank", type: "text" },
 ];
 const map = Object.fromEntries(attrs.map((a) => [a.key, a]));
-const config = { hints: ["status", "age", "occupation", "rank"] } as DatasetConfig;
+const config = {
+  hints: ["status", "age", "occupation", "rank"],
+  games: { classic: { attributes: [] }, value: { attributes: [], hints: ["rank", "occupation"] }, hidden: {}, zoomed: {} },
+} as unknown as DatasetConfig;
 const answer = { id: 1, status: "Alive", age: 19, occupation: "", rank: "Kage" } as Character;
 
 describe("pickHints", () => {
   it("skips empty fields and caps at three, weakest first", () => {
-    const hints = pickHints(answer, config, map, []);
+    const hints = pickHints(answer, config, "classic", map, []);
     assert.deepEqual(hints.map((h) => h.attribute.key), ["status", "age", "rank"]);
     assert.deepEqual(hints.map((h) => h.unlocksAt), [...HINT_THRESHOLDS]);
   });
 
   it("never hints a field the game already shows", () => {
-    const hints = pickHints(answer, config, map, ["status"]);
+    const hints = pickHints(answer, config, "classic", map, ["status"]);
     assert.deepEqual(hints.map((h) => h.attribute.key), ["age", "rank"]);
+  });
+
+  it("puts a game's own hints first, the universe's after", () => {
+    assert.deepEqual(hintKeys(config, "value"), ["rank", "occupation", "status", "age"]);
+    const hints = pickHints(answer, config, "value", map, []);
+    assert.deepEqual(hints.map((h) => h.attribute.key), ["rank", "status", "age"]);
   });
 });
 

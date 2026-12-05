@@ -13,7 +13,7 @@
 import type { TFunction } from "i18next";
 
 import { difficultySlug } from "@/lib/difficulty";
-import type { Difficulty, GameId } from "@/lib/types";
+import type { DatasetConfig, Difficulty, GameId } from "@/lib/types";
 
 export function difficultyLabel(t: TFunction, level: Difficulty): string {
   return t(`difficulty.${difficultySlug(level)}.label`);
@@ -31,11 +31,41 @@ export function difficultyTooltip(t: TFunction, level: Difficulty): string {
   });
 }
 
-export function gameLabel(t: TFunction, id: GameId): string {
-  return t(`games.${id}.label`);
+/**
+ * A mini game's name. Pass the universe's config wherever there is one: a
+ * universe can name a game after what it shows ("Quote", "Fruit", "Jutsu").
+ */
+export function gameLabel(
+  t: TFunction,
+  id: GameId,
+  config?: DatasetConfig,
+): string {
+  return config?.games[id].label ?? t(`games.${id}.label`);
+}
+
+/** The heading above a game: "Quote DLE". */
+export function gameTitle(
+  t: TFunction,
+  id: GameId,
+  config?: DatasetConfig,
+): string {
+  const label = config?.games[id].label;
+  return label ? t("games.titleFor", { label }) : t(`games.${id}.title`);
+}
+
+export function gameDescription(
+  t: TFunction,
+  id: GameId,
+  config?: DatasetConfig,
+): string {
+  return config?.games[id].description ?? t(`games.${id}.description`);
 }
 
 /** The game's name as it appears in the shared score line. */
-export function gameShareLabel(t: TFunction, id: GameId): string {
-  return t(`games.${id}.shareLabel`);
+export function gameShareLabel(
+  t: TFunction,
+  id: GameId,
+  config?: DatasetConfig,
+): string {
+  return config?.games[id].label ?? t(`games.${id}.shareLabel`);
 }

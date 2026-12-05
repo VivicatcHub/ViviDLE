@@ -9,7 +9,12 @@
     { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
     { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
     { "key": "species", "label": "Species", "type": "text", "icon": "🧬" },
-    { "key": "affiliation", "label": "Affiliation", "type": "text", "icon": "🤝" },
+    {
+      "key": "affiliation",
+      "label": "Affiliation",
+      "type": "text",
+      "icon": "🤝"
+    },
     { "key": "family", "label": "Family", "type": "text", "icon": "👑" },
     {
       "key": "rank",
@@ -40,7 +45,12 @@
     { "key": "hairColor", "label": "Hair", "type": "text", "icon": "💇" },
     { "key": "eyeColor", "label": "Eyes", "type": "text", "icon": "👁️" },
     { "key": "location", "label": "Location", "type": "text", "icon": "🗼" },
-    { "key": "occupation", "label": "Occupation", "type": "text", "icon": "💼" },
+    {
+      "key": "occupation",
+      "label": "Occupation",
+      "type": "text",
+      "icon": "💼"
+    },
     { "key": "sobriquet", "label": "Nickname", "type": "text", "icon": "🏷️" },
     { "key": "quote", "label": "Quote", "type": "text", "icon": "💬" }
   ],
@@ -59,12 +69,17 @@
       ]
     },
     "value": {
+      "label": "Quote",
+      "description": "Who said it?",
+      "hints": ["debutArc", "affiliation", "position"],
       "attributes": ["quote"]
     },
     "hidden": {
+      "hints": ["hairColor", "eyeColor", "family"],
       "levels": 6
     },
     "zoomed": {
+      "hints": ["hairColor", "eyeColor", "family"],
       "levels": 6
     }
   },

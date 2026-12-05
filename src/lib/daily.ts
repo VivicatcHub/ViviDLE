@@ -79,12 +79,26 @@ export function formatDayNumber(
   });
 }
 
+/**
+ * Deals already shuffled. Resolving a day replays every day before it (see
+ * `answers.ts`), and the days of one cycle all share the same two deals.
+ */
+const permutations = new Map<string, number[]>();
+const PERMUTATION_CACHE = 256;
+
 function rawPermutation(seedKey: string, cycle: number, count: number): number[] {
-  return shuffledIndices(count, hashString(`${seedKey}#${cycle}`));
+  const key = `${seedKey}#${cycle}#${count}`;
+  let permutation = permutations.get(key);
+  if (!permutation) {
+    permutation = shuffledIndices(count, hashString(`${seedKey}#${cycle}`));
+    if (permutations.size >= PERMUTATION_CACHE) permutations.clear();
+    permutations.set(key, permutation);
+  }
+  return permutation;
 }
 
 /**
- * The deal for one cycle.
+ * One entry of the deal for a cycle.
  *
  * A fresh permutation can start with the same character the previous cycle
  * ended on, so swap the first two entries when that happens. The swap must be
@@ -93,13 +107,17 @@ function rawPermutation(seedKey: string, cycle: number, count: number): number[]
  * touches the last entry, which is what keeps the check against the previous
  * cycle consistent (that cycle's own swap cannot have moved its last entry).
  */
-function permutationFor(seedKey: string, cycle: number, count: number): number[] {
+function permutationEntry(
+  seedKey: string,
+  cycle: number,
+  count: number,
+  position: number,
+): number {
   const permutation = rawPermutation(seedKey, cycle, count);
   const previousLast = rawPermutation(seedKey, cycle - 1, count)[count - 1];
-  if (permutation[0] === previousLast) {
-    [permutation[0], permutation[1]] = [permutation[1], permutation[0]];
-  }
-  return permutation;
+  if (permutation[0] === previousLast && position < 2)
+    return permutation[1 - position];
+  return permutation[position];
 }
 
 /**
@@ -114,7 +132,7 @@ export function dailyIndex(seedKey: string, count: number, day: number): number 
 
   const cycle = Math.floor(day / count);
   const position = ((day % count) + count) % count;
-  return permutationFor(seedKey, cycle, count)[position];
+  return permutationEntry(seedKey, cycle, count, position);
 }
 
 /** Deterministic pick from a list of options for a given day (e.g. which field the Value game reveals). */

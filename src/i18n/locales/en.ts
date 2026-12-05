@@ -67,6 +67,8 @@ export const en = {
 
   games: {
     aria: "Mini games",
+    /** A game a universe names itself: "Quote DLE". */
+    titleFor: "{{label}} DLE",
     classic: {
       label: "Character",
       title: "Character DLE",
@@ -106,6 +108,8 @@ export const en = {
   },
 
   play: {
+    /** Hard's extra Classic column: a field it does not name. */
+    surprise: "Surprise",
     giveUp: "Give up",
     freeRow: "Yesterday's answer · free",
     clue: "Clue",
@@ -161,6 +165,15 @@ export const en = {
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
   },
 
+  day: {
+    next: "Next game: {{game}}",
+    nextLevel: "Next game: {{game}} · {{level}}",
+    share: "Share my {{total}} games",
+    gaveUp: "gave up",
+    /** `ViviDLE · Naruto #20658 — Easy 3/4`, the first line of the day's share. */
+    shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+  },
+
   vivreCard: {
     title: "Vivre Card",
     subtitle: "Every character in the game.",
@@ -171,6 +184,14 @@ export const en = {
     count_other: "{{count}} characters",
     empty: "Nothing matches those filters.",
     aliases: "a.k.a. {{aliases}}",
+    rosterStats: "Cast stats",
+    back: "Back to the Vivre Card",
+    locked: {
+      title: "The Vivre Card is locked",
+      body: "Finish today's {{total}} {{level}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
+      play: "Play",
+      done: "Done",
+    },
   },
 
   stats: {

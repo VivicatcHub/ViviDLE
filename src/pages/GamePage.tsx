@@ -48,7 +48,7 @@ export function GamePage() {
   const { t } = useTranslation();
   const { mode, difficulty: slug } = useParams();
   const datasetId = useDatasetId();
-  const { characters } = useDataset();
+  const { characters, config } = useDataset();
   const day = usePuzzleDay();
 
   const difficulty = difficultyFromSlug(slug);
@@ -100,6 +100,8 @@ export function GamePage() {
             <NavLink
               key={candidate.slug}
               to={`/${datasetId}/game/${candidate.slug}/${def.slug}`}
+              // A narrow phone can cut the name; the game's heading spells it out.
+              title={gameLabel(t, candidate.id, config)}
               className={({ isActive }) =>
                 cn(
                   "flex items-center justify-center gap-1.5 rounded-lg px-1.5 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:px-3 sm:text-sm",
@@ -110,7 +112,7 @@ export function GamePage() {
               }
             >
               <Icon className="hidden size-4 shrink-0 sm:block" />
-              <span className="truncate">{gameLabel(t, candidate.id)}</span>
+              <span className="truncate">{gameLabel(t, candidate.id, config)}</span>
             </NavLink>
           );
         })}

@@ -23,9 +23,62 @@ characters at the chosen difficulty), one per day, which guarantees:
 - today's answer is never yesterday's, including across the seam between two permutations;
 - nothing repeats until the entire roster has been used.
 
-Both are covered by `test/daily.test.ts`. Each game _and each difficulty_ seeds its own permutation,
-so the eight puzzles of a day (four games × two levels) are independent. Two games can still land on
-the same character within a level.
+Both are covered by `test/daily.test.ts`. Each game _and each difficulty_ seeds its own permutation.
+
+### One character per game per day
+
+Since 6 Dec 2026 (`DISTINCT_FROM` in `src/lib/answers.ts`), the games of a day never share an
+answer. They are resolved together in tab order (Character, Value, Blurred, Zoomed): the first keeps
+its deal, and a later game that lands on a character already taken today steps to the next entry of
+_its own_ deal, skipping its answer from the day before as well. Levels need nothing of the kind: a
+character belongs to one difficulty only, so Easy and Hard never meet.
+
+The price is a small dent in "the whole roster before a repeat": a displaced game takes a character
+due later in its cycle, who then comes up twice in that cycle. Days before the cutoff keep their
+original answers, so no finished puzzle changes under a player.
+
+A day depends on the one before it, so `dailyAnswers()` replays every day from the cutoff, memoised
+per roster; ten years of days take about 50 ms. `test/answers.test.ts` checks every bundled universe
+over 400 days.
+
+## After a puzzle
+
+Once a puzzle is over, the result card offers the **next game** still open today: the next tab of the
+same level, wrapping around, then the first open game of the other level once this one is cleared.
+After a fresh win it waits for the confetti to finish (`CELEBRATION_MS` in `src/lib/victory.ts`).
+A give-up, a reload or reduced motion shows it at once.
+
+When a level is cleared, the card also offers to **share the day** in one message: one line per game
+with its guesses and squares, a given-up game as ❌, and the universe's link. Clearing Hard shares all
+eight puzzles. Phones get the system share sheet; elsewhere the message is copied. The rules are
+`nextGame()` and `clearedLevels()` in `src/lib/day.ts`.
+
+## Hints
+
+Hints unlock after 4, 7 and 10 misses. Each game draws them from its own `games.<id>.hints` first, so
+they fit what it shows (the fruit's type, then its eater's crew), then from the universe's `hints`
+when the answer leaves some fields empty. A field the game already shows is never a hint.
+
+## Surprise column
+
+The Classic game on Hard adds a **Surprise** column: each row compares one more field, drawn from the
+fields the grid does not show (never a picture, the name or the Value game's clue), without naming
+it. The draw is seeded by the day and the guessed character, so a row keeps its field on reload. See
+`src/lib/surprise.ts`.
+
+## Vivre Card
+
+The whole cast in one place would give the day's answers away, so the Vivre Card, and the cast stats
+at `/<universe>/vivre-card/stats`, open once **today's four Easy puzzles are over**, won or given up.
+They lock again at midnight. Until then the page lists the games left to play, and the nav tab wears
+a lock. The Stats tab only holds the player's own numbers.
+
+## Cut text
+
+Text cut to fit a fixed space (Classic grid cells and headers, cast stats labels) goes through
+`<Clamp>`: when it actually overflows, hovering with a mouse or tapping it opens a bubble with the
+whole text. Elsewhere, text wraps rather than being cut. Text inside a button or link is never cut
+without its full version a tap away: a Vivre Card tile opens the card, a game tab opens the game.
 
 ## Difficulty
 
@@ -84,6 +137,9 @@ itself):
 | File                     | Covers                                                                       |
 | ------------------------ | ---------------------------------------------------------------------------- |
 | `test/daily.test.ts`     | No repeat of yesterday, full roster before a repeat, date helpers            |
+| `test/answers.test.ts`   | No two games of a day share a character, on every bundled universe           |
+| `test/day.test.ts`       | Next game to offer, when a level is cleared, the day's share message         |
+| `test/surprise.test.ts`  | Surprise fields stay hidden from the grid, and keep to their row             |
 | `test/compare.test.ts`   | Green / yellow / red and arrows for every attribute type, accent-free search |
 | `test/i18n.test.ts`      | Same keys, placeholders and plural forms in English and French               |
 | `test/datasets.test.ts`  | Every bundled universe: ids, difficulties, ordinals, translations, colours   |

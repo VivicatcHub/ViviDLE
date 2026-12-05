@@ -18,6 +18,16 @@
     "signature-jutsu": "Jutsu signature",
     "species": "Espèce"
   },
+  "games": {
+    "value": {
+      "label": "Citation",
+      "description": "Qui a dit ça ?"
+    },
+    "hidden": {
+      "label": "Jutsu",
+      "description": "À qui est ce jutsu ? Chaque erreur le rend plus net."
+    }
+  },
   "values": {
     "Male": "Homme",
     "Female": "Femme",

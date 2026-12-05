@@ -18,6 +18,12 @@
     "sobriquet": "Surnom",
     "quote": "Citation"
   },
+  "games": {
+    "value": {
+      "label": "Citation",
+      "description": "Qui a dit ça ?"
+    }
+  },
   "values": {
     ".........why did you not tell me you were coming?": "………pourquoi tu ne m'as pas dit que tu venais ?",
     "100th Floor": "100e étage",

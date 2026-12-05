@@ -6,14 +6,12 @@ import {
   CalendarDays,
   Flame,
   Hash,
-  Library,
   Target,
   Trophy,
 } from "lucide-react";
 
 import { ActivityHeatmap } from "@/components/ActivityHeatmap";
 import { GuessDistribution } from "@/components/GuessDistribution";
-import { RosterInsights } from "@/components/RosterInsights";
 import { Button } from "@/components/ui/button";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
@@ -76,7 +74,7 @@ export function StatsPage() {
   const span = React.useMemo(() => historySpan(activity), [activity]);
 
   const scopeLabel = [
-    game ? gameLabel(translate, game) : null,
+    game ? gameLabel(translate, game, dataset.config) : null,
     level ? difficultyLabel(translate, level) : null,
   ]
     .filter(Boolean)
@@ -121,7 +119,7 @@ export function StatsPage() {
                 active={game === entry.id}
                 onClick={() => setScope(entry.id, level)}
               >
-                {gameLabel(translate, entry.id)}
+                {gameLabel(translate, entry.id, dataset.config)}
               </Chip>
             ))}
           </ChipRow>
@@ -240,18 +238,6 @@ export function StatsPage() {
           />
         </dl>
       </Panel>
-
-      <Panel
-        icon={Library}
-        title={translate("stats.roster", { universe: dataset.config.name })}
-        caption={translate("stats.rosterCaption")}
-      >
-        <RosterInsights
-          characters={dataset.characters}
-          config={dataset.config}
-          localizeValue={dataset.localizeValue}
-        />
-      </Panel>
     </div>
   );
 }
@@ -349,6 +335,7 @@ function Matrix({
   onPick: (game: GameId | null, level: Difficulty | null) => void;
 }) {
   const { t: translate } = useTranslation();
+  const { config } = useDataset();
   const find = (id: GameId, difficulty: Difficulty) =>
     cells.find((cell) => cell.game === id && cell.difficulty === difficulty);
 
@@ -394,7 +381,7 @@ function Matrix({
                       : "text-muted-foreground",
                   )}
                 >
-                  {gameLabel(translate, entry.id)}
+                  {gameLabel(translate, entry.id, config)}
                 </button>
               </th>
               {DIFFICULTIES.map((difficulty) => {
@@ -413,7 +400,7 @@ function Matrix({
                         )
                       }
                       title={translate("stats.matrixCell", {
-                        game: gameLabel(translate, entry.id),
+                        game: gameLabel(translate, entry.id, config),
                         level: difficultyLabel(translate, difficulty.level),
                         wins: totals.wins,
                         played: totals.played,

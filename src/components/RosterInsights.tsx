@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { Clamp } from "@/components/Clamp";
 import { difficultyLabel } from "@/i18n/labels";
 import type { ValueLocalizer } from "@/lib/compare";
 import { DIFFICULTIES, difficultyCounts } from "@/lib/difficulty";
@@ -143,9 +144,9 @@ export function RosterInsights({
                 <ul className="flex flex-col gap-1">
                   {insight.top.slice(0, 4).map((entry) => (
                     <li key={entry.value} className="flex items-center gap-2">
-                      <span className="text-muted-foreground w-24 shrink-0 truncate text-xs sm:w-28">
+                      <Clamp className="text-muted-foreground w-24 shrink-0 text-xs sm:w-28">
                         {localizeValue(entry.value)}
-                      </span>
+                      </Clamp>
                       <span className="bg-muted/60 h-2 flex-1 overflow-hidden rounded-[4px]">
                         <span
                           className="bg-primary/45 block h-full rounded-[4px]"

@@ -119,7 +119,8 @@ def main():
             values[k] = v
     missing = sorted(u for u in used if u not in values and any(ch.isalpha() for ch in u)
                      and u not in NAMES_QUOTES)
-    out = {"attributes": ATTRIBUTES, "values": values}
+    # `games` (what the universe calls its mini games) is hand-written: carry it over.
+    out = {"attributes": ATTRIBUTES, "games": OLD.get("games", {}), "values": values}
     with open(os.path.join(ROOT, "i18n/fr.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")

@@ -55,7 +55,7 @@ def main():
     for k, v in {**VOCAB, **NAMES_TITLES}.items():
         if k in used and v and v != k:
             values[k] = v
-    out = {"attributes": OLD["attributes"], "values": dict(sorted(values.items(), key=lambda kv: kv[0].lower()))}
+    out = {"attributes": OLD["attributes"], "games": OLD.get("games", {}), "values": dict(sorted(values.items(), key=lambda kv: kv[0].lower()))}
     with open(os.path.join(ROOT, "i18n/fr.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
         f.write("\n")

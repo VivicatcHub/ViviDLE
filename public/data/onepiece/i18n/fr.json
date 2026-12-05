@@ -17,6 +17,12 @@
     "status": "Statut",
     "occupation": "Profession"
   },
+  "games": {
+    "value": {
+      "label": "Fruit",
+      "description": "Qui a mangé ce Fruit du Démon ?"
+    }
+  },
   "values": {
     "2nd Division Commander": "Commandant de la 2e flotte",
     "4th Division Commander": "Commandant de la 4e flotte",

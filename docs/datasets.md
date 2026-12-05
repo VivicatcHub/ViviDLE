@@ -59,7 +59,15 @@ appears in the header; `default` decides where a universe-less URL lands for a f
   ],
   "games": {
     "classic": { "attributes": ["image", "village", "rank"] },
-    "value": { "attributes": ["title", "signatureJutsu"] },
+    // "label" and "description" name a game after what it shows: the tab, the heading
+    // ("Quote DLE") and the share lines follow. Without them, the app's generic words.
+    // "hints": what this game hints first, weakest first; the top-level "hints" back them up.
+    "value": {
+      "label": "Quote",
+      "description": "Who said it?",
+      "hints": ["debutArc", "village", "rank"],
+      "attributes": ["quote"],
+    },
     "hidden": { "levels": 6 }, // the Blurred game; "imageKey" can point it at another image field
     "zoomed": { "levels": 6 },
   },
@@ -118,6 +126,7 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
 ```jsonc
 {
   "attributes": { "village": "Village", "debutArc": "Arc d'apparition" }, // column labels
+  "games": { "value": { "label": "Citation", "description": "Qui a dit ça ?" } }, // game names
   "values": { "Male": "Homme", "Land of Waves": "Le Pays des Vagues" }, // and their contents
 }
 ```
@@ -130,6 +139,15 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
   out, and the tests reject an entry that translates a value to itself.
 - Character **names** are never translated: they are what the search box indexes. French names
   (Itachi Uchiwa, Baggy, Kobby…) are added as `aliases` instead.
+
+`games` is hand-written: the data scripts that regenerate `fr.json` carry it over untouched.
+
+| Game    | Naruto   | One Piece | Tower of God |
+| ------- | -------- | --------- | ------------ |
+| Value   | Citation | Fruit     | Citation     |
+| Blurred | Jutsu    | _Flou_    | _Flou_       |
+
+The other games keep the app's generic names (_Personnage_, _Zoom_).
 
 A universe opts in with `"locales": ["fr"]`. A missing or broken file costs the translation, not the
 game: the universe falls back to its canonical text.

@@ -10,10 +10,22 @@ import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame } from "@/hooks/useDailyGame";
-import { difficultyLabel, gameShareLabel } from "@/i18n/labels";
-import { compareCharacter, resultsToEmoji } from "@/lib/compare";
+import {
+  difficultyLabel,
+  gameDescription,
+  gameShareLabel,
+  gameTitle,
+} from "@/i18n/labels";
+import {
+  compareAttribute,
+  compareCharacter,
+  resultsToEmoji,
+  UNKNOWN,
+  type CellResult,
+} from "@/lib/compare";
 import { pickHints } from "@/lib/hints";
-import type { AttributeDef, Difficulty } from "@/lib/types";
+import { SURPRISE_COLUMN, surpriseAttribute } from "@/lib/surprise";
+import type { AttributeDef, Character, Difficulty } from "@/lib/types";
 
 export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   const { t } = useTranslation();
@@ -31,11 +43,45 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
 
   const game = useDailyGame("classic", difficulty);
 
+  // Hard adds a Surprise column: one more field per row, never named.
+  const surprise = difficulty === 2;
+  const columns = React.useMemo<AttributeDef[]>(
+    () =>
+      surprise
+        ? [
+            ...attributes,
+            { key: SURPRISE_COLUMN, label: t("play.surprise"), type: "text" },
+          ]
+        : attributes,
+    [surprise, attributes, t],
+  );
+
+  const compareRow = React.useCallback(
+    (character: Character): CellResult[] => {
+      const results = compareCharacter(
+        character,
+        game.answer,
+        attributes,
+        localizeValue,
+      );
+      if (!surprise) return results;
+      const field = surpriseAttribute(config, character, game.day);
+      return [
+        ...results,
+        field
+          ? compareAttribute(character, game.answer, field, localizeValue)
+          : { state: "wrong", hint: undefined, display: UNKNOWN },
+      ];
+    },
+    [surprise, config, game.answer, game.day, attributes, localizeValue],
+  );
+
   const hints = React.useMemo(
     () =>
       pickHints(
         game.answer,
         config,
+        "classic",
         attributeMap,
         settings.attributes,
         localizeValue,
@@ -47,14 +93,9 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
     () =>
       [...game.guesses].reverse().map((character) => ({
         character,
-        results: compareCharacter(
-          character,
-          game.answer,
-          attributes,
-          localizeValue,
-        ),
+        results: compareRow(character),
       })),
-    [game.guesses, game.answer, attributes, localizeValue],
+    [game.guesses, compareRow],
   );
 
   const freeRow = React.useMemo<GuessRow | null>(() => {
@@ -63,22 +104,10 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
     if (game.guesses.some((guess) => guess.id === character.id)) return null;
     return {
       character,
-      results: compareCharacter(
-        character,
-        game.answer,
-        attributes,
-        localizeValue,
-      ),
+      results: compareRow(character),
       note: t("play.freeRow"),
     };
-  }, [
-    game.previousAnswer,
-    game.guesses,
-    game.answer,
-    attributes,
-    localizeValue,
-    t,
-  ]);
+  }, [game.previousAnswer, game.guesses, compareRow, t]);
 
   const rows = React.useMemo<GuessRow[]>(
     () => (freeRow ? [...guessRows, freeRow] : guessRows),
@@ -98,7 +127,7 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   const shareText = React.useMemo(() => {
     const header = t("result.shareHeader", {
       universe: config.name,
-      game: gameShareLabel(t, "classic"),
+      game: gameShareLabel(t, "classic", config),
       level: difficultyLabel(t, difficulty),
       day: game.day,
       score: game.guesses.length,
@@ -107,28 +136,28 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
       .reverse()
       .map((row) =>
         resultsToEmoji(
-          row.results.filter((_, i) => attributes[i].type !== "image"),
+          row.results.filter((_, i) => columns[i].type !== "image"),
         ),
       )
       .join("\n");
     return `${header}\n${board}`;
   }, [
     t,
-    config.name,
+    config,
     difficulty,
     game.day,
     game.status,
     game.guesses.length,
     guessRows,
-    attributes,
+    columns,
   ]);
 
   return (
     <div className="flex flex-col gap-5">
       <GameHeader
         icon={<Grid3x3 className="size-5" />}
-        title={t("games.classic.title")}
-        description={t("games.classic.description")}
+        title={gameTitle(t, "classic", config)}
+        description={gameDescription(t, "classic", config)}
       />
 
       {game.status === "playing" ? (
@@ -156,6 +185,8 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
+          game={"classic"}
+          day={game.day}
           difficulty={difficulty}
           shareText={shareText}
         />
@@ -166,7 +197,7 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
       )}
 
       {rows.length > 0 && (
-        <GuessGrid attributes={attributes} rows={rows} config={config} />
+        <GuessGrid attributes={columns} rows={rows} config={config} />
       )}
     </div>
   );

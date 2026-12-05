@@ -33,7 +33,7 @@ export function GuessList({ guesses, answer, config }: GuessListProps) {
               name={characterName(character, config)}
               className="size-10 shrink-0 rounded-md"
             />
-            <span className="min-w-0 flex-1 truncate">
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
               {characterName(character, config)}
             </span>
             {correct ? (

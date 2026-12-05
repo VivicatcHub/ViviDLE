@@ -10,12 +10,17 @@ import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame } from "@/hooks/useDailyGame";
-import { difficultyLabel, gameShareLabel } from "@/i18n/labels";
-import { hasValue } from "@/lib/compare";
+import {
+  difficultyLabel,
+  gameDescription,
+  gameShareLabel,
+  gameTitle,
+} from "@/i18n/labels";
+import { gameImageKey } from "@/lib/answers";
 import { dailyPick } from "@/lib/daily";
 import { pickHints } from "@/lib/hints";
 import { characterName } from "@/lib/search";
-import type { Character, Difficulty } from "@/lib/types";
+import type { Difficulty } from "@/lib/types";
 import { assetUrl } from "@/lib/utils";
 
 type ImageMode = "hidden" | "zoomed";
@@ -44,20 +49,13 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
   const { config, attributeMap, localizeValue } = dataset;
   const settings = config.games[mode];
   const levels = settings.levels ?? 6;
-  const imageKey = settings.imageKey ?? config.imageKey;
+  const imageKey = gameImageKey(config, mode);
 
-  // The picture is the whole puzzle, so a character without one can never be
-  // the answer — nor a fair guess.
-  const eligible = React.useCallback(
-    (character: Character) => hasValue(character[imageKey]),
-    [imageKey],
-  );
-
-  const game = useDailyGame(mode, difficulty, eligible);
+  const game = useDailyGame(mode, difficulty);
   const solved = game.status !== "playing";
 
   const hints = React.useMemo(
-    () => pickHints(game.answer, config, attributeMap, [], localizeValue),
+    () => pickHints(game.answer, config, mode, attributeMap, [], localizeValue),
     [game.answer, config, attributeMap, localizeValue],
   );
 
@@ -105,7 +103,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
       .join("");
     const header = translate("result.shareHeader", {
       universe: config.name,
-      game: gameShareLabel(translate, mode),
+      game: gameShareLabel(translate, mode, config),
       level: difficultyLabel(translate, difficulty),
       day: game.day,
       score: game.guesses.length,
@@ -113,7 +111,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
     return `${header}\n${squares}`;
   }, [
     translate,
-    config.name,
+    config,
     mode,
     difficulty,
     game.day,
@@ -132,8 +130,8 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
             <ZoomIn className="size-5" />
           )
         }
-        title={translate(`games.${mode}.title`)}
-        description={translate(`games.${mode}.description`)}
+        title={gameTitle(translate, mode, config)}
+        description={gameDescription(translate, mode, config)}
       />
 
       <div className="flex flex-col items-center gap-3">
@@ -227,6 +225,8 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
+          game={mode}
+          day={game.day}
           difficulty={difficulty}
           shareText={shareText}
         />

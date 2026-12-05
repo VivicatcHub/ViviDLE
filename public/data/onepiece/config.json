@@ -82,12 +82,17 @@
       ]
     },
     "value": {
+      "label": "Fruit",
+      "description": "Who ate this Devil Fruit?",
+      "hints": ["fruitType", "crew", "title"],
       "attributes": ["devilFruit"]
     },
     "hidden": {
+      "hints": ["hairColor", "crew", "title"],
       "levels": 6
     },
     "zoomed": {
+      "hints": ["hairColor", "crew", "title"],
       "levels": 6
     }
   },

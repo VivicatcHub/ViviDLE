@@ -132,7 +132,7 @@ export function CharacterSearch({
                   name={characterName(character, config)}
                   className="size-9 shrink-0 rounded-full"
                 />
-                <span className="truncate font-medium">
+                <span className="min-w-0 leading-snug font-medium [overflow-wrap:anywhere]">
                   {characterName(character, config)}
                 </span>
                 {found.has(character.id) && (

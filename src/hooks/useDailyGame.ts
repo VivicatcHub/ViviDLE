@@ -2,8 +2,8 @@ import * as React from "react";
 import { useSearchParams } from "react-router-dom";
 
 import { useDatasetContext } from "@/data/DatasetProvider";
-import { dailyIndex, dayNumberFor, dayNumberFromISO } from "@/lib/daily";
-import { charactersAt } from "@/lib/difficulty";
+import { dailyAnswers, gameRoster } from "@/lib/answers";
+import { dayNumberFor, dayNumberFromISO } from "@/lib/daily";
 import {
   loadProgress,
   loadStats,
@@ -46,7 +46,6 @@ export function usePuzzleDay(): number {
 export function useDailyGame(
   gameId: GameId,
   difficulty: Difficulty,
-  eligible?: (character: Character) => boolean,
   /**
    * Also counts a guess as right when it is not the answer but cannot be told
    * apart from it — two characters who ate the same fruit, say.
@@ -58,28 +57,37 @@ export function useDailyGame(
 
   if (!dataset) throw new Error("useDailyGame requires a loaded dataset");
 
-  const characters = React.useMemo(() => {
-    const roster = charactersAt(dataset.characters, difficulty);
-    return eligible ? roster.filter(eligible) : roster;
-  }, [dataset.characters, difficulty, eligible]);
+  // Only characters the game can show are fair answers — or fair guesses.
+  const characters = React.useMemo(
+    () =>
+      gameRoster(dataset.config, dataset.characters, gameId, difficulty, day),
+    [dataset.config, dataset.characters, gameId, difficulty, day],
+  );
 
   if (characters.length === 0)
     throw new Error(
       `"${datasetId}" has no eligible character for ${gameId} at difficulty ${difficulty}`,
     );
 
-  const seedKey = `${datasetId}:${gameId}:d${difficulty}`;
-
+  // Resolved with the day's other games, so no two of them share an answer.
   const answer = React.useMemo(
-    () => characters[dailyIndex(seedKey, characters.length, day)],
-    [characters, seedKey, day],
+    () =>
+      dailyAnswers(datasetId, dataset.config, dataset.characters, difficulty, day)[
+        gameId
+      ] ?? characters[0],
+    [datasetId, dataset.config, dataset.characters, difficulty, day, gameId, characters],
   );
 
   const previousAnswer = React.useMemo(() => {
-    const character =
-      characters[dailyIndex(seedKey, characters.length, day - 1)];
+    const character = dailyAnswers(
+      datasetId,
+      dataset.config,
+      dataset.characters,
+      difficulty,
+      day - 1,
+    )[gameId];
     return character && character.id !== answer.id ? character : undefined;
-  }, [answer.id, characters, seedKey, day]);
+  }, [answer.id, datasetId, dataset.config, dataset.characters, difficulty, day, gameId]);
 
   const byId = React.useMemo(
     () => new Map(characters.map((character) => [character.id, character])),

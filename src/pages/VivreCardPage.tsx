@@ -1,7 +1,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import {
+  BarChart3,
   Bug,
   Check,
   ChevronDown,
@@ -22,6 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { VivreCardGate } from "@/components/VivreCardGate";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useFoundCharacters } from "@/hooks/useFoundCharacters";
 import { difficultyBlurb, difficultyLabel } from "@/i18n/labels";
@@ -34,7 +36,16 @@ import { cn } from "@/lib/utils";
 
 const MAX_FILTER_CHIPS = 8;
 
+/** Locked until today's Easy puzzles are over: see `VivreCardGate`. */
 export function VivreCardPage() {
+  return (
+    <VivreCardGate>
+      <VivreCardBrowser />
+    </VivreCardGate>
+  );
+}
+
+function VivreCardBrowser() {
   const { t: translate } = useTranslation();
   const dataset = useDataset();
   const datasetId = useDatasetId();
@@ -61,8 +72,10 @@ export function VivreCardPage() {
     setParams(next, { replace: true });
   };
 
-  const filterAttributes = (config.vivreCard?.filters ?? []).filter(
-    (key) => attributeMap[key],
+  const filterAttributes = React.useMemo(
+    () =>
+      (config.vivreCard?.filters ?? []).filter((key) => attributeMap[key]),
+    [config.vivreCard?.filters, attributeMap],
   );
 
   const filterOptions = React.useMemo(() => {
@@ -74,12 +87,20 @@ export function VivreCardPage() {
           if (value !== UNKNOWN) values.add(value);
         }
       }
-      options[key] = [...values].sort((a, b) =>
-        localizeValue(a).localeCompare(localizeValue(b)),
+      // Ranks and arcs read best in the story's order, the rest A→Z.
+      const order = attributeMap[key].order;
+      const rank = (value: string) => {
+        const index = order?.indexOf(value) ?? -1;
+        return index === -1 ? Number.POSITIVE_INFINITY : index;
+      };
+      options[key] = [...values].sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          localizeValue(a).localeCompare(localizeValue(b)),
       );
     }
     return options;
-  }, [characters, filterAttributes, localizeValue]);
+  }, [characters, filterAttributes, attributeMap, localizeValue]);
 
   const visible = React.useMemo(() => {
     const needle = normalize(query);
@@ -128,6 +149,12 @@ export function VivreCardPage() {
             {translate("vivreCard.subtitle")}
           </p>
         </div>
+        <Button asChild variant="outline" size="sm" className="ml-auto shrink-0">
+          <Link to={`/${datasetId}/vivre-card/stats`}>
+            <BarChart3 className="size-4" />
+            {translate("vivreCard.rosterStats")}
+          </Link>
+        </Button>
       </header>
 
       <div className="relative">
@@ -172,7 +199,7 @@ export function VivreCardPage() {
         >
           {/* Difficulty is not an attribute — it is which game roster a character belongs to — so it gets its own row. */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-muted-foreground w-16 shrink-0 text-xs font-medium tracking-wide uppercase">
+            <span className="text-muted-foreground w-24 shrink-0 text-xs leading-tight font-medium tracking-wide uppercase">
               {translate("common.level")}
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -202,7 +229,7 @@ export function VivreCardPage() {
 
           {filterAttributes.map((key) => (
             <div key={key} className="flex flex-wrap items-center gap-1.5">
-              <span className="text-muted-foreground w-16 shrink-0 text-xs font-medium tracking-wide uppercase">
+              <span className="text-muted-foreground w-24 shrink-0 text-xs leading-tight font-medium tracking-wide uppercase">
                 {attributeMap[key].label}
               </span>
               {filterOptions[key].length > MAX_FILTER_CHIPS ? (
@@ -346,12 +373,12 @@ export function VivreCardPage() {
                     className="size-20 shrink-0 rounded-lg"
                   />
                   <div className="min-w-0">
-                    <DialogTitle className="truncate">
+                    <DialogTitle className="leading-snug [overflow-wrap:anywhere]">
                       {characterName(selected, config)}
                     </DialogTitle>
                     {Array.isArray(selected.aliases) &&
                       selected.aliases.length > 0 && (
-                        <p className="text-muted-foreground mt-1 truncate text-sm">
+                        <p className="text-muted-foreground mt-1 text-sm [overflow-wrap:anywhere]">
                           {translate("vivreCard.aliases", {
                             aliases: selected.aliases.join(", "),
                           })}

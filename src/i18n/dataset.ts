@@ -7,7 +7,9 @@
  * What a language file supplies is a *display* layer over them:
  *
  * - `attributes` renames the columns ("Village" → "Village", "Bounty" → "Prime");
- * - `values` renames the contents, keyed by the canonical string.
+ * - `values` renames the contents, keyed by the canonical string;
+ * - `games` renames the mini games a universe gives its own name ("Quote" →
+ *   "Citation").
  *
  * `values` is one flat map rather than one per attribute: a value means the
  * same thing wherever it appears, and Ace's "Fire Fist" is his title in one
@@ -15,13 +17,20 @@
  */
 
 import type { ValueLocalizer } from "@/lib/compare";
-import type { AttributeDef, DatasetConfig } from "@/lib/types";
+import type {
+  AttributeDef,
+  DatasetConfig,
+  GameId,
+  GameNaming,
+} from "@/lib/types";
 
 export interface DatasetMessages {
   /** Attribute key → column label. */
   attributes?: Record<string, string>;
   /** Canonical value (or unit) → what the player reads. */
   values?: Record<string, string>;
+  /** Game id → its name and description in this language. */
+  games?: Partial<Record<GameId, GameNaming>>;
 }
 
 /** What a universe with no language file gets: the canonical text, untouched. */
@@ -52,7 +61,15 @@ export function localizeConfig(
     ...(attribute.type === "number" ? { locale: language } : {}),
   }));
 
-  return { ...config, attributes };
+  const names = messages?.games ?? {};
+  const games = Object.fromEntries(
+    Object.entries(config.games).map(([id, game]) => [
+      id,
+      { ...game, ...names[id as GameId] },
+    ]),
+  ) as DatasetConfig["games"];
+
+  return { ...config, attributes, games };
 }
 
 /** Where a universe keeps its language files. `null` when it has none for `language`. */

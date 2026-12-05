@@ -60,6 +60,8 @@ export const fr: Catalogue = {
 
   games: {
     aria: "Mini-jeux",
+    /** A game a universe names itself: "Quote DLE". */
+    titleFor: "{{label}} DLE",
     classic: {
       label: "Personnage",
       title: "Personnage DLE",
@@ -100,6 +102,8 @@ export const fr: Catalogue = {
   },
 
   play: {
+    /** Hard's extra Classic column: a field it does not name. */
+    surprise: "Surprise",
     giveUp: "Abandonner",
     freeRow: "Réponse d'hier · offerte",
     clue: "Indice",
@@ -153,6 +157,14 @@ export const fr: Catalogue = {
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
   },
 
+  day: {
+    next: "Jeu suivant : {{game}}",
+    nextLevel: "Jeu suivant : {{game}} · {{level}}",
+    share: "Partager mes {{total}} jeux",
+    gaveUp: "abandon",
+    shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+  },
+
   vivreCard: {
     title: "Vivre Card",
     subtitle: "Tous les personnages du jeu.",
@@ -163,6 +175,14 @@ export const fr: Catalogue = {
     count_other: "{{count}} personnages",
     empty: "Aucun personnage ne correspond à ces filtres.",
     aliases: "alias {{aliases}}",
+    rosterStats: "Stats du casting",
+    back: "Retour à la Vivre Card",
+    locked: {
+      title: "La Vivre Card est verrouillée",
+      body: "Terminez les {{total}} jeux {{level}} du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
+      play: "Jouer",
+      done: "Terminé",
+    },
   },
 
   stats: {

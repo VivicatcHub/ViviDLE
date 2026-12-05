@@ -54,6 +54,8 @@ for (const { id } of index.datasets) {
       const used = [
         ...config.games.classic.attributes,
         ...config.games.value.attributes,
+        ...(config.hints ?? []),
+        ...Object.values(config.games).flatMap((game) => game.hints ?? []),
         ...(config.vivreCard?.highlight ?? []),
         ...(config.vivreCard?.filters ?? []),
       ];

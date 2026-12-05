@@ -11,15 +11,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame, usePuzzleDay } from "@/hooks/useDailyGame";
-import { difficultyLabel, gameShareLabel } from "@/i18n/labels";
+import {
+  difficultyLabel,
+  gameDescription,
+  gameShareLabel,
+  gameTitle,
+} from "@/i18n/labels";
 import {
   compareAttribute,
   formatValue,
-  hasValue,
   UNKNOWN,
 } from "@/lib/compare";
-import { dailyPick } from "@/lib/daily";
-import { charactersAt } from "@/lib/difficulty";
+import { valueAttributeKey } from "@/lib/answers";
 import { pickHints } from "@/lib/hints";
 import type { Character, Difficulty } from "@/lib/types";
 
@@ -27,45 +30,25 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
   const { t: translate } = useTranslation();
   const dataset = useDataset();
   const { config, attributeMap, localizeValue } = dataset;
-  const settings = config.games.value;
   const day = usePuzzleDay();
 
-  // Reveal a field the answer can actually fill. Prefer the fields some
-  // character at this difficulty carries, so an all-empty field never gets
-  // picked and leaves nothing to draw the answer from.
+  // Reveal a field the answer can actually fill — the same pick that decides
+  // which characters this game draws from today.
   const attribute = React.useMemo(() => {
-    const roster = charactersAt(dataset.characters, difficulty);
-    const stocked = settings.attributes.filter(
-      (key) => attributeMap[key] && roster.some((c) => hasValue(c[key])),
-    );
-    const keys = stocked.length
-      ? stocked
-      : settings.attributes.filter((key) => attributeMap[key]);
-    return attributeMap[dailyPick(`${config.id}:value-attribute`, keys, day)];
-  }, [
-    settings.attributes,
-    attributeMap,
-    config.id,
-    day,
-    dataset.characters,
-    difficulty,
-  ]);
-
-  // Only characters carrying today's field can be the answer or a fair guess.
-  const eligible = React.useCallback(
-    (character: Character) => hasValue(character[attribute.key]),
-    [attribute.key],
-  );
+    const key = valueAttributeKey(config, dataset.characters, difficulty, day);
+    return key ? attributeMap[key] : undefined;
+  }, [config, dataset.characters, difficulty, day, attributeMap]);
 
   // Two characters can share the clue (Ace and Sabo both ate the Mera Mera no
   // Mi); either one is a right answer.
   const matches = React.useCallback(
     (guess: Character, answer: Character) =>
+      !!attribute &&
       compareAttribute(guess, answer, attribute).state === "correct",
     [attribute],
   );
 
-  const game = useDailyGame("value", difficulty, eligible, matches);
+  const game = useDailyGame("value", difficulty, matches);
   const shown = game.solvedBy ?? game.answer;
 
   const clue = attribute
@@ -78,6 +61,7 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
       pickHints(
         game.answer,
         config,
+        "value",
         attributeMap,
         attribute ? [attribute.key] : [],
         localizeValue,
@@ -91,7 +75,7 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
       .join("");
     const header = translate("result.shareHeader", {
       universe: config.name,
-      game: attribute?.label ?? gameShareLabel(translate, "value"),
+      game: gameShareLabel(translate, "value", config),
       level: difficultyLabel(translate, difficulty),
       day: game.day,
       score: game.guesses.length,
@@ -99,8 +83,7 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
     return `${header}\n${squares}`;
   }, [
     translate,
-    config.name,
-    attribute,
+    config,
     difficulty,
     game.day,
     game.status,
@@ -112,8 +95,8 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
     <div className="flex flex-col gap-5">
       <GameHeader
         icon={<Quote className="size-5" />}
-        title={translate("games.value.title")}
-        description={translate("games.value.description")}
+        title={gameTitle(translate, "value", config)}
+        description={gameDescription(translate, "value", config)}
       />
 
       <Card className="from-primary/12 border-primary/25 bg-gradient-to-br to-transparent py-0">
@@ -156,6 +139,8 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
+          game={"value"}
+          day={game.day}
           difficulty={difficulty}
           shareText={shareText}
         />

@@ -4,17 +4,19 @@ import { Check, Copy, Timer } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
+import { DayActions } from "@/components/DayActions";
 import { UniverseSeal } from "@/components/UniverseArt";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useDatasetId } from "@/data/DatasetProvider";
 import { useCountdown } from "@/hooks/useCountdown";
+import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import type { GameStatus } from "@/hooks/useDailyGame";
 import { difficultyLabel } from "@/i18n/labels";
 import { formatValue, UNKNOWN } from "@/lib/compare";
 import { characterName } from "@/lib/search";
-import type { Character, Dataset, Difficulty } from "@/lib/types";
+import type { Character, Dataset, Difficulty, GameId } from "@/lib/types";
 import type { GameStats } from "@/lib/storage";
 
 interface ResultPanelProps {
@@ -23,6 +25,8 @@ interface ResultPanelProps {
   dataset: Dataset;
   guessCount: number;
   stats: GameStats;
+  game: GameId;
+  day: number;
   difficulty: Difficulty;
   shareText: string;
 }
@@ -33,6 +37,8 @@ export function ResultPanel({
   dataset,
   guessCount,
   stats,
+  game,
+  day,
   difficulty,
   shareText,
 }: ResultPanelProps) {
@@ -40,6 +46,8 @@ export function ResultPanel({
   const [copied, setCopied] = React.useState(false);
   const countdown = useCountdown();
   const datasetId = useDatasetId();
+  // The Vivre Card stays shut until today's Easy puzzles are over.
+  const { open: vivreCardOpen } = useVivreCardOpen(datasetId);
 
   if (status === "playing") return null;
 
@@ -81,7 +89,7 @@ export function ResultPanel({
                 </p>
               </>
             )}
-            <p className="mt-3 truncate text-base font-semibold">
+            <p className="mt-3 text-base leading-snug font-semibold [overflow-wrap:anywhere]">
               {characterName(answer, dataset.config)}
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -113,7 +121,7 @@ export function ResultPanel({
         </dl>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button onClick={share} variant="default">
+          <Button onClick={share} variant="outline">
             {copied ? (
               <Check className="size-4" />
             ) : (
@@ -121,16 +129,26 @@ export function ResultPanel({
             )}
             {copied ? t("result.copied") : t("result.share")}
           </Button>
-          <Button asChild variant="outline">
-            <Link to={`/${datasetId}/vivre-card?character=${answer.id}`}>
-              {t("result.vivreCard")}
-            </Link>
-          </Button>
+          {vivreCardOpen && (
+            <Button asChild variant="outline">
+              <Link to={`/${datasetId}/vivre-card?character=${answer.id}`}>
+                {t("result.vivreCard")}
+              </Link>
+            </Button>
+          )}
           <span className="text-muted-foreground ml-auto inline-flex items-center gap-1.5 text-sm tabular-nums">
             <Timer className="size-4" />
             {countdown}
           </span>
         </div>
+
+        <DayActions
+          datasetId={datasetId}
+          dataset={dataset}
+          game={game}
+          difficulty={difficulty}
+          day={day}
+        />
       </CardContent>
     </Card>
   );

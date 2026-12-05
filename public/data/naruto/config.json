@@ -131,19 +131,35 @@
       ]
     },
     "value": {
+      "label": "Quote",
+      "description": "Who said it?",
+      "hints": ["debut-arc", "affiliations", "ninja-rank"],
       "attributes": ["quote"]
     },
     "hidden": {
+      "label": "Jutsu",
+      "description": "Whose jutsu is this? Each miss sharpens it.",
+      "hints": ["jutsus-types", "nature-types", "kekkei-genkais"],
       "imageKey": "signature-jutsu",
       "levels": 6
     },
     "zoomed": {
+      "hints": ["gender", "affiliations", "ninja-rank"],
       "levels": 6
     }
   },
   "hints": ["status", "age", "occupation", "ninja-rank", "species"],
   "vivreCard": {
     "highlight": [],
-    "filters": ["gender"]
+    "filters": [
+      "gender",
+      "affiliations",
+      "ninja-rank",
+      "nature-types",
+      "kekkei-genkais",
+      "classifications",
+      "status",
+      "debut-arc"
+    ]
   }
 }

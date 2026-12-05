@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
+import { Clamp } from "@/components/Clamp";
 import type { CellResult } from "@/lib/compare";
 import { characterName } from "@/lib/search";
 import type { AttributeDef, Character, DatasetConfig } from "@/lib/types";
@@ -97,7 +98,6 @@ function Cell({
 
   return (
     <div
-      title={label}
       aria-label={label}
       style={{ animationDelay: `${delay}ms` }}
       className={cn(
@@ -106,9 +106,9 @@ function Cell({
         stateClasses[result.state],
       )}
     >
-      <span className="line-clamp-3 w-full break-words hyphens-auto">
+      <Clamp lines={3} className="w-full break-words hyphens-auto">
         {result.display}
-      </span>
+      </Clamp>
       {result.hint === "higher" && (
         <ChevronUp className="size-4 shrink-0 opacity-90" />
       )}
@@ -132,13 +132,13 @@ export function GuessGrid({ attributes, rows, config }: GuessGridProps) {
           style={{ gridTemplateColumns: template }}
         >
           {attributes.map((attribute) => (
-            <div
+            <Clamp
               key={attribute.key}
-              className="line-clamp-2 px-0.5 text-center break-words hyphens-auto"
-              title={attribute.label}
+              lines={2}
+              className="px-0.5 text-center break-words hyphens-auto"
             >
               {attribute.label}
-            </div>
+            </Clamp>
           ))}
         </div>
 

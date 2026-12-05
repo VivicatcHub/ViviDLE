@@ -22,15 +22,31 @@ export interface AttributeDef {
   symbols?: Record<string, string>;
 }
 
-export interface ClassicGameConfig {
+/**
+ * What a universe calls one of its mini games — "Quote" for Naruto's Value
+ * game, "Fruit" for One Piece's. Either falls back to the app's generic word.
+ */
+export interface GameNaming {
+  /** Tab, chip and share-line name; the heading reads "<label> DLE". */
+  label?: string;
+  description?: string;
+  /**
+   * Hints drawn from first, weakest first, so they fit what the game shows:
+   * the fruit's type before its eater's crew. The universe's `hints` back them
+   * up when the answer leaves some of these empty.
+   */
+  hints?: string[];
+}
+
+export interface ClassicGameConfig extends GameNaming {
   attributes: string[];
 }
 
-export interface ValueGameConfig {
+export interface ValueGameConfig extends GameNaming {
   attributes: string[];
 }
 
-export interface ImageGameConfig {
+export interface ImageGameConfig extends GameNaming {
   imageKey?: string;
   levels?: number;
 }

@@ -13,6 +13,7 @@ import {
   Gamepad2,
   IdCard,
   Loader2,
+  Lock,
   TriangleAlert,
 } from "lucide-react";
 
@@ -33,7 +34,9 @@ import { useDatasetTheme } from "@/hooks/useDatasetTheme";
 import { GamePage } from "@/pages/GamePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StatsPage } from "@/pages/StatsPage";
+import { RosterStatsPage } from "@/pages/RosterStatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
+import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -77,6 +80,7 @@ function DatasetRoutes() {
           <Routes>
             <Route index element={<Navigate to={home} replace />} />
             <Route path="vivre-card" element={<VivreCardPage />} />
+            <Route path="vivre-card/stats" element={<RosterStatsPage />} />
             <Route path="stats" element={<StatsPage />} />
             <Route path="game" element={<Navigate to={home} replace />} />
             {/* Without a difficulty segment GamePage redirects to the preferred one. */}
@@ -137,6 +141,8 @@ function Shell({
 }) {
   const { datasets } = useDatasetIndex();
   const { t } = useTranslation();
+  // The tab wears a lock until today's Easy puzzles are over.
+  const { open: vivreCardOpen } = useVivreCardOpen(datasetId ?? "");
   // The colour rides on the index entry, not the config, so the app is already
   // in the right colour while the universe itself is still loading.
   useDatasetTheme(
@@ -190,7 +196,11 @@ function Shell({
                   )
                 }
               >
-                <item.icon className="size-4" />
+                {item.path === "vivre-card" && !vivreCardOpen ? (
+                  <Lock className="size-4" aria-label={t("vivreCard.locked.title")} />
+                ) : (
+                  <item.icon className="size-4" />
+                )}
                 {t(item.key)}
               </NavLink>
             ))}

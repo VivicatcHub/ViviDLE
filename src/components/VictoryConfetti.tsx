@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { VICTORY_EVENT } from "@/lib/victory";
+import { CELEBRATION_MS, VICTORY_EVENT } from "@/lib/victory";
 
 /** Pulled from the guess-feedback palette so the burst matches the universe. */
 const COLORS = [
@@ -11,8 +11,6 @@ const COLORS = [
 ];
 
 const PIECE_COUNT = 80;
-/** Long enough to outlast the slowest piece (max delay + duration), then clear. */
-const CLEAR_AFTER = 4200;
 
 interface Piece {
   left: number;
@@ -55,7 +53,7 @@ export function VictoryConfetti() {
 
   React.useEffect(() => {
     if (pieces.length === 0) return;
-    const id = window.setTimeout(() => setPieces([]), CLEAR_AFTER);
+    const id = window.setTimeout(() => setPieces([]), CELEBRATION_MS);
     return () => window.clearTimeout(id);
   }, [pieces]);
 
