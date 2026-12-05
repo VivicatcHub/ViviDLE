@@ -15,7 +15,7 @@ const KIND = {
   error: "Signaler une erreur / Report a mistake",
   other: "Autre / Other",
 };
-const UNIVERSE = { naruto: "Naruto", onepiece: "One Piece", none: "Autre / Other" };
+const UNIVERSE = { naruto: "Naruto", onepiece: "One Piece", towerofgod: "Tower of God", none: "Autre / Other" };
 
 function createFeedbackForm() {
   const form = FormApp.create("ViviDLE — Retours / Feedback");

@@ -30,6 +30,7 @@ const FORM_LABELS = {
   universe: {
     naruto: "Naruto",
     onepiece: "One Piece",
+    towerofgod: "Tower of God",
   } as Record<string, string>,
   noUniverse: "Autre / Other",
 };

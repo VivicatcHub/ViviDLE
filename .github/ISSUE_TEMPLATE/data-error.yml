@@ -6,7 +6,7 @@ body:
     id: universe
     attributes:
       label: Univers / Universe
-      options: [naruto, onepiece]
+      options: [naruto, onepiece, towerofgod]
     validations:
       required: true
   - type: input
