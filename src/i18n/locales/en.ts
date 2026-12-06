@@ -126,6 +126,40 @@ export const en = {
     cellLower: "{{attribute}}: {{value}} — the answer is lower",
   },
 
+  welcome: {
+    aria: "Welcome to ViviDLE",
+    kicker: "Welcome to",
+    intro:
+      "Every day, guess {{universe}} characters across four mini games. The same puzzles for everyone, new ones at midnight.",
+    pillGames: "4 mini games a day",
+    pillLevels: "Easy, then Hard",
+    pillDaily: "New at midnight",
+    levels:
+      "Each game has two levels: finish Easy to unlock Hard. Clear all four Easy puzzles to open the Vivre Card, the file on every character.",
+    step: "Step {{current}} of {{total}}",
+    goTo: "Go to step {{step}}",
+    classic:
+      "Name any character: each column tells how close they are to the mystery one. Green is right, yellow partly right, red wrong, and an arrow points higher or lower.",
+    value:
+      "One clue, one character: find who it belongs to. Hints unlock after a few misses, in every game.",
+    hidden: "The picture starts blurred. Every wrong guess makes it a little sharper.",
+    zoomed: "The picture starts zoomed right in. Every wrong guess pulls the camera back.",
+    mystery: "Mystery character",
+    settingsTitle: "Before you play",
+    languageTitle: "Your language",
+    languageBody:
+      "French or English, switch at any time from the top bar. Try it right here.",
+    feedbackTitle: "Something wrong?",
+    feedbackBody:
+      "A missing character, a wrong detail, a bug: the speech-bubble button in the top bar opens a short form.",
+    replay: "Want this tour again? It is always at",
+    skip: "Skip",
+    back: "Back",
+    next: "Next",
+    play: "Play",
+    replayLink: "Replay the tour",
+  },
+
   notFound: {
     title: "Page not found",
     message: "This page doesn't exist — or not anymore.",

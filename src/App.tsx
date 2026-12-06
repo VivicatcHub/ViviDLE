@@ -36,6 +36,7 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { RosterStatsPage } from "@/pages/RosterStatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
+import { ReplayWelcomeLink, WelcomeGate } from "@/pages/WelcomeTour";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -76,19 +77,23 @@ function DatasetRoutes() {
   return (
     <DatasetProvider id={datasetId}>
       <Shell datasetId={datasetId}>
-        <DatasetGate>
-          <Routes>
-            <Route index element={<Navigate to={home} replace />} />
-            <Route path="vivre-card" element={<VivreCardPage />} />
-            <Route path="vivre-card/stats" element={<RosterStatsPage />} />
-            <Route path="stats" element={<StatsPage />} />
-            <Route path="game" element={<Navigate to={home} replace />} />
-            {/* Without a difficulty segment GamePage redirects to the preferred one. */}
-            <Route path="game/:mode" element={<GamePage />} />
-            <Route path="game/:mode/:difficulty" element={<GamePage />} />
-            <Route path="*" element={<NotFoundPage universe={datasetId} />} />
-          </Routes>
-        </DatasetGate>
+        <WelcomeGate datasetId={datasetId}>
+          <DatasetGate>
+            <Routes>
+              <Route index element={<Navigate to={home} replace />} />
+              <Route path="vivre-card" element={<VivreCardPage />} />
+              <Route path="vivre-card/stats" element={<RosterStatsPage />} />
+              <Route path="stats" element={<StatsPage />} />
+              <Route path="game" element={<Navigate to={home} replace />} />
+              {/* Without a difficulty segment GamePage redirects to the preferred one. */}
+              <Route path="game/:mode" element={<GamePage />} />
+              <Route path="game/:mode/:difficulty" element={<GamePage />} />
+              {/* The tour itself is laid over the page by WelcomeGate. */}
+              <Route path="welcome" element={null} />
+              <Route path="*" element={<NotFoundPage universe={datasetId} />} />
+            </Routes>
+          </DatasetGate>
+        </WelcomeGate>
       </Shell>
     </DatasetProvider>
   );
@@ -119,7 +124,9 @@ function DatasetRedirect() {
     );
   }
 
-  const keepsPath = /^\/(game|vivre-card|stats)(\/|$)/.test(location.pathname);
+  const keepsPath = /^\/(game|vivre-card|stats|welcome)(\/|$)/.test(
+    location.pathname,
+  );
   // Neither the home page nor an old bookmark: an address that never existed.
   if (!keepsPath && location.pathname !== "/") {
     return (
@@ -197,7 +204,10 @@ function Shell({
                 }
               >
                 {item.path === "vivre-card" && !vivreCardOpen ? (
-                  <Lock className="size-4" aria-label={t("vivreCard.locked.title")} />
+                  <Lock
+                    className="size-4"
+                    aria-label={t("vivreCard.locked.title")}
+                  />
                 ) : (
                   <item.icon className="size-4" />
                 )}
@@ -214,6 +224,12 @@ function Shell({
 
       <footer className="text-muted-foreground mx-auto w-full max-w-4xl px-4 pb-6 text-center text-xs">
         {t("app.footer")}
+        {datasetId && (
+          <>
+            {" · "}
+            <ReplayWelcomeLink datasetId={datasetId} />
+          </>
+        )}
       </footer>
     </div>
   );
@@ -242,7 +258,8 @@ class PageErrorBoundary extends React.Component<
   }
 
   render() {
-    if (this.state.error) return <ErrorBox message={this.state.error.message} />;
+    if (this.state.error)
+      return <ErrorBox message={this.state.error.message} />;
     return this.props.children;
   }
 }

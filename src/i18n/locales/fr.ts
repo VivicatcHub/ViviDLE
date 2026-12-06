@@ -119,6 +119,40 @@ export const fr: Catalogue = {
     cellLower: "{{attribute}} : {{value}} — la réponse est plus basse",
   },
 
+  welcome: {
+    aria: "Bienvenue sur ViviDLE",
+    kicker: "Bienvenue sur",
+    intro:
+      "Chaque jour, devinez des personnages de {{universe}} dans quatre mini-jeux. Les mêmes énigmes pour tout le monde, renouvelées à minuit.",
+    pillGames: "4 mini-jeux par jour",
+    pillLevels: "Facile, puis Difficile",
+    pillDaily: "Nouveau à minuit",
+    levels:
+      "Chaque jeu a deux niveaux : terminez le Facile pour débloquer le Difficile. Finir les quatre énigmes Faciles ouvre la Vivre Card, la fiche de tous les personnages.",
+    step: "Étape {{current}} sur {{total}}",
+    goTo: "Aller à l'étape {{step}}",
+    classic:
+      "Proposez un personnage : chaque colonne dit à quel point il ressemble au mystère. Vert : exact, jaune : en partie, rouge : faux, et une flèche indique plus ou moins.",
+    value:
+      "Un indice, un personnage : trouvez à qui il appartient. Des indices se débloquent après quelques erreurs, dans tous les jeux.",
+    hidden: "L'image commence floue. Chaque erreur la rend un peu plus nette.",
+    zoomed: "L'image commence très zoomée. Chaque erreur fait reculer la caméra.",
+    mystery: "Personnage mystère",
+    settingsTitle: "Avant de jouer",
+    languageTitle: "Votre langue",
+    languageBody:
+      "Français ou anglais, à changer à tout moment depuis la barre du haut. Essayez ici.",
+    feedbackTitle: "Un problème ?",
+    feedbackBody:
+      "Un personnage manquant, une info fausse, un bug : la bulle dans la barre du haut ouvre un court formulaire.",
+    replay: "Envie de revoir cette visite ? Elle est toujours sur",
+    skip: "Passer",
+    back: "Retour",
+    next: "Suivant",
+    play: "Jouer",
+    replayLink: "Revoir la visite",
+  },
+
   notFound: {
     title: "Page introuvable",
     message: "Cette page n'existe pas — ou plus.",

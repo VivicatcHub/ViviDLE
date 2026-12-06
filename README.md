@@ -34,6 +34,9 @@ the English and French Fandom wikis. In French by default, English one tap away.
 Each game has two levels, **Easy** and **Hard**, with their own answer and streak. Hard opens once
 the day's Easy puzzle is over. Add `?date=2026-08-01` to a game URL to play another day's puzzle.
 
+On the Blurred and Zoomed games, a button shows the picture as it was at the start of the day and
+back again. The first visit to each universe opens a short welcome tour; `/naruto/welcome` replays it.
+
 ## Quick start
 
 > [!NOTE]

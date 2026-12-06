@@ -13,6 +13,31 @@ header switcher is a plain navigation to the same screen one segment over.
   and old links such as `/game/value` still land somewhere sensible.
 - Progress, stats and streaks live in `localStorage`, per dataset, per game **and per difficulty**.
 - `?date=2026-08-01` on any game URL plays that day's puzzle.
+- `/<dataset>/welcome` replays the welcome tour; `/welcome` sends it to the preferred universe.
+
+## Welcome tour
+
+The first visit to each universe opens a full-screen tour over the page that was asked for: the
+logo and the goal, one step per mini game with a small looping demo, then the language switch and
+the feedback button. **Play** closes it and leaves the visitor on that page; on `/<dataset>/welcome`
+it goes to the universe's game. A link in the footer replays it.
+
+- Seen once per universe: `vividle:<dataset>:welcomed`. Anyone who already has progress, stats or
+  found characters in that universe counts as having seen it, so players from before the tour
+  aren't shown it.
+- The demos run on two Easy characters picked by `pickDemoCast()` in `src/lib/welcome.ts`, never
+  one of today's answers at either level, so the tour can't give a puzzle away.
+- The tour sits outside the page's loading gate, so switching language on the last step doesn't
+  send the visitor back to step one.
+- Arrow keys and a horizontal swipe turn the steps. With reduced motion the demos stand still.
+
+## Theme
+
+Light or dark follows the device's setting, and keeps following it if that changes, until the
+visitor presses the theme button. Only that choice is stored (`vividle:theme-choice`); an inline
+script in `index.html` applies it before the first paint. The older `vividle:theme` key is ignored:
+it was written on every first visit, so it held the device's setting at that time rather than a
+choice.
 
 ## The daily puzzle
 
@@ -112,7 +137,7 @@ Hard light up the instant you finish Easy.
 ## Languages
 
 The app is in **French by default**, with English one tap away in the header. The choice is kept in
-`localStorage` next to the theme. French is the default outright, not "unless your browser prefers
+`localStorage`. French is the default outright, not "unless your browser prefers
 English", so what a first-time visitor sees doesn't depend on their browser settings.
 
 The app's own words are TypeScript catalogues in `src/i18n/locales/`:
@@ -143,3 +168,4 @@ itself):
 | `test/compare.test.ts`   | Green / yellow / red and arrows for every attribute type, accent-free search |
 | `test/i18n.test.ts`      | Same keys, placeholders and plural forms in English and French               |
 | `test/datasets.test.ts`  | Every bundled universe: ids, difficulties, ordinals, translations, colours   |
+| `test/welcome.test.ts`   | Tour shown once per universe, its URL, demo characters never today's answers |

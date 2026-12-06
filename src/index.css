@@ -261,10 +261,105 @@
     forwards;
 }
 
+/* The welcome tour (pages/WelcomeTour.tsx) */
+@keyframes welcome-step {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-welcome-step {
+  animation: welcome-step 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* The big logo lands, then floats. */
+@keyframes welcome-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+  70% {
+    transform: scale(1.06) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes welcome-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-welcome-logo {
+  animation:
+    welcome-logo-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards,
+    welcome-float 4s ease-in-out 0.8s infinite;
+}
+
+@keyframes welcome-glow {
+  50% {
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--primary) 30%, transparent);
+  }
+}
+
+.animate-welcome-glow {
+  animation: welcome-glow 1.8s ease-in-out infinite;
+}
+
+/* "Try me": a little wiggle every few seconds. */
+@keyframes welcome-nudge {
+  0%,
+  80%,
+  100% {
+    transform: none;
+  }
+  84% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+  88% {
+    transform: rotate(4deg) scale(1.05);
+  }
+  92% {
+    transform: rotate(-2deg);
+  }
+}
+
+.animate-welcome-nudge {
+  animation: welcome-nudge 3s ease-in-out infinite;
+}
+
+@keyframes welcome-ping {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+.animate-welcome-ping {
+  animation: welcome-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cell-reveal,
   .animate-pop-in,
-  .animate-brand-pulse {
+  .animate-brand-pulse,
+  .animate-welcome-step,
+  .animate-welcome-logo,
+  .animate-welcome-glow,
+  .animate-welcome-nudge,
+  .animate-welcome-ping {
     animation: none;
   }
 
