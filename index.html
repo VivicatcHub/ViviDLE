@@ -53,6 +53,18 @@
       </div>
     </div>
     <script>
+      // Before first paint: the visitor's own theme choice, or else the
+      // device's. Mirrors src/components/ThemeToggle.tsx.
+      (function () {
+        var theme = null;
+        try { theme = localStorage.getItem("vividle:theme-choice"); } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      })();
+    </script>
+    <script>
       // Before first paint: pick the universe's logo from the URL so the tab
       // and the splash don't flash the default one. Mirrors src/lib/brand.ts.
       (function () {
