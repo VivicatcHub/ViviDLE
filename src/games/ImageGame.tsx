@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Eye, ZoomIn } from "lucide-react";
+import { Eye, History, ScanEye, ZoomIn } from "lucide-react";
 
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
@@ -60,7 +60,14 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
   );
 
   const step = Math.min(game.guesses.length, levels);
-  const progress = solved ? 1 : step / levels;
+  const revealed = solved ? 1 : step / levels;
+
+  // A look back at the image as the day began — fully blurred or zoomed in —
+  // and back again. A new guess returns to the current reveal.
+  const [showOriginal, setShowOriginal] = React.useState(false);
+  React.useEffect(() => setShowOriginal(false), [game.guesses.length]);
+  const canCompare = revealed > 0;
+  const progress = showOriginal && canCompare ? 0 : revealed;
 
   const anchor = React.useMemo(
     () => dailyPick(`${config.id}:${mode}-anchor`, ANCHORS, game.day),
@@ -169,7 +176,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
               {translate("play.noImage")}
             </div>
           )}
-          {solved && (
+          {solved && !showOriginal && (
             <p className="animate-pop-in bg-shell text-shell-foreground absolute inset-x-0 bottom-0 p-2 text-center text-sm font-bold">
               {characterName(game.answer, config)}
             </p>
@@ -194,6 +201,28 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
             />
           ))}
         </div>
+
+        {canCompare && (
+          <Button
+            variant="outline"
+            size="sm"
+            aria-pressed={showOriginal}
+            onClick={() => setShowOriginal((shown) => !shown)}
+          >
+            {showOriginal ? (
+              <ScanEye className="size-4" />
+            ) : (
+              <History className="size-4" />
+            )}
+            {showOriginal
+              ? translate("play.showCurrent")
+              : translate(
+                  mode === "hidden"
+                    ? "play.showOriginalBlur"
+                    : "play.showOriginalZoom",
+                )}
+          </Button>
+        )}
       </div>
 
       {game.status === "playing" && (

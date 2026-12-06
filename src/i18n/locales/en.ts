@@ -115,6 +115,9 @@ export const en = {
     clue: "Clue",
     mystery: "Mystery character",
     noImage: "No image for this character",
+    showOriginalBlur: "See the original blur",
+    showOriginalZoom: "See the original zoom",
+    showCurrent: "Back to the current image",
     revealed: "Fully revealed",
     reveal: "Reveal {{step}}/{{levels}}",
     /** Read out for one cell of the Classic grid. */
