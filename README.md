@@ -21,6 +21,10 @@ the English and French Fandom wikis. In French by default, English one tap away.
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | ![Vivre Card, One Piece](docs/screenshots/vivre-card.webp) | <img src="docs/screenshots/mobile.webp" alt="Value game on mobile, Tower of God" width="260"> |
 
+| Welcome tour                                                     | Welcome tour on mobile: intro, Character demo, Blurred demo                                                       |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| ![Welcome tour, One Piece](docs/screenshots/welcome.webp)        | ![Welcome tour steps on mobile, Tower of God, Naruto and One Piece](docs/screenshots/welcome-mobile.webp)         |
+
 ## Games
 
 | Route                          | Game          | How it plays                                                                   |
