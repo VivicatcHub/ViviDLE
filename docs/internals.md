@@ -45,7 +45,7 @@ over 400 days.
 
 Once a puzzle is over, the result card offers the **next game** still open today: the next tab of the
 same level, wrapping around, then the first open game of the other level once this one is cleared.
-After a fresh win it waits for the confetti to finish (`CELEBRATION_MS` in `src/lib/victory.ts`).
+After a fresh win it waits a short beat (`OFFER_DELAY_MS`, 1.2 s, in `src/lib/victory.ts`) so the answer lands first; the confetti keeps falling over it.
 A give-up, a reload or reduced motion shows it at once.
 
 When a level is cleared, the card also offers to **share the day** in one message: one line per game

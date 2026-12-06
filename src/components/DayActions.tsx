@@ -15,7 +15,7 @@ import {
 import { difficultyCounts, difficultySlug } from "@/lib/difficulty";
 import { gameDef } from "@/lib/games";
 import type { Dataset, Difficulty, GameId } from "@/lib/types";
-import { celebrationLeft } from "@/lib/victory";
+import { offerDelayLeft } from "@/lib/victory";
 
 interface DayActionsProps {
   datasetId: string;
@@ -25,12 +25,12 @@ interface DayActionsProps {
   day: number;
 }
 
-/** Holds back until the confetti of a fresh win has finished falling. */
+/** Holds back a short beat after a fresh win, so the answer lands first. */
 function useAfterCelebration(): boolean {
-  const [ready, setReady] = React.useState(() => celebrationLeft() === 0);
+  const [ready, setReady] = React.useState(() => offerDelayLeft() === 0);
   React.useEffect(() => {
     if (ready) return;
-    const id = window.setTimeout(() => setReady(true), celebrationLeft());
+    const id = window.setTimeout(() => setReady(true), offerDelayLeft());
     return () => window.clearTimeout(id);
   }, [ready]);
   return ready;

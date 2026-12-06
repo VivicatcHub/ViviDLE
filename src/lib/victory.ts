@@ -4,15 +4,20 @@ export const VICTORY_EVENT = "vividle:victory";
 /** How long the confetti falls: long enough to outlast the slowest piece. */
 export const CELEBRATION_MS = 4200;
 
+/**
+ * How long a fresh win holds back the offer of the next puzzle: long enough to
+ * read "won" and see the answer, not the whole confetti shower.
+ */
+export const OFFER_DELAY_MS = 1200;
+
 let celebratedAt = Number.NEGATIVE_INFINITY;
 
 /**
- * Milliseconds left in the confetti shower, 0 when none is falling. The result
- * card waits this long before offering the next puzzle, so the offer lands
- * once the party is over rather than under it.
+ * Milliseconds before the result card offers the next puzzle after a fresh
+ * win, 0 once that beat has passed (or when nothing was just won).
  */
-export function celebrationLeft(now: number = Date.now()): number {
-  return Math.max(0, celebratedAt + CELEBRATION_MS - now);
+export function offerDelayLeft(now: number = Date.now()): number {
+  return Math.max(0, celebratedAt + OFFER_DELAY_MS - now);
 }
 
 const prefersReducedMotion = () =>
