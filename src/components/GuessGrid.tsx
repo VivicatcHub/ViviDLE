@@ -3,6 +3,8 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { Clamp } from "@/components/Clamp";
+import { SymbolList } from "@/components/SymbolList";
+import { useDataset } from "@/data/DatasetProvider";
 import type { CellResult } from "@/lib/compare";
 import { characterName } from "@/lib/search";
 import type { AttributeDef, Character, DatasetConfig } from "@/lib/types";
@@ -40,6 +42,7 @@ function Cell({
   delay: number;
 }) {
   const { t } = useTranslation();
+  const { localizeValue: localize } = useDataset();
   const key =
     result.hint === "higher"
       ? "play.cellHigher"
@@ -65,33 +68,24 @@ function Cell({
   }
 
   if (attribute.type === "symbols") {
-    const allSymbols = character[attribute.key] as string[];
     return (
       <div
         title={label}
         aria-label={label}
         style={{ animationDelay: `${delay}ms` }}
         className={cn(
-          "animate-cell-reveal relative flex size-full flex-wrap items-center justify-center gap-0.5 rounded-lg p-1 text-center",
+          "animate-cell-reveal relative flex size-full items-center justify-center rounded-lg p-1 text-center",
           "text-[10px] leading-tight font-semibold [font-stretch:86%] sm:text-xs",
           stateClasses[result.state],
         )}
       >
-        {allSymbols.length > 0 ? (
-          allSymbols.map((symbol) => (
-            <img
-              src={attribute.symbols ? attribute.symbols[symbol] : "test"}
-              alt={symbol}
-              loading="lazy"
-              draggable={false}
-              className="w-5 h-5"
-            ></img>
-          ))
-        ) : (
-          <span className="line-clamp-3 w-full break-words hyphens-auto">
-            —
-          </span>
-        )}
+        <SymbolList
+          value={character[attribute.key]}
+          attribute={attribute}
+          localize={localize}
+          className="justify-center gap-0.5"
+          iconClassName="size-5"
+        />
       </div>
     );
   }

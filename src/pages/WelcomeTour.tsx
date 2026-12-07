@@ -20,13 +20,14 @@ import {
 
 import { BrandLogo } from "@/components/BrandLogo";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
+import { SymbolList } from "@/components/SymbolList";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { useDatasetContext } from "@/data/DatasetProvider";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
 import { gameDescription, gameTitle } from "@/i18n/labels";
 import { dailyAnswers, gameImageKey } from "@/lib/answers";
-import { compareCharacter, formatValue } from "@/lib/compare";
+import { compareCharacter, formatValue, UNKNOWN } from "@/lib/compare";
 import { DIFFICULTIES } from "@/lib/difficulty";
 import { characterName } from "@/lib/search";
 import type { Character, Dataset, GameId } from "@/lib/types";
@@ -561,9 +562,20 @@ function ClassicDemo({ dataset, cast }: { dataset: Dataset; cast: DemoCast }) {
                       )}
                       style={{ animationDelay: `${(columnIndex + 1) * 110}ms` }}
                     >
-                      <span className="line-clamp-3 break-words">
-                        {result.display}
-                      </span>
+                      {columns[columnIndex].type === "symbols" &&
+                      result.display !== UNKNOWN ? (
+                        <SymbolList
+                          value={character[columns[columnIndex].key]}
+                          attribute={columns[columnIndex]}
+                          localize={localizeValue}
+                          className="justify-center gap-0.5"
+                          iconClassName="size-5"
+                        />
+                      ) : (
+                        <span className="line-clamp-3 break-words">
+                          {result.display}
+                        </span>
+                      )}
                       {result.hint === "higher" && (
                         <ChevronUp className="size-3.5" />
                       )}
