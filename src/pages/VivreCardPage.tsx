@@ -28,7 +28,7 @@ import { VivreCardGate } from "@/components/VivreCardGate";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useFoundCharacters } from "@/hooks/useFoundCharacters";
 import { difficultyBlurb, difficultyLabel } from "@/i18n/labels";
-import { formatValue, toList, UNKNOWN } from "@/lib/compare";
+import { formatValue, hasValue, toList, UNKNOWN } from "@/lib/compare";
 import { characterDifficulty, DIFFICULTIES } from "@/lib/difficulty";
 import { feedbackUrl } from "@/lib/feedback";
 import { characterName, normalize } from "@/lib/search";
@@ -346,20 +346,35 @@ function VivreCardBrowser() {
                     className="text-muted-foreground ml-auto shrink-0"
                   />
                 </span>
-                <span className="text-muted-foreground truncate text-xs">
+                <span className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs">
                   {(config.vivreCard?.highlight ?? [])
-                    .map((key) =>
-                      attributeMap[key]
-                        ? formatValue(
-                            character[key],
-                            attributeMap[key],
-                            localizeValue,
-                          )
-                        : null,
+                    .filter(
+                      (key) =>
+                        attributeMap[key] && hasValue(character[key]),
                     )
-                    .filter((value) => value && value !== UNKNOWN)
                     .slice(0, 2)
-                    .join(" · ")}
+                    .map((key, index) => (
+                      <React.Fragment key={key}>
+                        {index > 0 && <span aria-hidden>·</span>}
+                        {attributeMap[key].type === "symbols" ? (
+                          <SymbolList
+                            value={character[key]}
+                            attribute={attributeMap[key]}
+                            localize={localizeValue}
+                            className="shrink-0 flex-nowrap gap-0.5"
+                            iconClassName="size-4"
+                          />
+                        ) : (
+                          <span className="truncate">
+                            {formatValue(
+                              character[key],
+                              attributeMap[key],
+                              localizeValue,
+                            )}
+                          </span>
+                        )}
+                      </React.Fragment>
+                    ))}
                 </span>
               </div>
             </button>

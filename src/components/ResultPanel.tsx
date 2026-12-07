@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { DayActions } from "@/components/DayActions";
+import { SymbolList } from "@/components/SymbolList";
 import { UniverseSeal } from "@/components/UniverseArt";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -104,7 +105,17 @@ export function ResultPanel({
                 if (value === UNKNOWN) return null;
                 return (
                   <Badge key={key} variant="secondary" className="font-normal">
-                    {value}
+                    {attribute.type === "symbols" ? (
+                      <SymbolList
+                        value={answer[key]}
+                        attribute={attribute}
+                        localize={dataset.localizeValue}
+                        className="gap-1"
+                        iconClassName="size-5"
+                      />
+                    ) : (
+                      value
+                    )}
                   </Badge>
                 );
               })}

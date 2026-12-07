@@ -150,7 +150,7 @@
   },
   "hints": ["status", "age", "occupation", "ninja-rank", "species"],
   "vivreCard": {
-    "highlight": [],
+    "highlight": ["nature-types", "affiliations", "ninja-rank", "debut-arc"],
     "filters": [
       "gender",
       "affiliations",
