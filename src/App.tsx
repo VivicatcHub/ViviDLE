@@ -41,6 +41,13 @@ import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
+// Hidden and rarely opened: kept out of the players' bundle.
+const BackstagePage = React.lazy(() =>
+  import("@/pages/BackstagePage").then((module) => ({
+    default: module.BackstagePage,
+  })),
+);
+
 const NAV = [
   { path: "vivre-card", key: "nav.vivreCard", icon: IdCard },
   { path: "game", key: "nav.game", icon: Gamepad2 },
@@ -84,6 +91,15 @@ function DatasetRoutes() {
               <Route path="vivre-card" element={<VivreCardPage />} />
               <Route path="vivre-card/stats" element={<RosterStatsPage />} />
               <Route path="stats" element={<StatsPage />} />
+              {/* Linked from nowhere: every character, every field, every step. */}
+              <Route
+                path="backstage"
+                element={
+                  <React.Suspense fallback={<BrandLoader universe={datasetId} />}>
+                    <BackstagePage />
+                  </React.Suspense>
+                }
+              />
               <Route path="game" element={<Navigate to={home} replace />} />
               {/* Without a difficulty segment GamePage redirects to the preferred one. */}
               <Route path="game/:mode" element={<GamePage />} />
@@ -124,7 +140,7 @@ function DatasetRedirect() {
     );
   }
 
-  const keepsPath = /^\/(game|vivre-card|stats|welcome)(\/|$)/.test(
+  const keepsPath = /^\/(game|vivre-card|stats|welcome|backstage)(\/|$)/.test(
     location.pathname,
   );
   // Neither the home page nor an old bookmark: an address that never existed.

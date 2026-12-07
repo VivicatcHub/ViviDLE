@@ -88,7 +88,9 @@ export function WelcomeGate({
   // Only ever this universe's text — a moment ago's language is fine, another
   // universe is not.
   const current = kept?.id === datasetId ? kept.dataset : dataset;
-  const shown = (replay || !seen) && current;
+  // The backstage page is a tool, not a visit: no tour over it.
+  const backstage = /^\/[^/]+\/backstage\/?$/.test(pathname);
+  const shown = (replay || (!seen && !backstage)) && current;
 
   const play = () => {
     markWelcomeSeen(datasetId);

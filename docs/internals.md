@@ -14,6 +14,7 @@ header switcher is a plain navigation to the same screen one segment over.
 - Progress, stats and streaks live in `localStorage`, per dataset, per game **and per difficulty**.
 - `?date=2026-08-01` on any game URL plays that day's puzzle.
 - `/<dataset>/welcome` replays the welcome tour; `/welcome` sends it to the preferred universe.
+- `/<dataset>/backstage` (linked from nowhere, never locked, no tour over it) shows one character at a time: every field, including those outside the config, the Value clue, the picture at each blur and zoom step (with the zoom anchors), the hints each game gives, the Surprise field of the day, its turns as an answer from 30 days back to 365 ahead, and the raw JSON. `?character=<id>` picks one; ← and → browse. It is loaded only when opened.
 
 ## Welcome tour
 

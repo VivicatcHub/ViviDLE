@@ -19,24 +19,12 @@ import {
 import { gameImageKey } from "@/lib/answers";
 import { dailyPick } from "@/lib/daily";
 import { pickHints } from "@/lib/hints";
+import { anchorSeed, pictureStyle, ZOOM_ANCHORS } from "@/lib/picture";
 import { characterName } from "@/lib/search";
 import type { Difficulty } from "@/lib/types";
 import { assetUrl } from "@/lib/utils";
 
 type ImageMode = "hidden" | "zoomed";
-
-const MAX_BLUR_PX = 26;
-const MAX_SCALE = 7;
-
-/** Focus points the zoom can start from, kept away from the very edges. */
-const ANCHORS = [
-  "30% 30%",
-  "50% 28%",
-  "70% 32%",
-  "35% 55%",
-  "50% 45%",
-  "65% 58%",
-];
 
 interface ImageGameProps {
   mode: ImageMode;
@@ -70,7 +58,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
   const progress = showOriginal && canCompare ? 0 : revealed;
 
   const anchor = React.useMemo(
-    () => dailyPick(`${config.id}:${mode}-anchor`, ANCHORS, game.day),
+    () => dailyPick(anchorSeed(config.id, mode), ZOOM_ANCHORS, game.day),
     [config.id, mode, game.day],
   );
 
@@ -93,16 +81,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
     };
   }, [imageUrl]);
 
-  const style: React.CSSProperties =
-    mode === "hidden"
-      ? {
-          filter: `blur(${(MAX_BLUR_PX * (1 - progress)).toFixed(1)}px)`,
-          transform: "scale(1.15)",
-        }
-      : {
-          transform: `scale(${(MAX_SCALE - (MAX_SCALE - 1) * progress).toFixed(2)})`,
-          transformOrigin: anchor,
-        };
+  const style = pictureStyle(mode, progress, anchor);
 
   const shareText = React.useMemo(() => {
     const squares = game.guesses
