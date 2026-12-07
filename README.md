@@ -1,5 +1,6 @@
 # ViviDLE
 
+[![CI](https://github.com/VivicatcHub/ViviDLE/actions/workflows/ci.yml/badge.svg)](https://github.com/VivicatcHub/ViviDLE/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?logo=typescript&logoColor=white)
