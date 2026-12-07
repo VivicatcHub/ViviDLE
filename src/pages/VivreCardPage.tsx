@@ -14,6 +14,7 @@ import {
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { DifficultyDots } from "@/components/DifficultyDots";
+import { SymbolList } from "@/components/SymbolList";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -413,7 +414,13 @@ function VivreCardBrowser() {
                         {attribute.label}
                       </dt>
                       <dd className="mt-1 text-sm font-medium">
-                        {attribute.type === "list" ? (
+                        {attribute.type === "symbols" ? (
+                          <SymbolList
+                            value={selected[attribute.key]}
+                            attribute={attribute}
+                            localize={localizeValue}
+                          />
+                        ) : attribute.type === "list" ? (
                           <span className="flex flex-wrap gap-1">
                             {toList(selected[attribute.key]).length === 0
                               ? UNKNOWN
