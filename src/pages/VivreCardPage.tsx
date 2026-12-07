@@ -33,7 +33,7 @@ import { characterDifficulty, DIFFICULTIES } from "@/lib/difficulty";
 import { feedbackUrl } from "@/lib/feedback";
 import { characterName, normalize } from "@/lib/search";
 import type { Character, Difficulty } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 
 const MAX_FILTER_CHIPS = 8;
 
@@ -263,14 +263,28 @@ function VivreCardBrowser() {
                       type="button"
                       onClick={() => toggleFilter(key, value)}
                       aria-pressed={filters[key] === value}
+                      aria-label={localizeValue(value)}
+                      title={localizeValue(value)}
                       className={cn(
-                        "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                        "rounded-full border text-xs font-medium transition-colors",
+                        attributeMap[key].symbols?.[value]
+                          ? "p-1"
+                          : "px-2.5 py-1",
                         filters[key] === value
                           ? "bg-primary text-primary-foreground border-transparent"
                           : "bg-card hover:bg-accent",
                       )}
                     >
-                      {localizeValue(value)}
+                      {attributeMap[key].symbols?.[value] ? (
+                        <img
+                          src={assetUrl(attributeMap[key].symbols[value])}
+                          alt=""
+                          draggable={false}
+                          className="size-6 object-contain"
+                        />
+                      ) : (
+                        localizeValue(value)
+                      )}
                     </button>
                   ))}
                 </div>
