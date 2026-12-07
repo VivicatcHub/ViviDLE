@@ -604,7 +604,7 @@ function GameHints({
                 <span className="text-muted-foreground">{hint.attribute.label} : </span>
                 {hint.attribute.type === "symbols" ? (
                   <SymbolList
-                    value={character[hint.attribute.key]}
+                    value={hint.raw}
                     attribute={hint.attribute}
                     localize={localizeValue}
                     className="inline-flex align-middle"

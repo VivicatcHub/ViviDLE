@@ -2,6 +2,8 @@ import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Eye, Lock } from "lucide-react";
 
+import { SymbolList } from "@/components/SymbolList";
+import { useDataset } from "@/data/DatasetProvider";
 import type { Hint } from "@/lib/hints";
 import { cn } from "@/lib/utils";
 
@@ -18,6 +20,7 @@ interface HintPanelProps {
  */
 export function HintPanel({ hints, wrong }: HintPanelProps) {
   const { t } = useTranslation();
+  const { localizeValue } = useDataset();
   const [shown, setShown] = React.useState<Set<string>>(() => new Set());
 
   if (hints.length === 0 || wrong === 0) return null;
@@ -53,9 +56,19 @@ export function HintPanel({ hints, wrong }: HintPanelProps) {
                 {hint.attribute.label}
               </span>
               {revealed ? (
-                <span className="text-sm leading-tight font-semibold text-balance break-words">
-                  {hint.value}
-                </span>
+                hint.attribute.type === "symbols" ? (
+                  <SymbolList
+                    value={hint.raw}
+                    attribute={hint.attribute}
+                    localize={localizeValue}
+                    className="justify-center gap-1"
+                    iconClassName="size-6"
+                  />
+                ) : (
+                  <span className="text-sm leading-tight font-semibold text-balance break-words">
+                    {hint.value}
+                  </span>
+                )
               ) : open ? (
                 <span className="text-primary inline-flex items-center gap-1 text-xs font-medium">
                   <Eye className="size-3.5" />

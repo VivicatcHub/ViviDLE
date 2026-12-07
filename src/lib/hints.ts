@@ -1,5 +1,5 @@
 import { formatValue, hasValue, type ValueLocalizer } from "./compare.ts";
-import type { AttributeDef, Character, DatasetConfig, GameId } from "./types";
+import type { AttributeDef, AttributeValue, Character, DatasetConfig, GameId } from "./types";
 
 /** Wrong guesses it takes to unlock each hint, weakest hint first. */
 export const HINT_THRESHOLDS = [4, 7, 10] as const;
@@ -7,6 +7,8 @@ export const HINT_THRESHOLDS = [4, 7, 10] as const;
 export interface Hint {
   attribute: AttributeDef;
   value: string;
+  /** The field as the data holds it, for fields drawn rather than written. */
+  raw: AttributeValue;
   /** Wrong guesses needed before the player may reveal it. */
   unlocksAt: number;
 }
@@ -40,6 +42,7 @@ export function pickHints(
     .map((key, index) => ({
       attribute: attributeMap[key],
       value: formatValue(answer[key], attributeMap[key], localize),
+      raw: answer[key],
       unlocksAt: HINT_THRESHOLDS[index],
     }));
 }
