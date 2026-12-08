@@ -20,6 +20,7 @@ import {
 import { BrandLoader, BrandLogo } from "@/components/BrandLogo";
 import { DatasetSwitcher } from "@/components/DatasetSwitcher";
 import { FeedbackButton } from "@/components/FeedbackButton";
+import { HeaderMenu } from "@/components/HeaderMenu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { UniverseBackdrop } from "@/components/UniverseArt";
@@ -31,11 +32,13 @@ import {
   useFallbackDatasetId,
 } from "@/data/DatasetProvider";
 import { useDatasetTheme } from "@/hooks/useDatasetTheme";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { GamePage } from "@/pages/GamePage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { RosterStatsPage } from "@/pages/RosterStatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
+import { UpdatesGate } from "@/pages/UpdatesPage";
 import { ReplayWelcomeLink, WelcomeGate } from "@/pages/WelcomeTour";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
@@ -85,30 +88,39 @@ function DatasetRoutes() {
     <DatasetProvider id={datasetId}>
       <Shell datasetId={datasetId}>
         <WelcomeGate datasetId={datasetId}>
-          <DatasetGate>
-            <Routes>
-              <Route index element={<Navigate to={home} replace />} />
-              <Route path="vivre-card" element={<VivreCardPage />} />
-              <Route path="vivre-card/stats" element={<RosterStatsPage />} />
-              <Route path="stats" element={<StatsPage />} />
-              {/* Linked from nowhere: every character, every field, every step. */}
-              <Route
-                path="backstage"
-                element={
-                  <React.Suspense fallback={<BrandLoader universe={datasetId} />}>
-                    <BackstagePage />
-                  </React.Suspense>
-                }
-              />
-              <Route path="game" element={<Navigate to={home} replace />} />
-              {/* Without a difficulty segment GamePage redirects to the preferred one. */}
-              <Route path="game/:mode" element={<GamePage />} />
-              <Route path="game/:mode/:difficulty" element={<GamePage />} />
-              {/* The tour itself is laid over the page by WelcomeGate. */}
-              <Route path="welcome" element={null} />
-              <Route path="*" element={<NotFoundPage universe={datasetId} />} />
-            </Routes>
-          </DatasetGate>
+          <UpdatesGate datasetId={datasetId}>
+            <DatasetGate>
+              <Routes>
+                <Route index element={<Navigate to={home} replace />} />
+                <Route path="vivre-card" element={<VivreCardPage />} />
+                <Route path="vivre-card/stats" element={<RosterStatsPage />} />
+                <Route path="stats" element={<StatsPage />} />
+                {/* Linked from nowhere: every character, every field, every step. */}
+                <Route
+                  path="backstage"
+                  element={
+                    <React.Suspense
+                      fallback={<BrandLoader universe={datasetId} />}
+                    >
+                      <BackstagePage />
+                    </React.Suspense>
+                  }
+                />
+                <Route path="game" element={<Navigate to={home} replace />} />
+                {/* Without a difficulty segment GamePage redirects to the preferred one. */}
+                <Route path="game/:mode" element={<GamePage />} />
+                <Route path="game/:mode/:difficulty" element={<GamePage />} />
+                {/* The tour itself is laid over the page by WelcomeGate. */}
+                <Route path="welcome" element={null} />
+                {/* Linked from nowhere: the latest update's notes, laid over by UpdatesGate. */}
+                <Route path="updates" element={null} />
+                <Route
+                  path="*"
+                  element={<NotFoundPage universe={datasetId} />}
+                />
+              </Routes>
+            </DatasetGate>
+          </UpdatesGate>
         </WelcomeGate>
       </Shell>
     </DatasetProvider>
@@ -140,9 +152,10 @@ function DatasetRedirect() {
     );
   }
 
-  const keepsPath = /^\/(game|vivre-card|stats|welcome|backstage)(\/|$)/.test(
-    location.pathname,
-  );
+  const keepsPath =
+    /^\/(game|vivre-card|stats|welcome|backstage|updates)(\/|$)/.test(
+      location.pathname,
+    );
   // Neither the home page nor an old bookmark: an address that never existed.
   if (!keepsPath && location.pathname !== "/") {
     return (
@@ -164,6 +177,8 @@ function Shell({
 }) {
   const { datasets } = useDatasetIndex();
   const { t } = useTranslation();
+  // Below `sm` the language, feedback and theme buttons fold into a menu.
+  const wide = useMediaQuery("(min-width: 640px)");
   // The tab wears a lock until today's Easy puzzles are over.
   const { open: vivreCardOpen } = useVivreCardOpen(datasetId ?? "");
   // The colour rides on the index entry, not the config, so the app is already
@@ -196,9 +211,15 @@ function Shell({
             </span>
           </NavLink>
           {datasetId && <DatasetSwitcher current={datasetId} />}
-          <LanguageToggle />
-          <FeedbackButton universe={datasetId} />
-          <ThemeToggle />
+          {wide ? (
+            <>
+              <LanguageToggle />
+              <FeedbackButton universe={datasetId} />
+              <ThemeToggle />
+            </>
+          ) : (
+            <HeaderMenu universe={datasetId} />
+          )}
         </div>
 
         {datasetId && (

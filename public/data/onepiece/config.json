@@ -19,6 +19,7 @@
     { "key": "haki", "label": "Haki", "type": "list", "icon": "💠" },
     {
       "key": "debutSaga",
+      "timeline": true,
       "label": "Debut saga",
       "type": "ordinal",
       "icon": "📖",
@@ -102,6 +103,7 @@
     "emblem": "flag"
   },
   "vivreCard": {
+    "subtitle": "crew",
     "highlight": ["crew", "origin", "fruitType", "debutSaga"],
     "filters": ["crew", "origin", "fruitType", "gender"]
   }

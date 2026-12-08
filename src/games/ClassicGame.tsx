@@ -76,6 +76,12 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
     [surprise, config, game.answer, game.day, attributes, localizeValue],
   );
 
+  const surpriseField = React.useCallback(
+    (character: Character) =>
+      surprise ? surpriseAttribute(config, character, game.day) : undefined,
+    [surprise, config, game.day],
+  );
+
   const hints = React.useMemo(
     () =>
       pickHints(
@@ -94,8 +100,9 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
       [...game.guesses].reverse().map((character) => ({
         character,
         results: compareRow(character),
+        surprise: surpriseField(character),
       })),
-    [game.guesses, compareRow],
+    [game.guesses, compareRow, surpriseField],
   );
 
   const freeRow = React.useMemo<GuessRow | null>(() => {
@@ -105,9 +112,10 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
     return {
       character,
       results: compareRow(character),
+      surprise: surpriseField(character),
       note: t("play.freeRow"),
     };
-  }, [game.previousAnswer, game.guesses, compareRow, t]);
+  }, [game.previousAnswer, game.guesses, compareRow, surpriseField, t]);
 
   const rows = React.useMemo<GuessRow[]>(
     () => (freeRow ? [...guessRows, freeRow] : guessRows),
@@ -197,7 +205,13 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
       )}
 
       {rows.length > 0 && (
-        <GuessGrid attributes={columns} rows={rows} config={config} />
+        <GuessGrid
+          attributes={columns}
+          rows={rows}
+          config={config}
+          answer={game.answer}
+          cumulative={difficulty === 2}
+        />
       )}
     </div>
   );

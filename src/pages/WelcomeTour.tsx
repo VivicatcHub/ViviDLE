@@ -24,6 +24,7 @@ import { SymbolList } from "@/components/SymbolList";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { Button } from "@/components/ui/button";
 import { useDatasetContext } from "@/data/DatasetProvider";
+import { markCurrentUpdateSeen } from "@/data/updateNotes";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
 import { gameDescription, gameTitle } from "@/i18n/labels";
 import { dailyAnswers, gameImageKey } from "@/lib/answers";
@@ -90,11 +91,13 @@ export function WelcomeGate({
   // universe is not.
   const current = kept?.id === datasetId ? kept.dataset : dataset;
   // The backstage page is a tool, not a visit: no tour over it.
-  const backstage = /^\/[^/]+\/backstage\/?$/.test(pathname);
+  const backstage = /^\/[^/]+\/(backstage|updates)\/?$/.test(pathname);
   const shown = (replay || (!seen && !backstage)) && current;
 
   const play = () => {
     markWelcomeSeen(datasetId);
+    // The tour shows the game as it is today: no news to catch up on after it.
+    if (!replay) markCurrentUpdateSeen(datasetId);
     setSeen(true);
     if (replay) navigate(`/${datasetId}/game`);
   };

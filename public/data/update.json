@@ -1,0 +1,143 @@
+{
+  "id": "2026-12-08",
+  "date": "2026-12-08",
+  "base": "de56271ee9bac8b7b82c8f81a0b49f03ab3a9949",
+  "intro": {
+    "fr": "Ce qui a changé depuis votre dernière partie.",
+    "en": "What changed since you last played."
+  },
+  "gameplay": [
+    {
+      "title": {
+        "fr": "Chaque case s'explique",
+        "en": "Every cell explains itself"
+      },
+      "body": {
+        "fr": "Touchez une case de la grille du Classique : une fenêtre traduit sa couleur en clair. En rouge, ce que la réponse n'est pas ; avec une flèche, si c'est plus ou moins ; en orange, toutes les réponses encore possibles (Feu, Vent, Feu + …, Vent + …, Feu + Vent + …) ; en vert, c'est juste.\n\nEn Difficile, la case Surprise s'explique aussi, sans dire quel champ elle compare.",
+        "en": "Tap a cell of the Classic grid: a pop-up spells out what its colour means. Red: what the answer isn't; with an arrow, whether it's more or less; orange: every answer still possible (Fire, Wind, Fire + …, Wind + …, Fire + Wind + …); green: it's right.\n\nOn Hard, the Surprise cell explains itself too, without saying which field it compares."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/cell-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/cell-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/cell-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "La frise des arcs",
+        "en": "The arc timeline"
+      },
+      "body": {
+        "fr": "La case Arc d'apparition (Saga d'apparition pour One Piece) ouvre une frise : vos essais les plus proches avant et après la réponse, et un point quand au moins un arc les sépare encore d'elle. Une fois l'arc trouvé, il prend sa place au milieu.",
+        "en": "The Debut arc cell (Debut saga in One Piece) opens a timeline: your closest guesses before and after the answer, and a dot whenever at least one arc still lies between them and it. Once you find the arc, it takes its place in the middle."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/arc-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/arc-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/arc-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "En Difficile, la fenêtre fait le compte",
+        "en": "On Hard, the pop-up adds it all up"
+      },
+      "body": {
+        "fr": "En Difficile, la fenêtre d'une case tient compte de toutes vos lignes dans sa colonne : la bonne réponse si une autre ligne l'a trouvée, tout ce que vos cases rouges excluent, l'intervalle le plus serré que donnent vos flèches, et les seules possibilités qui tiennent encore avec toutes vos cases orange.",
+        "en": "On Hard, a cell's pop-up takes every row of its column into account: the right answer if another row found it, everything your red cells rule out, the tightest range your arrows give, and the only possibilities still standing with all your orange cells."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/hard-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/hard-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/hard-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "Le Difficile attend son tour",
+        "en": "Hard waits its turn"
+      },
+      "body": {
+        "fr": "Le choix Facile / Difficile n'apparaît qu'une fois les quatre énigmes Faciles du jour terminées : avant, il n'y avait rien à choisir.",
+        "en": "The Easy / Hard switch only appears once today's four Easy puzzles are over: before that, there was nothing to switch to."
+      }
+    },
+    {
+      "title": {
+        "fr": "Des fiches plus lisibles dans la Vivre Card",
+        "en": "Clearer cards in the Vivre Card"
+      },
+      "body": {
+        "fr": "Chaque carte affiche le nom et le niveau sur la première ligne (●○ Facile, ●● Difficile, en couleur), l'affiliation seule sur la seconde (l'équipage pour One Piece). Les personnages arrivent 24 par 24 avec « Voir plus » : la page s'ouvre bien plus vite.",
+        "en": "Each card shows the name and level on its first line (●○ Easy, ●● Hard, in colour), and only the affiliation on the second (the crew in One Piece). Characters come 24 at a time with “Show more”: the page opens much faster."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/vivre-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/vivre-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/vivre-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "Plus confortable sur téléphone",
+        "en": "Easier on a phone"
+      },
+      "body": {
+        "fr": "La langue, le bouton de retour et le thème clair/sombre sont rangés dans un menu ☰. Et quand vous tapez un nom, le champ remonte en haut de l'écran pour que le clavier ne cache plus les suggestions.",
+        "en": "Language, feedback and the light/dark theme now sit in one ☰ menu. And when you type a name, the field moves up to the top of the screen so the keyboard no longer hides the suggestions."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/phone-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/phone-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/phone-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "Les décors s'illuminent",
+        "en": "The backgrounds light up"
+      },
+      "body": {
+        "fr": "Sur ordinateur, de temps en temps, le dessin en fond de page s'allume quelques secondes comme un néon, dans la couleur de l'univers. Ouvrez l'œil : ça arrive deux ou trois fois par partie.",
+        "en": "On a computer, now and then, the drawing behind the page lights up for a few seconds like a neon tube, in the universe's colour. Keep an eye out: it happens two or three times a session."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/neon-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/neon-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/neon-towerofgod.webp"
+      }
+    },
+    {
+      "title": {
+        "fr": "Cette page de nouveautés",
+        "en": "This what's-new page"
+      },
+      "body": {
+        "fr": "Après chaque mise à jour, elle s'ouvre une fois à votre retour : d'abord ce qui change dans le jeu, puis les personnages ajoutés ou corrigés dans l'univers. Vous pouvez la revoir à tout moment à l'adresse /naruto/updates (ou celle de votre univers).",
+        "en": "After each update it opens once when you come back: first what changed in the game, then the characters added or corrected in the universe. You can see it again any time at /naruto/updates (or your universe's)."
+      },
+      "image": {
+        "naruto": "/data/updates/2026-12-08/news-naruto.webp",
+        "onepiece": "/data/updates/2026-12-08/news-onepiece.webp",
+        "towerofgod": "/data/updates/2026-12-08/news-towerofgod.webp"
+      }
+    }
+  ],
+  "characters": {
+    "naruto": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "onepiece": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "towerofgod": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  }
+}

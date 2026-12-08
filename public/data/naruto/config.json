@@ -83,6 +83,7 @@
     { "key": "species", "label": "Species", "icon": "🌀", "type": "text" },
     {
       "key": "debut-arc",
+      "timeline": true,
       "label": "Debut arc",
       "type": "ordinal",
       "icon": "📖",
@@ -150,6 +151,7 @@
   },
   "hints": ["status", "age", "occupation", "ninja-rank", "species"],
   "vivreCard": {
+    "subtitle": "affiliations",
     "highlight": ["nature-types", "affiliations", "ninja-rank", "debut-arc"],
     "filters": [
       "gender",

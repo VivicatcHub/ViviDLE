@@ -17,6 +17,7 @@ import { ClassicGame } from "@/games/ClassicGame";
 import { ImageGame } from "@/games/ImageGame";
 import { ValueGame } from "@/games/ValueGame";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
+import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import {
   useFinishedLevels,
   useUnlockedDifficulty,
@@ -64,6 +65,9 @@ export function GamePage() {
     counts,
   );
   const finished = useFinishedLevels(datasetId, entry?.id ?? "classic", day);
+  // The level switch only appears once all of today's Easy puzzles are over:
+  // before that there is nothing to switch to.
+  const { open: easyDone } = useVivreCardOpen(datasetId);
 
   // Remembered so a bare game URL reopens at the same level — never a locked one.
   React.useEffect(() => {
@@ -112,85 +116,89 @@ export function GamePage() {
               }
             >
               <Icon className="hidden size-4 shrink-0 sm:block" />
-              <span className="truncate">{gameLabel(t, candidate.id, config)}</span>
+              <span className="truncate">
+                {gameLabel(t, candidate.id, config)}
+              </span>
             </NavLink>
           );
         })}
       </nav>
 
-      <div className="flex flex-col gap-2">
-        <nav className="grid grid-cols-2 gap-2" aria-label={t("ladder.aria")}>
-          {DIFFICULTIES.map((level) => {
-            const locked = level.level > unlocked;
-            const empty = counts[level.level] === 0;
-            const done = !locked && finished.includes(level.level);
-            const label = difficultyLabel(t, level.level);
-            const previous = locked
-              ? difficultyLabel(t, (level.level - 1) as Difficulty)
-              : "";
-            const shell =
-              "flex flex-col items-center gap-0.5 rounded-xl border px-2 py-2 text-center shadow-sm transition-colors";
-            const body = (
-              <>
-                {/* One state vocabulary, drawn the same in every universe:
+      {easyDone && (
+        <div className="flex flex-col gap-2">
+          <nav className="grid grid-cols-2 gap-2" aria-label={t("ladder.aria")}>
+            {DIFFICULTIES.map((level) => {
+              const locked = level.level > unlocked;
+              const empty = counts[level.level] === 0;
+              const done = !locked && finished.includes(level.level);
+              const label = difficultyLabel(t, level.level);
+              const previous = locked
+                ? difficultyLabel(t, (level.level - 1) as Difficulty)
+                : "";
+              const shell =
+                "flex flex-col items-center gap-0.5 rounded-xl border px-2 py-2 text-center shadow-sm transition-colors";
+              const body = (
+                <>
+                  {/* One state vocabulary, drawn the same in every universe:
                     dots = open, check = done today, lock = locked. */}
-                {locked ? (
-                  <Lock className="size-3" />
-                ) : done ? (
-                  <Check
-                    className="size-3"
-                    strokeWidth={3}
-                    aria-label={t("ladder.done")}
-                  />
-                ) : (
-                  <DifficultyDots level={level.level} />
-                )}
-                <span className="text-sm font-semibold">{label}</span>
-                <span className="text-[11px] tabular-nums opacity-70">
-                  {locked
-                    ? t("ladder.locked", { label: previous })
-                    : t("ladder.characters", { count: counts[level.level] })}
-                </span>
-              </>
-            );
+                  {locked ? (
+                    <Lock className="size-3" />
+                  ) : done ? (
+                    <Check
+                      className="size-3"
+                      strokeWidth={3}
+                      aria-label={t("ladder.done")}
+                    />
+                  ) : (
+                    <DifficultyDots level={level.level} />
+                  )}
+                  <span className="text-sm font-semibold">{label}</span>
+                  <span className="text-[11px] tabular-nums opacity-70">
+                    {locked
+                      ? t("ladder.locked", { label: previous })
+                      : t("ladder.characters", { count: counts[level.level] })}
+                  </span>
+                </>
+              );
 
-            return locked || empty ? (
-              <div
-                key={level.slug}
-                aria-disabled
-                title={
-                  empty
-                    ? t("ladder.emptyHint", { label })
-                    : t("ladder.lockedHint", { previous, label })
-                }
-                className={cn(
-                  shell,
-                  "bg-muted text-muted-foreground cursor-not-allowed border-dashed shadow-none",
-                )}
-              >
-                {body}
-              </div>
-            ) : (
-              <NavLink
-                key={level.slug}
-                to={link(level.level)}
-                title={difficultyBlurb(t, level.level)}
-                className={({ isActive }) =>
-                  cn(
+              return locked || empty ? (
+                <div
+                  key={level.slug}
+                  aria-disabled
+                  title={
+                    empty
+                      ? t("ladder.emptyHint", { label })
+                      : t("ladder.lockedHint", { previous, label })
+                  }
+                  className={cn(
                     shell,
-                    "bg-card",
-                    isActive
-                      ? "border-primary bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-foreground"
-                      : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                  )
-                }
-              >
-                {body}
-              </NavLink>
-            );
-          })}
-        </nav>
-      </div>
+                    "bg-muted text-muted-foreground cursor-not-allowed border-dashed shadow-none",
+                  )}
+                >
+                  {body}
+                </div>
+              ) : (
+                <NavLink
+                  key={level.slug}
+                  to={link(level.level)}
+                  title={difficultyBlurb(t, level.level)}
+                  className={({ isActive }) =>
+                    cn(
+                      shell,
+                      "bg-card",
+                      isActive
+                        ? "border-primary bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-foreground"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                    )
+                  }
+                >
+                  {body}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+      )}
 
       {counts[difficulty] === 0 ? (
         <EmptyDifficulty label={difficultyLabel(t, difficulty)} />

@@ -14,6 +14,8 @@ header switcher is a plain navigation to the same screen one segment over.
 - Progress, stats and streaks live in `localStorage`, per dataset, per game **and per difficulty**.
 - `?date=2026-08-01` on any game URL plays that day's puzzle.
 - `/<dataset>/welcome` replays the welcome tour; `/welcome` sends it to the preferred universe.
+- `/<dataset>/updates` (linked from nowhere) shows the latest update's notes again; see
+  [What's new](#whats-new).
 - `/<dataset>/backstage` (linked from nowhere, never locked, no tour over it) shows one character at a time: every field, including those outside the config, the Value clue, the picture at each blur and zoom step (with the zoom anchors), the hints each game gives, the Surprise field of the day, its turns as an answer from 30 days back to 365 ahead, and the raw JSON. `?character=<id>` picks one; ← and → browse. It is loaded only when opened.
 
 ## Welcome tour
@@ -31,6 +33,51 @@ it goes to the universe's game. A link in the footer replays it.
 - The tour sits outside the page's loading gate, so switching language on the last step doesn't
   send the visitor back to step one.
 - Arrow keys and a horizontal swipe turn the steps. With reduced motion the demos stand still.
+
+## What's new
+
+`public/data/update.json` holds the notes of the **latest update only**: gameplay first (title,
+text, optional picture, optional `universes` to keep a note to some universes), then the characters
+added, removed or changed in each universe, with an optional `note` per universe. Each new update
+replaces the previous one.
+
+- The header shows the universe's logo, as big as on the welcome tour.
+- They open by themselves over the page, once, for a returning player (anyone the welcome tour
+  counts as having been there) whose last seen update is not this `id`. A newcomer gets the tour
+  instead, and finishing it marks the update read.
+- Gameplay is read once for the whole app (`vividle:update-seen`), characters once per universe
+  (`vividle:<dataset>:update-seen`). A universe whose characters didn't change stays quiet once
+  the gameplay was read elsewhere; where they did, the gameplay is folded under a link.
+- `/<dataset>/updates` (linked from nowhere) shows them again at any time. Not over the backstage
+  page or the tour.
+- No file, or a broken one: no notes, nothing else changes.
+
+Preparing an update:
+
+1. `npm run update-notes` (or `-- --since <commit>` the first time, or to choose the start). It
+   diffs every `characters.json` against the commit where the previous notes were published, names
+   the update after today (`--id` to choose), and writes the `characters` part. A new id drops the
+   previous gameplay notes (unless edited since the last commit) and deletes
+   `public/data/updates/<old id>/`. Run again under the same id, it keeps its start commit, the
+   gameplay and the notes, and only recomputes the characters.
+2. Write the gameplay notes in French and English — only what players see, nothing dev-only — and
+   a `note` per universe if the changes need a word. Pictures go in `public/data/updates/<id>/`,
+   taken in dark mode, one per universe: `"image": { "naruto": "…", "onepiece": "…" }` (a
+   universe without its own picture shows none).
+3. `npm test` checks the file: both languages, known universes, existing characters and pictures.
+
+## Phone layout
+
+Below 640 px the band keeps the logo and the universe switch; language, feedback and theme fold
+into a ☰ menu (`HeaderMenu`). On a touch screen, focusing the character search lifts the field to
+just under the band and sizes the suggestion list to the room left above the keyboard
+(`visualViewport`), with a spare bottom margin while typing so even a short page can lift.
+
+## Background glow
+
+On a desktop (fine pointer, 1024 px and up, no reduced motion), the motif behind the page lights up
+like a neon tube in the universe's colour for 4 s: first after 1–2 min, then every 2–4 min, never
+in a background tab (`useNeonPulse()` in `src/components/UniverseArt.tsx`).
 
 ## Theme
 
@@ -92,6 +139,30 @@ fields the grid does not show (never a picture, the name or the Value game's clu
 it. The draw is seeded by the day and the guessed character, so a row keeps its field on reload. See
 `src/lib/surprise.ts`.
 
+## Cell pop-ups
+
+A tap on a Classic cell (not the photo or the name) opens a pop-up that puts its colour in words,
+for that cell only (`explainCell()` in `src/lib/explain.ts`):
+
+- green: right (or both empty);
+- red: "it isn't X", "none of X, Y" for a list, "it's more / less than X" with an arrow;
+- orange: every answer still possible, the exact subsets first, then those with more
+  (Fire, Wind → Fire · Wind · Fire + … · Wind + … · Fire + Wind + …), up to three guessed values;
+  beyond, one sentence: "at least one of these, not exactly all of them".
+
+The Surprise cell is explained with the field it drew, titled "Surprise" so the field stays hidden.
+
+On Hard, the pop-up also adds up the whole column ("From all your rows", `summarizeColumn()`): the
+answer if another row found it, every value the red cells rule out, the tightest bounds the arrows
+give (with the ordinal steps left, up to 8), and the answers all the orange cells still allow
+together (listed up to 13, else what is sure, maybe and out). An orange cell then shows only this,
+not its own list of choices. A Surprise cell only adds up the rows that drew the same field.
+
+A field flagged `"timeline": true` (the debut arc in all three universes) opens a timeline instead:
+latest at the top, the closest guess later than the answer, a dot if at least one arc lies between,
+`???` (the arc itself once a guess found it), a dot, the closest guess earlier. A side no guess
+bounds shows "…". `timeline()` in the same file.
+
 ## Vivre Card
 
 The whole cast in one place would give the day's answers away, so the Vivre Card, and the cast stats
@@ -99,11 +170,16 @@ at `/<universe>/vivre-card/stats`, open once **today's four Easy puzzles are ove
 They lock again at midnight. Until then the page lists the games left to play, and the nav tab wears
 a lock. The Stats tab only holds the player's own numbers.
 
+Each card reads the name and its level dots on line one (Hard ones in the universe's colour), and only `vivreCard.subtitle` (the
+affiliation, the crew in One Piece) on line two. The cards come 24 at a time, with a "Show more"
+button; a new search or filter starts again from the first 24.
+
 ## Cut text
 
 Text cut to fit a fixed space (Classic grid cells and headers, cast stats labels) goes through
 `<Clamp>`: when it actually overflows, hovering with a mouse or tapping it opens a bubble with the
-whole text. Elsewhere, text wraps rather than being cut. Text inside a button or link is never cut
+whole text. In a Classic cell (`tap={false}`) only the hover remains: a tap opens the cell's pop-up,
+which shows the whole value. Elsewhere, text wraps rather than being cut. Text inside a button or link is never cut
 without its full version a tap away: a Vivre Card tile opens the card, a game tab opens the game.
 
 ## Difficulty
@@ -123,6 +199,9 @@ Characters without a `difficulty` count as Easy, so an older universe stays play
 simply says there is no puzzle there.
 
 ### The ladder
+
+The Easy / Hard switch only appears once **all four** of today's Easy puzzles are over (the same
+rule as the Vivre Card). Before that the chain of puzzles after each one is the way forward.
 
 Hard opens once today's Easy puzzle is **over**, per mini game and only for that day: tomorrow you
 start at Easy again. "Over" means finished either way, so giving up still opens Hard. The gate walks
@@ -170,3 +249,5 @@ itself):
 | `test/i18n.test.ts`      | Same keys, placeholders and plural forms in English and French               |
 | `test/datasets.test.ts`  | Every bundled universe: ids, difficulties, ordinals, translations, colours   |
 | `test/welcome.test.ts`   | Tour shown once per universe, its URL, demo characters never today's answers |
+| `test/explain.test.ts`   | Cell pop-up wording for every colour and arrow, the arc timeline             |
+| `test/updates.test.ts`   | Who sees the update notes and when, the character diff, the shipped notes    |

@@ -138,6 +138,18 @@
     overflow-x: clip;
   }
 
+  /* A dialog locks scrolling by setting `overflow: hidden` on <body>. With
+     <body> already clipping sideways, that would make <body> the scroller
+     and send the sticky header off-screen when the page is scrolled down.
+     Lock the page on <html> instead, and leave <body> as it was. */
+  html:has(> body[data-scroll-locked]) {
+    overflow: hidden;
+  }
+  html body[data-scroll-locked] {
+    overflow: visible !important;
+    overflow-x: clip !important;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     accent-color: var(--primary);

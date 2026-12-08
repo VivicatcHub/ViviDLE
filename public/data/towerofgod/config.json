@@ -26,6 +26,7 @@
     { "key": "position", "label": "Position", "type": "text", "icon": "🎯" },
     {
       "key": "debutArc",
+      "timeline": true,
       "label": "Debut arc",
       "type": "ordinal",
       "icon": "📖",
@@ -85,6 +86,7 @@
   },
   "hints": ["status", "hairColor", "location", "eyeColor", "age"],
   "vivreCard": {
+    "subtitle": "affiliation",
     "highlight": ["family", "affiliation", "position", "debutArc"],
     "filters": ["family", "rank", "position", "gender"]
   }

@@ -18,6 +18,11 @@ interface ClampProps {
   /** Lines shown before the text is cut: 1 ends it with "…" on one line. */
   lines?: 1 | 2 | 3;
   className?: string;
+  /**
+   * `false` keeps the bubble to a mouse hover: a tap belongs to what the text
+   * sits in, like a grid cell that opens its own pop-up.
+   */
+  tap?: boolean;
 }
 
 /**
@@ -31,7 +36,12 @@ interface ClampProps {
  * Not for text inside a button or link: a tap there is the button's. Let such
  * text wrap instead, or show it in full where the button leads.
  */
-export function Clamp({ children, lines = 1, className }: ClampProps) {
+export function Clamp({
+  children,
+  lines = 1,
+  className,
+  tap = true,
+}: ClampProps) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const [cut, setCut] = React.useState(false);
   const [anchor, setAnchor] = React.useState<DOMRect | null>(null);
@@ -86,31 +96,41 @@ export function Clamp({ children, lines = 1, className }: ClampProps) {
     <>
       <span
         ref={ref}
-        className={cn(CLAMP[lines], cut && "cursor-help", className)}
-        {...(cut && {
-          role: "button",
-          tabIndex: 0,
-          "aria-expanded": anchor !== null,
-          onPointerDown: (event: React.PointerEvent) => {
-            pointer.current = event.pointerType;
-          },
-          onClick: () => {
-            if (pointer.current === "mouse" || !anchor) show();
-            else hide();
-          },
-          onKeyDown: (event: React.KeyboardEvent) => {
-            if (event.key !== "Enter" && event.key !== " ") return;
-            event.preventDefault();
-            if (anchor) hide();
-            else show();
-          },
-          onPointerEnter: (event: React.PointerEvent) => {
-            if (event.pointerType === "mouse") show();
-          },
-          onPointerLeave: (event: React.PointerEvent) => {
-            if (event.pointerType === "mouse") hide();
-          },
-        })}
+        className={cn(CLAMP[lines], cut && tap && "cursor-help", className)}
+        {...(cut &&
+          !tap && {
+            onPointerEnter: (event: React.PointerEvent) => {
+              if (event.pointerType === "mouse") show();
+            },
+            onPointerLeave: (event: React.PointerEvent) => {
+              if (event.pointerType === "mouse") hide();
+            },
+          })}
+        {...(cut &&
+          tap && {
+            role: "button",
+            tabIndex: 0,
+            "aria-expanded": anchor !== null,
+            onPointerDown: (event: React.PointerEvent) => {
+              pointer.current = event.pointerType;
+            },
+            onClick: () => {
+              if (pointer.current === "mouse" || !anchor) show();
+              else hide();
+            },
+            onKeyDown: (event: React.KeyboardEvent) => {
+              if (event.key !== "Enter" && event.key !== " ") return;
+              event.preventDefault();
+              if (anchor) hide();
+              else show();
+            },
+            onPointerEnter: (event: React.PointerEvent) => {
+              if (event.pointerType === "mouse") show();
+            },
+            onPointerLeave: (event: React.PointerEvent) => {
+              if (event.pointerType === "mouse") hide();
+            },
+          })}
       >
         {children}
       </span>
@@ -121,7 +141,10 @@ export function Clamp({ children, lines = 1, className }: ClampProps) {
 
 function Bubble({ anchor, text }: { anchor: DOMRect; text: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [position, setPosition] = React.useState<{ left: number; top: number } | null>(null);
+  const [position, setPosition] = React.useState<{
+    left: number;
+    top: number;
+  } | null>(null);
 
   // Measured before paint: centred on the text, above it when there is room,
   // and never past the edge of the screen.

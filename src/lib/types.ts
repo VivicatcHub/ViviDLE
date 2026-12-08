@@ -20,6 +20,11 @@ export interface AttributeDef {
   locale?: string;
   icon?: string;
   symbols?: Record<string, string>;
+  /**
+   * An `ordinal` read as a story's timeline — the debut arc. A tap on its
+   * Classic cell places the answer between the closest guesses.
+   */
+  timeline?: boolean;
 }
 
 /**
@@ -70,6 +75,8 @@ export interface DatasetConfig {
    */
   hints?: string[];
   vivreCard?: {
+    /** The one field under each card's name — who they belong with. */
+    subtitle?: string;
     highlight: string[];
     filters?: string[];
   };

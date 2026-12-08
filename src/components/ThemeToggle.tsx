@@ -34,7 +34,7 @@ const systemTheme = (): Theme => (systemQuery().matches ? "light" : "dark");
  * own setting — and keeps following it if that changes at sunset. A press is a
  * choice, so only then is it remembered.
  */
-export function ThemeToggle() {
+export function ThemeToggle({ withLabel = false }: { withLabel?: boolean }) {
   const [chosen, setChosen] = React.useState<Theme | null>(storedTheme);
   const [system, setSystem] = React.useState<Theme>(systemTheme);
   const theme = chosen ?? system;
@@ -61,18 +61,27 @@ export function ThemeToggle() {
     }
   };
 
+  const label = theme === "dark" ? t("theme.toLight") : t("theme.toDark");
+  const icon =
+    theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />;
+
+  // In the phone menu: a full-width row that says what it does.
+  if (withLabel) {
+    return (
+      <Button
+        variant="ghost"
+        className="w-full justify-start"
+        onClick={toggle}
+      >
+        {icon}
+        {label}
+      </Button>
+    );
+  }
+
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label={theme === "dark" ? t("theme.toLight") : t("theme.toDark")}
-      onClick={toggle}
-    >
-      {theme === "dark" ? (
-        <Sun className="size-4" />
-      ) : (
-        <Moon className="size-4" />
-      )}
+    <Button variant="ghost" size="icon" aria-label={label} onClick={toggle}>
+      {icon}
     </Button>
   );
 }

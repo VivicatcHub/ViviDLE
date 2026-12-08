@@ -36,6 +36,8 @@ import type { Character, Difficulty } from "@/lib/types";
 import { assetUrl, cn } from "@/lib/utils";
 
 const MAX_FILTER_CHIPS = 8;
+/** Cards drawn at first, and added by each "Show more". */
+const PAGE_SIZE = 24;
 
 /** Locked until today's Easy puzzles are over: see `VivreCardGate`. */
 export function VivreCardPage() {
@@ -74,8 +76,7 @@ function VivreCardBrowser() {
   };
 
   const filterAttributes = React.useMemo(
-    () =>
-      (config.vivreCard?.filters ?? []).filter((key) => attributeMap[key]),
+    () => (config.vivreCard?.filters ?? []).filter((key) => attributeMap[key]),
     [config.vivreCard?.filters, attributeMap],
   );
 
@@ -96,8 +97,7 @@ function VivreCardBrowser() {
       };
       options[key] = [...values].sort(
         (a, b) =>
-          rank(a) - rank(b) ||
-          localizeValue(a).localeCompare(localizeValue(b)),
+          rank(a) - rank(b) || localizeValue(a).localeCompare(localizeValue(b)),
       );
     }
     return options;
@@ -117,6 +117,17 @@ function VivreCardBrowser() {
       );
     });
   }, [characters, config, query, filters, level]);
+
+  // A page at a time: a new search or filter starts over from the first.
+  const [shown, setShown] = React.useState(PAGE_SIZE);
+  const [shownFor, setShownFor] = React.useState(visible);
+  if (shownFor !== visible) {
+    setShownFor(visible);
+    setShown(PAGE_SIZE);
+  }
+  const page = visible.slice(0, shown);
+  const subtitleKey = config.vivreCard?.subtitle;
+  const subtitle = subtitleKey ? attributeMap[subtitleKey] : undefined;
 
   const toggleFilter = (key: string, value: string) =>
     setFilters((current) => {
@@ -150,7 +161,12 @@ function VivreCardBrowser() {
             {translate("vivreCard.subtitle")}
           </p>
         </div>
-        <Button asChild variant="outline" size="sm" className="ml-auto shrink-0">
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="ml-auto shrink-0"
+        >
           <Link to={`/${datasetId}/vivre-card/stats`}>
             <BarChart3 className="size-4" />
             {translate("vivreCard.rosterStats")}
@@ -312,7 +328,7 @@ function VivreCardBrowser() {
       </div>
 
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {visible.map((character) => (
+        {page.map((character) => (
           <li key={character.id}>
             <button
               type="button"
@@ -337,50 +353,50 @@ function VivreCardBrowser() {
                 )}
               </div>
               <div className="flex flex-col gap-1 p-2.5">
-                <span className="flex items-center gap-1.5">
+                <span className="flex min-w-0 items-center gap-1.5">
                   <span className="truncate text-sm font-semibold">
                     {characterName(character, config)}
                   </span>
+                  {/* The dots, in the universe's colour for the Hard ones. */}
                   <DifficultyDots
                     level={characterDifficulty(character)}
-                    className="text-muted-foreground ml-auto shrink-0"
+                    className={cn(
+                      "ml-auto shrink-0",
+                      characterDifficulty(character) === 1
+                        ? "text-muted-foreground"
+                        : "text-primary",
+                    )}
                   />
                 </span>
-                <span className="text-muted-foreground flex min-w-0 items-center gap-1 text-xs">
-                  {(config.vivreCard?.highlight ?? [])
-                    .filter(
-                      (key) =>
-                        attributeMap[key] && hasValue(character[key]),
-                    )
-                    .slice(0, 2)
-                    .map((key, index) => (
-                      <React.Fragment key={key}>
-                        {index > 0 && <span aria-hidden>·</span>}
-                        {attributeMap[key].type === "symbols" ? (
-                          <SymbolList
-                            value={character[key]}
-                            attribute={attributeMap[key]}
-                            localize={localizeValue}
-                            className="shrink-0 flex-nowrap gap-0.5"
-                            iconClassName="size-4"
-                          />
-                        ) : (
-                          <span className="truncate">
-                            {formatValue(
-                              character[key],
-                              attributeMap[key],
-                              localizeValue,
-                            )}
-                          </span>
-                        )}
-                      </React.Fragment>
-                    ))}
+                {/* Line two: who they belong with, and nothing else. */}
+                <span className="text-muted-foreground truncate text-xs">
+                  {subtitle && hasValue(character[subtitle.key])
+                    ? formatValue(
+                        character[subtitle.key],
+                        subtitle,
+                        localizeValue,
+                      )
+                    : UNKNOWN}
                 </span>
               </div>
             </button>
           </li>
         ))}
       </ul>
+
+      {shown < visible.length && (
+        <Button
+          variant="outline"
+          className="self-center"
+          onClick={() => setShown((count) => count + PAGE_SIZE)}
+        >
+          <ChevronDown className="size-4" />
+          {translate("vivreCard.showMore", {
+            count: Math.min(PAGE_SIZE, visible.length - shown),
+            left: visible.length - shown,
+          })}
+        </Button>
+      )}
 
       {visible.length === 0 && (
         <p className="text-muted-foreground rounded-lg border border-dashed p-8 text-center text-sm">

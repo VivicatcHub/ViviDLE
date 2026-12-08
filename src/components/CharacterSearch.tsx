@@ -11,6 +11,13 @@ import { characterName, findCharacter, searchCharacters } from "@/lib/search";
 import type { Character, DatasetConfig } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+/** The list never shrinks below this, keyboard or not: about two names. */
+const MIN_LIST = 112;
+
+/** A phone or tablet, where typing brings up a keyboard over the page. */
+const touchScreen = () =>
+  window.matchMedia?.("(pointer: coarse)").matches === true;
+
 interface CharacterSearchProps {
   characters: Character[];
   config: DatasetConfig;
@@ -33,6 +40,9 @@ export function CharacterSearch({
   const [highlighted, setHighlighted] = React.useState(0);
   const [open, setOpen] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const boxRef = React.useRef<HTMLDivElement>(null);
+  // On a phone, the room left for the list between the field and the keyboard.
+  const [room, setRoom] = React.useState<number | null>(null);
 
   const suggestions = React.useMemo(
     () => searchCharacters(characters, config, query),
@@ -40,6 +50,56 @@ export function CharacterSearch({
   );
 
   React.useEffect(() => setHighlighted(0), [query]);
+
+  // The list is sized to the space the keyboard leaves under the field, and
+  // follows it as the keyboard slides in and the page scrolls.
+  React.useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!open || !viewport || !touchScreen()) {
+      setRoom(null);
+      return;
+    }
+    const measure = () => {
+      const box = boxRef.current?.getBoundingClientRect();
+      if (!box) return;
+      const visibleBottom = viewport.offsetTop + viewport.height;
+      setRoom(Math.max(MIN_LIST, Math.floor(visibleBottom - box.bottom - 16)));
+    };
+    measure();
+    viewport.addEventListener("resize", measure);
+    viewport.addEventListener("scroll", measure);
+    window.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      viewport.removeEventListener("resize", measure);
+      viewport.removeEventListener("scroll", measure);
+      window.removeEventListener("scroll", measure);
+    };
+  }, [open]);
+
+  /**
+   * On a phone, lift the field to the top of the screen, just under the band,
+   * so the suggestions have the room between it and the keyboard. The page
+   * gets a spare bottom margin while typing, so even a short page can lift.
+   */
+  const liftField = () => {
+    if (!touchScreen()) return;
+    document.body.style.paddingBottom = "75vh";
+    const lift = () => {
+      const field = boxRef.current;
+      if (!field) return;
+      const band =
+        document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+      const top = field.getBoundingClientRect().top - band - 8;
+      if (Math.abs(top) > 4) window.scrollBy({ top, behavior: "smooth" });
+    };
+    lift();
+    // Again once the keyboard is up: opening it scrolls the page its own way.
+    window.setTimeout(lift, 350);
+  };
+  const dropField = () => {
+    document.body.style.paddingBottom = "";
+  };
+  React.useEffect(() => dropField, []);
 
   const submit = (character: Character | undefined) => {
     if (!character) return;
@@ -69,7 +129,7 @@ export function CharacterSearch({
 
   return (
     <div className="relative">
-      <div className="flex gap-2">
+      <div ref={boxRef} className="flex gap-2">
         <div className="relative flex-1">
           <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
           <Input
@@ -90,8 +150,16 @@ export function CharacterSearch({
               setQuery(event.target.value);
               setOpen(true);
             }}
-            onFocus={() => setOpen(true)}
-            onBlur={() => window.setTimeout(() => setOpen(false), 120)}
+            onFocus={() => {
+              setOpen(true);
+              liftField();
+            }}
+            onBlur={() =>
+              window.setTimeout(() => {
+                setOpen(false);
+                dropField();
+              }, 120)
+            }
             onKeyDown={handleKeyDown}
           />
         </div>
@@ -109,7 +177,8 @@ export function CharacterSearch({
       {open && suggestions.length > 0 && !disabled && (
         <ul
           role="listbox"
-          className="bg-popover animate-pop-in absolute z-30 mt-2 max-h-72 w-full overflow-y-auto rounded-lg border p-1 shadow-xl"
+          className="bg-popover animate-pop-in absolute z-30 mt-2 max-h-72 w-full overflow-y-auto overscroll-contain rounded-lg border p-1 shadow-xl"
+          style={room ? { maxHeight: room } : undefined}
         >
           {suggestions.map((character, index) => (
             <li key={character.id}>

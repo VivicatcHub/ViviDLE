@@ -56,6 +56,13 @@ appears in the header; `default` decides where a universe-less URL lands for a f
       "type": "ordinal",
       "order": ["Genin", "Chūnin", "Jōnin", "Kage"],
     },
+    {
+      "key": "debutArc",
+      "timeline": true, // an ordinal read as the story's timeline: its Classic cell opens the arc timeline
+      "label": "Debut arc",
+      "type": "ordinal",
+      "order": ["Prologue", "Chūnin Exams"],
+    },
   ],
   "games": {
     "classic": { "attributes": ["image", "village", "rank"] },
@@ -76,7 +83,8 @@ appears in the header; `default` decides where a universe-less URL lands for a f
     "emblem": "headband", // "headband" (default) or "flag"
   },
   "vivreCard": {
-    "highlight": ["village", "rank"], // shown under each card
+    "subtitle": "village", // the one field on each card's second line
+    "highlight": ["village", "rank"], // shown under the answer on the result card
     "filters": ["village", "rank"], // offered as filter chips
   },
 }

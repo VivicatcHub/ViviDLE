@@ -10,7 +10,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "portraits": "node scripts/generate-portraits.mjs"
+    "portraits": "node scripts/generate-portraits.mjs",
+    "update-notes": "node scripts/update-notes.ts"
   },
   "keywords": [],
   "type": "module",

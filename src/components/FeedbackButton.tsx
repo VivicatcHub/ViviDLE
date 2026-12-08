@@ -1,3 +1,4 @@
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 import { Bug, MessageSquarePlus, MessageCircle, UserPlus } from "lucide-react";
 
@@ -7,7 +8,6 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import { FEEDBACK_KINDS, feedbackUrl, type FeedbackKind } from "@/lib/feedback";
 
@@ -20,13 +20,35 @@ const ICONS: Record<FeedbackKind, React.ElementType> = {
 /** The header's feedback button: three ways in, each a link out. */
 export function FeedbackButton({ universe }: { universe?: string }) {
   const { t } = useTranslation();
+  const [open, setOpen] = React.useState(false);
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t("feedback.title")}>
-          <MessageSquarePlus className="size-4" />
-        </Button>
-      </DialogTrigger>
+    <>
+      <Button
+        variant="ghost"
+        size="icon"
+        aria-label={t("feedback.title")}
+        onClick={() => setOpen(true)}
+      >
+        <MessageSquarePlus className="size-4" />
+      </Button>
+      <FeedbackDialog universe={universe} open={open} onOpenChange={setOpen} />
+    </>
+  );
+}
+
+/** The three ways in, opened by the header button or the phone menu. */
+export function FeedbackDialog({
+  universe,
+  open,
+  onOpenChange,
+}: {
+  universe?: string;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle>{t("feedback.title")}</DialogTitle>

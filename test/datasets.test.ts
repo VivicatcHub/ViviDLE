@@ -35,6 +35,13 @@ for (const { id } of index.datasets) {
   const attributes = new Map(config.attributes.map((a) => [a.key, a]));
 
   describe(`${id}`, () => {
+    it("names real fields for the card subtitle and the timeline", () => {
+      const subtitle = config.vivreCard?.subtitle;
+      if (subtitle) assert.ok(attributes.has(subtitle), subtitle);
+      for (const attribute of config.attributes.filter((a) => a.timeline))
+        assert.ok(attribute.type === "ordinal" && attribute.order?.length, `${attribute.key} must be an ordinal with an order`);
+    });
+
     it("has unique ids and unique searchable names", () => {
       assert.equal(new Set(characters.map((c) => c.id)).size, characters.length);
       const names = characters.map((c) => normalize(String(c[config.nameKey])));

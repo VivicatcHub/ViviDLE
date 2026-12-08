@@ -563,21 +563,65 @@ export function UniverseMark({
 }
 
 /** What the universe draws behind the page, in `--motif`. */
+/** Desktop only: a full-screen glow is too much for a phone to paint. */
+const NEON_MEDIA =
+  "(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)";
+/** First glow after 1–2 min, then one every 2–4 min, each lasting 4 s. */
+const NEON_FIRST: [number, number] = [60_000, 120_000];
+const NEON_EVERY: [number, number] = [120_000, 240_000];
+const NEON_LENGTH = 4_000;
+
+const between = ([low, high]: [number, number]) =>
+  low + Math.random() * (high - low);
+
+/**
+ * Now and then the drawing behind the page lights up like a neon tube or a
+ * lightsaber blade, in the universe's colour — rare enough to surprise, often
+ * enough to be seen two or three times over a day's puzzles.
+ */
+function useNeonPulse(): boolean {
+  const [lit, setLit] = React.useState(false);
+  React.useEffect(() => {
+    const media = window.matchMedia?.(NEON_MEDIA);
+    if (!media) return;
+    let timer = 0;
+    const schedule = (range: [number, number]) => {
+      timer = window.setTimeout(() => {
+        // Nobody to see it in a background tab: wait for the next one.
+        if (media.matches && !document.hidden) {
+          setLit(true);
+          timer = window.setTimeout(() => {
+            setLit(false);
+            schedule(NEON_EVERY);
+          }, NEON_LENGTH);
+        } else {
+          schedule(NEON_EVERY);
+        }
+      }, between(range));
+    };
+    schedule(NEON_FIRST);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return lit;
+}
+
 export function UniverseBackdrop({
   universe,
 }: {
   universe: string | undefined;
 }) {
+  const lit = useNeonPulse();
+  const layer = cn("universe-backdrop", lit && "universe-backdrop--neon");
   if (universe === "naruto") {
     return (
-      <div className="universe-backdrop" aria-hidden>
+      <div className={layer} aria-hidden>
         <NarutoSeal className="universe-backdrop__seal" />
       </div>
     );
   }
   if (universe === "onepiece") {
     return (
-      <div className="universe-backdrop universe-backdrop--surface" aria-hidden>
+      <div className={cn(layer, "universe-backdrop--surface")} aria-hidden>
         <CurlStrip side="left" />
         <CurlStrip side="right" />
         <svg
@@ -595,7 +639,7 @@ export function UniverseBackdrop({
   }
   if (universe === "towerofgod") {
     return (
-      <div className="universe-backdrop" aria-hidden>
+      <div className={layer} aria-hidden>
         <TowerShaft className="universe-backdrop__tower" />
       </div>
     );

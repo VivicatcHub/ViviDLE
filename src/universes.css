@@ -216,6 +216,48 @@
   color: var(--motif);
 }
 
+/* Now and then the motif lights up like a neon tube or a lightsaber blade:
+   a pale core in the universe's colour, a halo around it, a flicker as it
+   strikes. Desktop only — set by UniverseBackdrop. */
+.universe-backdrop--neon {
+  animation: universe-neon 4s ease-in-out both;
+}
+
+@keyframes universe-neon {
+  0% {
+    color: var(--motif);
+    filter: none;
+  }
+  10% {
+    color: var(--neon-core);
+    filter: var(--neon-glow);
+  }
+  13% {
+    color: var(--motif);
+    filter: none;
+  }
+  17%,
+  70% {
+    color: var(--neon-core);
+    filter: var(--neon-glow);
+  }
+  100% {
+    color: var(--motif);
+    filter: none;
+  }
+}
+
+.universe-backdrop {
+  --neon-core: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--primary) 45%, white) 75%,
+    transparent
+  );
+  --neon-glow: drop-shadow(0 0 3px var(--primary))
+    drop-shadow(0 0 12px var(--primary))
+    drop-shadow(0 0 28px color-mix(in oklab, var(--primary) 60%, transparent));
+}
+
 /* Naruto: one monumental seal, half off the top-right corner. */
 .universe-backdrop__seal {
   position: absolute;
