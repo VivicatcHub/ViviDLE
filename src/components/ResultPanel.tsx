@@ -16,6 +16,7 @@ import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import type { GameStatus } from "@/hooks/useDailyGame";
 import { difficultyLabel } from "@/i18n/labels";
 import { formatValue, UNKNOWN } from "@/lib/compare";
+import { hasLevelChoice } from "@/lib/difficulty";
 import { characterName } from "@/lib/search";
 import type { Character, Dataset, Difficulty, GameId } from "@/lib/types";
 import type { GameStats } from "@/lib/storage";
@@ -55,6 +56,7 @@ export function ResultPanel({
   const won = status === "won";
   const highlight = dataset.config.vivreCard?.highlight ?? [];
   const level = difficultyLabel(t, difficulty);
+  const single = !hasLevelChoice(dataset.config);
 
   const share = async () => {
     try {
@@ -124,10 +126,21 @@ export function ResultPanel({
         </div>
 
         {/* Stats belong to this difficulty alone — the labels say so, or a
-            streak carried on another level would look lost. */}
+            streak carried on another level would look lost. A universe with
+            a single level has nothing to tell apart. */}
         <dl className="grid gap-2 border-y py-3 sm:flex sm:flex-wrap sm:gap-x-6">
-          <Stat label={t("result.played", { level })} value={stats.played} />
-          <Stat label={t("result.streak", { level })} value={stats.streak} />
+          <Stat
+            label={
+              single ? t("result.playedSingle") : t("result.played", { level })
+            }
+            value={stats.played}
+          />
+          <Stat
+            label={
+              single ? t("result.streakSingle") : t("result.streak", { level })
+            }
+            value={stats.streak}
+          />
           <Stat label={t("common.bestStreak")} value={stats.bestStreak} />
         </dl>
 

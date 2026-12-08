@@ -1,21 +1,16 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Grid3x3 } from "lucide-react";
 
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
+import { GameIcon } from "@/components/GameIcon";
 import { GuessGrid, type GuessRow } from "@/components/GuessGrid";
 import { HintPanel } from "@/components/HintPanel";
 import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame } from "@/hooks/useDailyGame";
-import {
-  difficultyLabel,
-  gameDescription,
-  gameShareLabel,
-  gameTitle,
-} from "@/i18n/labels";
+import { gameDescription, gameShareHeader, gameTitle } from "@/i18n/labels";
 import {
   compareAttribute,
   compareCharacter,
@@ -25,23 +20,32 @@ import {
 } from "@/lib/compare";
 import { pickHints } from "@/lib/hints";
 import { SURPRISE_COLUMN, surpriseAttribute } from "@/lib/surprise";
+import type { GameDef } from "@/lib/games";
 import type { AttributeDef, Character, Difficulty } from "@/lib/types";
 
-export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
+const EMPTY: string[] = [];
+
+export function ClassicGame({
+  game: def,
+  difficulty,
+}: {
+  game: GameDef;
+  difficulty: Difficulty;
+}) {
   const { t } = useTranslation();
   const dataset = useDataset();
   const { config, attributeMap, localizeValue } = dataset;
-  const settings = config.games.classic;
+  const shown = def.settings.attributes ?? EMPTY;
 
   const attributes = React.useMemo(
     () =>
-      settings.attributes
+      shown
         .map((key) => attributeMap[key])
         .filter((attribute): attribute is AttributeDef => Boolean(attribute)),
-    [settings.attributes, attributeMap],
+    [shown, attributeMap],
   );
 
-  const game = useDailyGame("classic", difficulty);
+  const game = useDailyGame(def.id, difficulty);
 
   // Hard adds a Surprise column: one more field per row, never named.
   const surprise = difficulty === 2;
@@ -87,12 +91,12 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
       pickHints(
         game.answer,
         config,
-        "classic",
+        def.id,
         attributeMap,
-        settings.attributes,
+        shown,
         localizeValue,
       ),
-    [game.answer, config, attributeMap, settings.attributes, localizeValue],
+    [game.answer, config, def.id, attributeMap, shown, localizeValue],
   );
 
   const guessRows = React.useMemo<GuessRow[]>(
@@ -133,13 +137,14 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   );
 
   const shareText = React.useMemo(() => {
-    const header = t("result.shareHeader", {
-      universe: config.name,
-      game: gameShareLabel(t, "classic", config),
-      level: difficultyLabel(t, difficulty),
-      day: game.day,
-      score: game.guesses.length,
-    });
+    const header = gameShareHeader(
+      t,
+      config,
+      def.id,
+      difficulty,
+      game.day,
+      game.guesses.length,
+    );
     const board = [...guessRows]
       .reverse()
       .map((row) =>
@@ -152,6 +157,7 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   }, [
     t,
     config,
+    def.id,
     difficulty,
     game.day,
     game.status,
@@ -163,9 +169,9 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
   return (
     <div className="flex flex-col gap-5">
       <GameHeader
-        icon={<Grid3x3 className="size-5" />}
-        title={gameTitle(t, "classic", config)}
-        description={gameDescription(t, "classic", config)}
+        icon={<GameIcon name={def.icon} className="size-5" />}
+        title={gameTitle(t, def.id, config)}
+        description={gameDescription(t, def.id, config)}
       />
 
       {game.status === "playing" ? (
@@ -193,7 +199,7 @@ export function ClassicGame({ difficulty }: { difficulty: Difficulty }) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
-          game={"classic"}
+          game={def.id}
           day={game.day}
           difficulty={difficulty}
           shareText={shareText}

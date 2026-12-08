@@ -12,8 +12,12 @@ import {
   dayShareText,
   nextGame,
 } from "@/lib/day";
-import { difficultyCounts, difficultySlug } from "@/lib/difficulty";
-import { gameDef } from "@/lib/games";
+import {
+  difficultySlug,
+  hasLevelChoice,
+  levelCounts,
+} from "@/lib/difficulty";
+import { gameDef, gameIds } from "@/lib/games";
 import type { Dataset, Difficulty, GameId } from "@/lib/types";
 import { offerDelayLeft } from "@/lib/victory";
 
@@ -54,13 +58,14 @@ export function DayActions({
 }: DayActionsProps) {
   const { t } = useTranslation();
   const { search } = useLocation();
-  const board = useDayBoard(datasetId, day);
+  const board = useDayBoard(datasetId, gameIds(dataset.config), day);
   const ready = useAfterCelebration();
   const [copied, setCopied] = React.useState(false);
 
+  // Who each level draws from: 0 for a level the universe doesn't play.
   const counts = React.useMemo(
-    () => difficultyCounts(dataset.characters),
-    [dataset.characters],
+    () => levelCounts(dataset.config, dataset.characters),
+    [dataset.config, dataset.characters],
   );
   const next = nextGame(board, { game, difficulty }, counts);
   const levels = clearedLevels(board, difficulty, counts);
@@ -70,7 +75,7 @@ export function DayActions({
   const config = dataset.config;
   // `?date=` keeps a replayed day on that day from one game to the next.
   const nextLink = next
-    ? `/${datasetId}/game/${gameDef(next.game).slug}/${difficultySlug(next.difficulty)}${search}`
+    ? `/${datasetId}/game/${gameDef(config, next.game).slug}/${difficultySlug(next.difficulty)}${search}`
     : null;
 
   const share = async () => {
@@ -81,14 +86,16 @@ export function DayActions({
       `${import.meta.env.BASE_URL}${datasetId}`,
       window.location.origin,
     ).href;
+    const values = {
+      universe: config.name,
+      day,
+      won: score.won,
+      total: score.total,
+    };
     const text = dayShareText(board, levels, {
-      header: t("day.shareHeader", {
-        universe: config.name,
-        day,
-        scope,
-        won: score.won,
-        total: score.total,
-      }),
+      header: hasLevelChoice(config)
+        ? t("day.shareHeader", { ...values, scope })
+        : t("day.shareHeaderSingle", values),
       levelLabel: (level) => difficultyLabel(t, level),
       gameLabel: (id) => gameLabel(t, id, config),
       gaveUp: t("day.gaveUp"),

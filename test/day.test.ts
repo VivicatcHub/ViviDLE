@@ -71,7 +71,7 @@ describe("dayShareText", () => {
   const words = {
     header: "ViviDLE · Naruto #20426 — Easy 3/4",
     levelLabel: (level: number) => (level === 1 ? "Easy" : "Hard"),
-    gameLabel: (game: GameId) => ({ classic: "Character", value: "Quote", hidden: "Jutsu", zoomed: "Zoom" })[game],
+    gameLabel: (game: GameId) => ({ classic: "Character", value: "Quote", hidden: "Jutsu", zoomed: "Zoom" })[game] ?? game,
     gaveUp: "gave up",
     url: "https://example.test/naruto",
   };

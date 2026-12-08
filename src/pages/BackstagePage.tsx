@@ -6,18 +6,18 @@ import {
   CalendarDays,
   ChevronLeft,
   ChevronRight,
-  Eye,
   IdCard,
   Lightbulb,
-  Quote,
   Search,
   Wrench,
-  ZoomIn,
 } from "lucide-react";
 
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { DifficultyDots } from "@/components/DifficultyDots";
+import { GameIcon } from "@/components/GameIcon";
+import { PictureLayer, PictureStage } from "@/components/Picture";
 import { SymbolList } from "@/components/SymbolList";
+import { clueText } from "@/components/ValueClue";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,24 +27,24 @@ import { difficultyLabel, gameLabel } from "@/i18n/labels";
 import { dailyAnswers, gameImageKey } from "@/lib/answers";
 import { formatValue, hasValue, toList, UNKNOWN } from "@/lib/compare";
 import { dailyPick, formatDayNumber, isoForDayNumber } from "@/lib/daily";
-import { characterDifficulty, difficultySlug } from "@/lib/difficulty";
-import { gameDef, GAME_IDS } from "@/lib/games";
-import { pickHints } from "@/lib/hints";
+import { writeClue } from "@/lib/clues";
 import {
-  anchorSeed,
-  MAX_BLUR_PX,
-  MAX_SCALE,
-  pictureStyle,
-  ZOOM_ANCHORS,
-} from "@/lib/picture";
+  characterDifficulty,
+  difficultySlug,
+  levelRoster,
+  universeLevels,
+} from "@/lib/difficulty";
+import { gameDef, gameIds, gameList, type GameDef } from "@/lib/games";
+import { pickHints } from "@/lib/hints";
+import { anchorSeed, effectSummary, ZOOM_ANCHORS } from "@/lib/picture";
 import { characterName, normalize } from "@/lib/search";
 import { surpriseAttribute } from "@/lib/surprise";
 import type {
   AttributeDef,
   Character,
   Dataset,
+  Difficulty,
   GameId,
-  ImageGameConfig,
 } from "@/lib/types";
 import { assetUrl, cn } from "@/lib/utils";
 
@@ -214,9 +214,10 @@ function CharacterSheet({
   datasetId: string;
 }) {
   const { t } = useTranslation();
-  const { config, attributeMap, localizeValue } = dataset;
+  const { config, localizeValue } = dataset;
   const name = characterName(character, config);
   const level = characterDifficulty(character);
+  const games = gameList(config);
 
   const known = new Set(config.attributes.map((attribute) => attribute.key));
   const extra = Object.keys(character).filter(
@@ -289,49 +290,21 @@ function CharacterSheet({
         )}
       </Section>
 
-      <Section icon={<Quote className="size-4" />} title={t("backstage.valueClues", { game: gameLabel(t, "value", config) })}>
-        <div className="flex flex-col gap-2">
-          {config.games.value.attributes
-            .filter((key) => attributeMap[key])
-            .map((key) => {
-              const attribute = attributeMap[key];
-              const entries = toList(character[key]);
-              return (
-                <div key={key} className="from-primary/12 border-primary/25 rounded-lg border bg-gradient-to-br to-transparent p-4">
-                  <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-                    {attribute.label}
-                    <code className="ml-2 font-mono normal-case opacity-70">{key}</code>
-                  </p>
-                  {entries.length === 0 ? (
-                    <p className="text-muted-foreground mt-1 text-sm">{t("backstage.noClue")}</p>
-                  ) : (
-                    <>
-                      <p className="font-display mt-2 text-xl leading-snug text-balance">
-                        {key === "quote"
-                          ? `“${formatValue(character[key], attribute, localizeValue)}”`
-                          : formatValue(character[key], attribute, localizeValue)}
-                      </p>
-                      {entries.length > 1 && (
-                        <ol className="text-muted-foreground mt-2 list-decimal pl-5 text-sm">
-                          {entries.map((entry) => (
-                            <li key={entry}>{localizeValue(entry)}</li>
-                          ))}
-                        </ol>
-                      )}
-                    </>
-                  )}
-                </div>
-              );
-            })}
-        </div>
-      </Section>
+      {games
+        .filter((game) => game.kind === "value")
+        .map((game) => (
+          <ValueClues key={game.id} game={game} character={character} dataset={dataset} />
+        ))}
 
-      <PictureSteps character={character} dataset={dataset} mode="hidden" />
-      <PictureSteps character={character} dataset={dataset} mode="zoomed" />
+      {games
+        .filter((game) => game.kind === "image")
+        .map((game) => (
+          <PictureSteps key={game.id} character={character} dataset={dataset} game={game} />
+        ))}
 
       <Section icon={<Lightbulb className="size-4" />} title={t("backstage.hints")}>
         <div className="grid gap-2 sm:grid-cols-2">
-          {GAME_IDS.map((game) => (
+          {games.map(({ id: game }) => (
             <GameHints key={game} game={game} character={character} dataset={dataset} />
           ))}
         </div>
@@ -469,39 +442,109 @@ function FieldValue({
 }
 
 /**
+ * Every clue one value game can draw from this character, one per field of
+ * its `attributes`, written as the game writes it (`writeClue()`).
+ */
+function ValueClues({
+  game,
+  character,
+  dataset,
+}: {
+  game: GameDef;
+  character: Character;
+  dataset: Dataset;
+}) {
+  const { t, i18n } = useTranslation();
+  const { config, attributeMap, localizeValue } = dataset;
+  return (
+    <Section
+      icon={<GameIcon name={game.icon} className="size-4" />}
+      title={t("backstage.valueClues", { game: gameLabel(t, game.id, config) })}
+      aside={
+        game.settings.clue && (
+          <code className="text-muted-foreground font-mono text-xs font-normal">
+            clue: {game.settings.clue}
+          </code>
+        )
+      }
+    >
+      <div className="flex flex-col gap-2">
+        {(game.settings.attributes ?? [])
+          .filter((key) => attributeMap[key])
+          .map((key) => {
+            const attribute = attributeMap[key];
+            const entries = toList(character[key]);
+            const clue = writeClue({
+              answer: character,
+              attribute,
+              game,
+              localize: localizeValue,
+              language: i18n.language,
+            });
+            return (
+              <div key={key} className="from-primary/12 border-primary/25 rounded-lg border bg-gradient-to-br to-transparent p-4">
+                <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
+                  {clue.label ?? attribute.label}
+                  <code className="ml-2 font-mono normal-case opacity-70">{key}</code>
+                </p>
+                {entries.length === 0 ? (
+                  <p className="text-muted-foreground mt-1 text-sm">{t("backstage.noClue")}</p>
+                ) : (
+                  <>
+                    <p className="font-display mt-2 text-xl leading-snug text-balance">
+                      {clueText(clue)}
+                    </p>
+                    {entries.length > 1 && (
+                      <ol className="text-muted-foreground mt-2 list-decimal pl-5 text-sm">
+                        {entries.map((entry) => (
+                          <li key={entry}>{localizeValue(entry)}</li>
+                        ))}
+                      </ol>
+                    )}
+                  </>
+                )}
+              </div>
+            );
+          })}
+      </div>
+    </Section>
+  );
+}
+
+/**
  * The picture at every step of a picture game, from the day's start to the
  * full reveal — the same styles the game itself uses.
  */
 function PictureSteps({
   character,
   dataset,
-  mode,
+  game,
 }: {
   character: Character;
   dataset: Dataset;
-  mode: "hidden" | "zoomed";
+  game: GameDef;
 }) {
   const { t } = useTranslation();
   const { config } = dataset;
-  const settings: ImageGameConfig = config.games[mode];
-  const levels = settings.levels ?? 6;
-  const imageKey = gameImageKey(config, mode);
+  const effect = game.effect ?? "none";
+  // A picture shown as it is has a single step: itself.
+  const levels = effect === "none" ? 0 : game.levels;
+  const imageKey = gameImageKey(config, game.id);
   const source = character[imageKey];
   const day = usePuzzleDay();
-  const todayAnchor = dailyPick(anchorSeed(config.id, mode), ZOOM_ANCHORS, day);
+  const todayAnchor = dailyPick(anchorSeed(config.id, game.id), ZOOM_ANCHORS, day);
   const [anchor, setAnchor] = React.useState(todayAnchor);
 
   const steps = Array.from({ length: levels + 1 }, (_, step) => step);
 
   return (
     <Section
-      icon={mode === "hidden" ? <Eye className="size-4" /> : <ZoomIn className="size-4" />}
-      title={`${gameLabel(t, mode, config)} — ${imageKey}`}
+      icon={<GameIcon name={game.icon} className="size-4" />}
+      title={`${gameLabel(t, game.id, config)} — ${imageKey}`}
       aside={
         <span className="text-muted-foreground font-mono text-xs font-normal">
-          {mode === "hidden"
-            ? `blur ${MAX_BLUR_PX}px → 0`
-            : `scale ×${MAX_SCALE} → ×1`}
+          {effectSummary(effect)}
+          {game.fit === "contain" && " · contain"}
         </span>
       }
     >
@@ -511,7 +554,7 @@ function PictureSteps({
         </p>
       ) : (
         <>
-          {mode === "zoomed" && (
+          {effect === "zoom" && (
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
               <span className="text-muted-foreground font-medium">
                 {t("backstage.anchor")}
@@ -538,17 +581,14 @@ function PictureSteps({
           <ol className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-7">
             {steps.map((step) => (
               <li key={step} className="flex flex-col gap-1">
-                <div className="bg-muted relative aspect-square overflow-hidden rounded-lg border">
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      backgroundImage: `url("${assetUrl(String(source))}")`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center top",
-                      ...pictureStyle(mode, step / levels, anchor),
-                    }}
+                <PictureStage game={game} className="rounded-lg border">
+                  <PictureLayer
+                    url={assetUrl(String(source))}
+                    game={game}
+                    progress={levels === 0 ? 1 : step / levels}
+                    anchor={anchor}
                   />
-                </div>
+                </PictureStage>
                 <span className="text-muted-foreground text-center text-[11px] tabular-nums">
                   {step === levels
                     ? t("backstage.revealed")
@@ -574,17 +614,18 @@ function GameHints({
 }) {
   const { t } = useTranslation();
   const { config, attributeMap, localizeValue } = dataset;
-  // The Value game also keeps back the field it shows as the clue.
+  const { kind, settings } = gameDef(config, game);
+  // A value game also keeps back the field it shows as the clue.
   const exclude =
-    game === "value"
-      ? config.games.value.attributes.filter((key) => hasValue(character[key]))
-      : game === "classic"
-        ? config.games.classic.attributes
+    kind === "value"
+      ? (settings.attributes ?? []).filter((key) => hasValue(character[key]))
+      : kind === "classic"
+        ? (settings.attributes ?? [])
         : [];
   const hints = pickHints(character, config, game, attributeMap, exclude, localizeValue);
   // On Hard, the Surprise column compares one more field on each guessed row.
   const day = usePuzzleDay();
-  const surprise = game === "classic" ? surpriseAttribute(config, character, day) : undefined;
+  const surprise = kind === "classic" ? surpriseAttribute(config, character, day) : undefined;
 
   return (
     <div className="bg-muted/40 rounded-lg border p-2.5">
@@ -640,18 +681,29 @@ function Appearances({
   const { t, i18n } = useTranslation();
   const { config, characters } = dataset;
   const today = usePuzzleDay();
-  const level = characterDifficulty(character);
+  // Every level whose pool holds the character: its own, and Hard too for an
+  // Easy one when Hard draws from Easy.
+  const levels = React.useMemo(
+    () =>
+      universeLevels(config).filter((level) =>
+        levelRoster(config, characters, level).some((c) => c.id === character.id),
+      ),
+    [config, characters, character.id],
+  );
 
   const turns = React.useMemo(() => {
-    const found: { day: number; game: GameId }[] = [];
+    const found: { day: number; game: GameId; level: Difficulty }[] = [];
     for (let day = today - PAST_DAYS; day <= today + FUTURE_DAYS; day += 1) {
-      const answers = dailyAnswers(datasetId, config, characters, level, day);
-      for (const game of GAME_IDS) {
-        if (answers[game]?.id === character.id) found.push({ day, game });
+      for (const level of levels) {
+        const answers = dailyAnswers(datasetId, config, characters, level, day);
+        for (const game of gameIds(config)) {
+          if (answers[game]?.id === character.id) found.push({ day, game, level });
+        }
       }
     }
     return found;
-  }, [datasetId, config, characters, level, character.id, today]);
+  }, [datasetId, config, characters, levels, character.id, today]);
+  const severalLevels = levels.length > 1;
 
   const next = turns.find((turn) => turn.day >= today);
 
@@ -672,16 +724,17 @@ function Appearances({
         </p>
       ) : (
         <ul className="grid grid-cols-1 gap-1.5 text-sm sm:grid-cols-2 lg:grid-cols-3">
-          {turns.map(({ day, game }) => {
+          {turns.map(({ day, game, level }) => {
             const iso = isoForDayNumber(day);
+            const def = gameDef(config, game);
             const anchor =
-              game === "zoomed"
-                ? dailyPick(anchorSeed(config.id, "zoomed"), ZOOM_ANCHORS, day)
+              def.effect === "zoom"
+                ? dailyPick(anchorSeed(config.id, game), ZOOM_ANCHORS, day)
                 : null;
             return (
-              <li key={`${day}-${game}`}>
+              <li key={`${day}-${game}-${level}`}>
                 <Link
-                  to={`/${datasetId}/game/${gameDef(game).slug}/${difficultySlug(level)}?date=${iso}`}
+                  to={`/${datasetId}/game/${def.slug}/${difficultySlug(level)}?date=${iso}`}
                   className={cn(
                     "hover:bg-accent flex items-center gap-2 rounded-lg border px-2.5 py-1.5",
                     day === today && "border-primary bg-primary/10",
@@ -694,6 +747,11 @@ function Appearances({
                   <Badge variant="secondary" className="font-normal">
                     {gameLabel(t, game, config)}
                   </Badge>
+                  {severalLevels && (
+                    <span className="text-muted-foreground text-xs">
+                      {difficultyLabel(t, level)}
+                    </span>
+                  )}
                   {anchor && (
                     <code className="text-muted-foreground ml-auto font-mono text-[10px]">
                       {anchor}

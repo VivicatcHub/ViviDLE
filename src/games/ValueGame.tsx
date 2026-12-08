@@ -1,33 +1,36 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Quote } from "lucide-react";
 
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
+import { GameIcon } from "@/components/GameIcon";
 import { GuessList } from "@/components/GuessList";
 import { HintPanel } from "@/components/HintPanel";
 import { ResultPanel } from "@/components/ResultPanel";
+import { ValueClueCard } from "@/components/ValueClue";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame, usePuzzleDay } from "@/hooks/useDailyGame";
-import {
-  difficultyLabel,
-  gameDescription,
-  gameShareLabel,
-  gameTitle,
-} from "@/i18n/labels";
-import {
-  compareAttribute,
-  formatValue,
-  UNKNOWN,
-} from "@/lib/compare";
+import { gameDescription, gameShareHeader, gameTitle } from "@/i18n/labels";
 import { valueAttributeKey } from "@/lib/answers";
+import { clueAccepts, writeClue } from "@/lib/clues";
+import type { GameDef } from "@/lib/games";
 import { pickHints } from "@/lib/hints";
 import type { Character, Difficulty } from "@/lib/types";
 
-export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
-  const { t: translate } = useTranslation();
+/**
+ * A value game: one clue about the answer — a quote, a fruit, a technique —
+ * and the player names who it belongs to. What the clue says and how it reads
+ * is `lib/clues.ts`'s business; this is the game around it.
+ */
+export function ValueGame({
+  game: def,
+  difficulty,
+}: {
+  game: GameDef;
+  difficulty: Difficulty;
+}) {
+  const { t: translate, i18n } = useTranslation();
   const dataset = useDataset();
   const { config, attributeMap, localizeValue } = dataset;
   const day = usePuzzleDay();
@@ -35,55 +38,65 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
   // Reveal a field the answer can actually fill — the same pick that decides
   // which characters this game draws from today.
   const attribute = React.useMemo(() => {
-    const key = valueAttributeKey(config, dataset.characters, difficulty, day);
+    const key = valueAttributeKey(
+      config,
+      dataset.characters,
+      def.id,
+      difficulty,
+      day,
+    );
     return key ? attributeMap[key] : undefined;
-  }, [config, dataset.characters, difficulty, day, attributeMap]);
+  }, [config, dataset.characters, def.id, difficulty, day, attributeMap]);
 
   // Two characters can share the clue (Ace and Sabo both ate the Mera Mera no
   // Mi); either one is a right answer.
   const matches = React.useCallback(
     (guess: Character, answer: Character) =>
-      !!attribute &&
-      compareAttribute(guess, answer, attribute).state === "correct",
-    [attribute],
+      clueAccepts(def, guess, answer, attribute),
+    [def, attribute],
   );
 
-  const game = useDailyGame("value", difficulty, matches);
+  const game = useDailyGame(def.id, difficulty, matches);
   const shown = game.solvedBy ?? game.answer;
 
-  const clue = attribute
-    ? formatValue(game.answer[attribute.key], attribute, localizeValue)
-    : UNKNOWN;
-  const quoted = attribute?.key === "quote";
+  const clue = writeClue({
+    answer: game.answer,
+    attribute,
+    game: def,
+    localize: localizeValue,
+    language: i18n.language,
+  });
 
   const hints = React.useMemo(
     () =>
       pickHints(
         game.answer,
         config,
-        "value",
+        def.id,
         attributeMap,
         attribute ? [attribute.key] : [],
         localizeValue,
       ),
-    [game.answer, config, attributeMap, attribute, localizeValue],
+    [game.answer, config, def.id, attributeMap, attribute, localizeValue],
   );
 
   const shareText = React.useMemo(() => {
     const squares = game.guesses
       .map((c) => (c.id === shown.id ? "🟩" : "🟥"))
       .join("");
-    const header = translate("result.shareHeader", {
-      universe: config.name,
-      game: gameShareLabel(translate, "value", config),
-      level: difficultyLabel(translate, difficulty),
-      day: game.day,
-      score: game.guesses.length,
-    });
+    const header = gameShareHeader(
+      translate,
+      config,
+      def.id,
+      difficulty,
+      game.day,
+      game.guesses.length,
+    );
     return `${header}\n${squares}`;
   }, [
     translate,
     config,
+    def.id,
     difficulty,
     game.day,
     game.status,
@@ -94,21 +107,12 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
   return (
     <div className="flex flex-col gap-5">
       <GameHeader
-        icon={<Quote className="size-5" />}
-        title={gameTitle(translate, "value", config)}
-        description={gameDescription(translate, "value", config)}
+        icon={<GameIcon name={def.icon} className="size-5" />}
+        title={gameTitle(translate, def.id, config)}
+        description={gameDescription(translate, def.id, config)}
       />
 
-      <Card className="from-primary/12 border-primary/25 bg-gradient-to-br to-transparent py-0">
-        <CardContent className="flex flex-col items-center gap-2 px-5 py-7 text-center">
-          <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-            {attribute?.label ?? translate("play.clue")}
-          </p>
-          <p className="font-display text-2xl leading-snug text-balance sm:text-3xl">
-            {quoted ? `“${clue}”` : clue}
-          </p>
-        </CardContent>
-      </Card>
+      <ValueClueCard clue={clue} />
 
       {game.status === "playing" && (
         <HintPanel key={game.answer.id} hints={hints} wrong={game.wrong} />
@@ -139,7 +143,7 @@ export function ValueGame({ difficulty }: { difficulty: Difficulty }) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
-          game={"value"}
+          game={def.id}
           day={game.day}
           difficulty={difficulty}
           shareText={shareText}

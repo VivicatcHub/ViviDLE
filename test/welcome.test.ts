@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 
 import { dailyAnswers } from "../src/lib/answers.ts";
 import { dayNumberFromISO } from "../src/lib/daily.ts";
-import { characterDifficulty, DIFFICULTIES } from "../src/lib/difficulty.ts";
+import { characterDifficulty, universeLevels } from "../src/lib/difficulty.ts";
 import {
   hasSeenWelcome,
   isWelcomePath,
@@ -51,7 +51,7 @@ describe("welcome tour", () => {
       const config = read<DatasetConfig>(`${id}/config.json`);
       const characters = read<Character[]>(`${id}/characters.json`).sort((a, b) => a.id - b.id);
       const today = new Set<number>();
-      for (const { level } of DIFFICULTIES) {
+      for (const level of universeLevels(config)) {
         for (const c of Object.values(dailyAnswers(id, config, characters, level, day))) today.add(c.id);
       }
       const cast = pickDemoCast(config, characters, today);

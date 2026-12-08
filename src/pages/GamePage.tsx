@@ -1,17 +1,10 @@
 import * as React from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { NavLink, Navigate, useParams } from "react-router-dom";
-import {
-  Check,
-  Eye,
-  Grid3x3,
-  Lock,
-  Quote,
-  TriangleAlert,
-  ZoomIn,
-} from "lucide-react";
+import { Check, Lock, TriangleAlert } from "lucide-react";
 
 import { DifficultyDots } from "@/components/DifficultyDots";
+import { GameIcon } from "@/components/GameIcon";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { ClassicGame } from "@/games/ClassicGame";
 import { ImageGame } from "@/games/ImageGame";
@@ -26,24 +19,18 @@ import { difficultyBlurb, difficultyLabel, gameLabel } from "@/i18n/labels";
 import {
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
-  difficultyCounts,
   difficultyDef,
   difficultyFromSlug,
+  levelCounts,
+  universeLevels,
 } from "@/lib/difficulty";
-import { GAMES, gameFromSlug } from "@/lib/games";
+import { gameFromSlug, gameList } from "@/lib/games";
 import {
   loadPreferredDifficulty,
   savePreferredDifficulty,
 } from "@/lib/storage";
-import type { Difficulty, GameId } from "@/lib/types";
+import type { Difficulty } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-const ICONS: Record<GameId, React.ElementType> = {
-  classic: Grid3x3,
-  value: Quote,
-  hidden: Eye,
-  zoomed: ZoomIn,
-};
 
 export function GamePage() {
   const { t } = useTranslation();
@@ -53,18 +40,21 @@ export function GamePage() {
   const day = usePuzzleDay();
 
   const difficulty = difficultyFromSlug(slug);
+  // How many characters each level draws from: 0 for a level not played.
   const counts = React.useMemo(
-    () => difficultyCounts(characters),
-    [characters],
+    () => levelCounts(config, characters),
+    [config, characters],
   );
-  const entry = gameFromSlug(mode);
+  const games = gameList(config);
+  const levels = universeLevels(config);
+  const entry = gameFromSlug(config, mode);
   const unlocked = useUnlockedDifficulty(
     datasetId,
-    entry?.id ?? "classic",
+    entry?.id ?? games[0].id,
     day,
     counts,
   );
-  const finished = useFinishedLevels(datasetId, entry?.id ?? "classic", day);
+  const finished = useFinishedLevels(datasetId, entry?.id ?? games[0].id, day);
   // The level switch only appears once all of today's Easy puzzles are over:
   // before that there is nothing to switch to.
   const { open: easyDone } = useVivreCardOpen(datasetId);
@@ -75,7 +65,8 @@ export function GamePage() {
       savePreferredDifficulty(difficulty);
   }, [difficulty, unlocked]);
 
-  if (!entry) return <Navigate to={`/${datasetId}/game/classic`} replace />;
+  if (!entry)
+    return <Navigate to={`/${datasetId}/game/${games[0].slug}`} replace />;
 
   const link = (level: Difficulty) =>
     `/${datasetId}/game/${entry.slug}/${difficultyDef(level).slug}`;
@@ -88,6 +79,9 @@ export function GamePage() {
     );
   }
 
+  // A level this universe doesn't play: Hard, in an Easy-only one.
+  if (!levels.includes(difficulty))
+    return <Navigate to={link(levels[0])} replace />;
   if (difficulty > unlocked) return <Navigate to={link(unlocked)} replace />;
 
   const def = difficultyDef(difficulty);
@@ -95,11 +89,13 @@ export function GamePage() {
   return (
     <div className="flex flex-col gap-6">
       <nav
-        className="bg-card grid grid-cols-4 gap-1 rounded-xl border p-1 shadow-sm"
+        className="bg-card grid gap-1 rounded-xl border p-1 shadow-sm"
+        style={{
+          gridTemplateColumns: `repeat(${games.length}, minmax(0, 1fr))`,
+        }}
         aria-label={t("games.aria")}
       >
-        {GAMES.map((candidate) => {
-          const Icon = ICONS[candidate.id];
+        {games.map((candidate) => {
           return (
             <NavLink
               key={candidate.slug}
@@ -115,7 +111,10 @@ export function GamePage() {
                 )
               }
             >
-              <Icon className="hidden size-4 shrink-0 sm:block" />
+              <GameIcon
+                name={candidate.icon}
+                className="hidden size-4 shrink-0 sm:block"
+              />
               <span className="truncate">
                 {gameLabel(t, candidate.id, config)}
               </span>
@@ -124,78 +123,83 @@ export function GamePage() {
         })}
       </nav>
 
-      {easyDone && (
+      {/* A universe with a single level has nothing to switch between. */}
+      {easyDone && levels.length > 1 && (
         <div className="flex flex-col gap-2">
           <nav className="grid grid-cols-2 gap-2" aria-label={t("ladder.aria")}>
-            {DIFFICULTIES.map((level) => {
-              const locked = level.level > unlocked;
-              const empty = counts[level.level] === 0;
-              const done = !locked && finished.includes(level.level);
-              const label = difficultyLabel(t, level.level);
-              const previous = locked
-                ? difficultyLabel(t, (level.level - 1) as Difficulty)
-                : "";
-              const shell =
-                "flex flex-col items-center gap-0.5 rounded-xl border px-2 py-2 text-center shadow-sm transition-colors";
-              const body = (
-                <>
-                  {/* One state vocabulary, drawn the same in every universe:
+            {DIFFICULTIES.filter((entry) => levels.includes(entry.level)).map(
+              (level) => {
+                const locked = level.level > unlocked;
+                const empty = counts[level.level] === 0;
+                const done = !locked && finished.includes(level.level);
+                const label = difficultyLabel(t, level.level);
+                const previous = locked
+                  ? difficultyLabel(t, (level.level - 1) as Difficulty)
+                  : "";
+                const shell =
+                  "flex flex-col items-center gap-0.5 rounded-xl border px-2 py-2 text-center shadow-sm transition-colors";
+                const body = (
+                  <>
+                    {/* One state vocabulary, drawn the same in every universe:
                     dots = open, check = done today, lock = locked. */}
-                  {locked ? (
-                    <Lock className="size-3" />
-                  ) : done ? (
-                    <Check
-                      className="size-3"
-                      strokeWidth={3}
-                      aria-label={t("ladder.done")}
-                    />
-                  ) : (
-                    <DifficultyDots level={level.level} />
-                  )}
-                  <span className="text-sm font-semibold">{label}</span>
-                  <span className="text-[11px] tabular-nums opacity-70">
-                    {locked
-                      ? t("ladder.locked", { label: previous })
-                      : t("ladder.characters", { count: counts[level.level] })}
-                  </span>
-                </>
-              );
+                    {locked ? (
+                      <Lock className="size-3" />
+                    ) : done ? (
+                      <Check
+                        className="size-3"
+                        strokeWidth={3}
+                        aria-label={t("ladder.done")}
+                      />
+                    ) : (
+                      <DifficultyDots level={level.level} />
+                    )}
+                    <span className="text-sm font-semibold">{label}</span>
+                    <span className="text-[11px] tabular-nums opacity-70">
+                      {locked
+                        ? t("ladder.locked", { label: previous })
+                        : t("ladder.characters", {
+                            count: counts[level.level],
+                          })}
+                    </span>
+                  </>
+                );
 
-              return locked || empty ? (
-                <div
-                  key={level.slug}
-                  aria-disabled
-                  title={
-                    empty
-                      ? t("ladder.emptyHint", { label })
-                      : t("ladder.lockedHint", { previous, label })
-                  }
-                  className={cn(
-                    shell,
-                    "bg-muted text-muted-foreground cursor-not-allowed border-dashed shadow-none",
-                  )}
-                >
-                  {body}
-                </div>
-              ) : (
-                <NavLink
-                  key={level.slug}
-                  to={link(level.level)}
-                  title={difficultyBlurb(t, level.level)}
-                  className={({ isActive }) =>
-                    cn(
+                return locked || empty ? (
+                  <div
+                    key={level.slug}
+                    aria-disabled
+                    title={
+                      empty
+                        ? t("ladder.emptyHint", { label })
+                        : t("ladder.lockedHint", { previous, label })
+                    }
+                    className={cn(
                       shell,
-                      "bg-card",
-                      isActive
-                        ? "border-primary bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-foreground"
-                        : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                    )
-                  }
-                >
-                  {body}
-                </NavLink>
-              );
-            })}
+                      "bg-muted text-muted-foreground cursor-not-allowed border-dashed shadow-none",
+                    )}
+                  >
+                    {body}
+                  </div>
+                ) : (
+                  <NavLink
+                    key={level.slug}
+                    to={link(level.level)}
+                    title={difficultyBlurb(t, level.level)}
+                    className={({ isActive }) =>
+                      cn(
+                        shell,
+                        "bg-card",
+                        isActive
+                          ? "border-primary bg-[color-mix(in_oklab,var(--primary)_15%,var(--card))] text-foreground"
+                          : "text-muted-foreground hover:bg-accent hover:text-foreground",
+                      )
+                    }
+                  >
+                    {body}
+                  </NavLink>
+                );
+              },
+            )}
           </nav>
         </div>
       )}
@@ -204,13 +208,15 @@ export function GamePage() {
         <EmptyDifficulty label={difficultyLabel(t, difficulty)} />
       ) : (
         <>
-          {entry.id === "classic" && <ClassicGame difficulty={difficulty} />}
-          {entry.id === "value" && <ValueGame difficulty={difficulty} />}
-          {entry.id === "hidden" && (
-            <ImageGame mode="hidden" difficulty={difficulty} />
+          {/* Keyed by game, so two games of one kind never share state. */}
+          {entry.kind === "classic" && (
+            <ClassicGame key={entry.id} game={entry} difficulty={difficulty} />
           )}
-          {entry.id === "zoomed" && (
-            <ImageGame mode="zoomed" difficulty={difficulty} />
+          {entry.kind === "value" && (
+            <ValueGame key={entry.id} game={entry} difficulty={difficulty} />
+          )}
+          {entry.kind === "image" && (
+            <ImageGame key={entry.id} game={entry} difficulty={difficulty} />
           )}
         </>
       )}

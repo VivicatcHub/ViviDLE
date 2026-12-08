@@ -9,16 +9,18 @@
  * step also skips the game's answer from the day before, so "never yesterday's
  * answer" still holds once a game has been displaced.
  *
- * Levels need no such care: a character belongs to exactly one difficulty, so
- * the Easy and Hard rosters never share anyone.
+ * Levels usually need no such care: a character belongs to exactly one
+ * difficulty, so the Easy and Hard rosters never share anyone. A universe
+ * whose Hard also draws from Easy (`hardIncludesEasy`) resolves Hard after
+ * Easy, with the day's Easy answers already taken.
  */
 
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // these modules directly — it resolves ESM specifiers verbatim.
 import { hasValue } from "./compare.ts";
 import { dailyIndex, dailyPick, dayNumberFromISO } from "./daily.ts";
-import { charactersAt } from "./difficulty.ts";
-import { GAME_IDS } from "./games.ts";
+import { levelRoster, universeLevels } from "./difficulty.ts";
+import { gameDef, gameIds } from "./games.ts";
 import type { Character, DatasetConfig, Difficulty, GameId } from "./types";
 
 /**
@@ -27,7 +29,8 @@ import type { Character, DatasetConfig, Difficulty, GameId } from "./types";
  */
 export const DISTINCT_FROM = dayNumberFromISO("2026-12-06") as number;
 
-export type DayAnswers = Partial<Record<GameId, Character>>;
+/** By game id; a game with nobody to ask about that day is missing. */
+export type DayAnswers = Record<GameId, Character>;
 
 /**
  * Lists derived from a roster, kept per roster array: resolving a day replays
@@ -45,30 +48,43 @@ function remember<T>(characters: Character[], key: string, make: () => T): T {
   return entries.get(key) as T;
 }
 
+/** What the rosters of a universe depend on besides the characters. */
+const poolKey = (config: DatasetConfig, difficulty: Difficulty) =>
+  `${config.id}:d${difficulty}:${universeLevels(config).join("")}${config.difficulty?.hardIncludesEasy ? "+" : ""}`;
+
+/** The level's roster, kept: every game of every day starts from it. */
+function pool(config: DatasetConfig, characters: Character[], difficulty: Difficulty): Character[] {
+  return remember(characters, `pool:${poolKey(config, difficulty)}`, () =>
+    levelRoster(config, characters, difficulty),
+  );
+}
+
 /**
- * The field the Value game reveals on `day`. Fields no character at this level
- * fills are passed over, so the clue is never blank.
+ * The field a value game reveals on `day`. Fields no character at this level
+ * fills are passed over, so the clue is never blank. Each value game draws on
+ * its own seed (`<universe>:<game>-attribute`).
  */
 export function valueAttributeKey(
   config: DatasetConfig,
   characters: Character[],
+  game: GameId,
   difficulty: Difficulty,
   day: number,
 ): string | undefined {
-  const keys = remember(characters, `value-keys:${config.id}:d${difficulty}`, () => {
+  const keys = remember(characters, `value-keys:${game}:${poolKey(config, difficulty)}`, () => {
     const defined = new Set(config.attributes.map((attribute) => attribute.key));
-    const known = config.games.value.attributes.filter((key) => defined.has(key));
-    const roster = charactersAt(characters, difficulty);
+    const known = (gameDef(config, game).settings.attributes ?? []).filter((key) => defined.has(key));
+    const roster = pool(config, characters, difficulty);
     const stocked = known.filter((key) => roster.some((c) => hasValue(c[key])));
     return stocked.length ? stocked : known;
   });
   if (keys.length === 0) return undefined;
-  return dailyPick(`${config.id}:value-attribute`, keys, day);
+  return dailyPick(`${config.id}:${game}-attribute`, keys, day);
 }
 
 /** The image a picture game shows: its own `imageKey`, else the portrait. */
-export function gameImageKey(config: DatasetConfig, game: "hidden" | "zoomed"): string {
-  return config.games[game].imageKey ?? config.imageKey;
+export function gameImageKey(config: DatasetConfig, game: GameId): string {
+  return gameDef(config, game).settings.imageKey ?? config.imageKey;
 }
 
 /**
@@ -82,15 +98,16 @@ export function gameRoster(
   difficulty: Difficulty,
   day: number,
 ): Character[] {
+  const { kind } = gameDef(config, game);
   const key =
-    game === "classic"
+    kind === "classic"
       ? null
-      : game === "value"
-        ? valueAttributeKey(config, characters, difficulty, day)
+      : kind === "value"
+        ? valueAttributeKey(config, characters, game, difficulty, day)
         : gameImageKey(config, game);
   if (key === undefined) return [];
-  return remember(characters, `roster:d${difficulty}:${key ?? "*"}`, () => {
-    const roster = charactersAt(characters, difficulty);
+  return remember(characters, `roster:${poolKey(config, difficulty)}:${key ?? "*"}`, () => {
+    const roster = pool(config, characters, difficulty);
     return key === null ? roster : roster.filter((character) => hasValue(character[key]));
   });
 }
@@ -107,7 +124,7 @@ function dealtAnswers(
   day: number,
 ): DayAnswers {
   const answers: DayAnswers = {};
-  for (const game of GAME_IDS) {
+  for (const game of gameIds(config)) {
     const roster = gameRoster(config, characters, game, difficulty, day);
     if (roster.length === 0) continue;
     answers[game] = roster[dailyIndex(seedKey(dataset, game, difficulty), roster.length, day)];
@@ -122,10 +139,12 @@ function distinctAnswers(
   difficulty: Difficulty,
   day: number,
   yesterday: DayAnswers,
+  /** Characters already the answer of another level today. */
+  elsewhere: ReadonlySet<number>,
 ): DayAnswers {
   const answers: DayAnswers = {};
-  const taken = new Set<number>();
-  for (const game of GAME_IDS) {
+  const taken = new Set<number>(elsewhere);
+  for (const game of gameIds(config)) {
     const roster = gameRoster(config, characters, game, difficulty, day);
     const count = roster.length;
     if (count === 0) continue;
@@ -169,6 +188,13 @@ function memoFor(characters: Character[], key: string): Map<number, DayAnswers> 
   return days;
 }
 
+/** Hard shares its pool with Easy: keep it off the day's Easy answers. */
+function sharedWithBelow(config: DatasetConfig, difficulty: Difficulty): Difficulty | null {
+  return difficulty === 2 && config.difficulty?.hardIncludesEasy && universeLevels(config).includes(1)
+    ? 1
+    : null;
+}
+
 /**
  * Every game's answer on `day` at one level. `characters` must be the
  * universe's whole roster in id order, as the app loads it.
@@ -182,16 +208,29 @@ export function dailyAnswers(
 ): DayAnswers {
   if (day < DISTINCT_FROM) return dealtAnswers(dataset, config, characters, difficulty, day);
 
-  const memo = memoFor(characters, `${dataset}:${config.id}:d${difficulty}`);
+  const memo = memoFor(
+    characters,
+    `${dataset}:${gameIds(config).join(",")}:${poolKey(config, difficulty)}`,
+  );
   const cached = memo.get(day);
   if (cached) return cached;
+
+  const below = sharedWithBelow(config, difficulty);
+  const elsewhere = (current: number) =>
+    below === null
+      ? new Set<number>()
+      : new Set(
+          Object.values(dailyAnswers(dataset, config, characters, below, current)).map(
+            (character) => character.id,
+          ),
+        );
 
   let yesterday = dealtAnswers(dataset, config, characters, difficulty, DISTINCT_FROM - 1);
   let result: DayAnswers = {};
   for (let current = DISTINCT_FROM; current <= day; current += 1) {
     result =
       memo.get(current) ??
-      distinctAnswers(dataset, config, characters, difficulty, current, yesterday);
+      distinctAnswers(dataset, config, characters, difficulty, current, yesterday, elsewhere(current));
     memo.set(current, result);
     yesterday = result;
   }

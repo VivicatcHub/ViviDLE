@@ -41,19 +41,74 @@ export interface GameNaming {
    * up when the answer leaves some of these empty.
    */
   hints?: string[];
+  /** The welcome tour's sentence under the demo. Defaults to the app's own for the kind. */
+  tour?: string;
 }
 
-export interface ClassicGameConfig extends GameNaming {
-  attributes: string[];
-}
+/** What a mini game plays like. See `lib/games.ts` for the defaults. */
+export type GameKind = "classic" | "value" | "image";
 
-export interface ValueGameConfig extends GameNaming {
-  attributes: string[];
-}
+/**
+ * How a picture game hides its picture until the answer is found:
+ *
+ * - `blur`: blurred, a little sharper with every miss;
+ * - `zoom`: zoomed right in, pulled back with every miss;
+ * - `silhouette`: drawn solid black, a step lighter with every miss — for
+ *   artwork on a transparent background;
+ * - `none`: shown as it is from the start, for a picture hard enough by itself.
+ */
+export type ImageEffect = "blur" | "zoom" | "silhouette" | "none";
 
-export interface ImageGameConfig extends GameNaming {
+/**
+ * How the picture fills its square: `cover` crops it (portraits, kept to the
+ * top so faces stay in), `contain` shows all of it, centred (artwork, charts).
+ */
+export type ImageFit = "cover" | "contain";
+
+/**
+ * One mini game, as `config.json` describes it under `games.<id>`. The id is
+ * what URLs, storage keys, stats and daily seeds are built from, so it must
+ * never change once players have played it. Every field is optional for the
+ * four legacy ids (`classic`, `value`, `hidden`, `zoomed`), which default to
+ * what they always were; any other id must say its `kind`.
+ */
+export interface GameConfig extends GameNaming {
+  kind?: GameKind;
+  /** The URL segment, `/<universe>/game/<slug>`. Defaults to the id. */
+  slug?: string;
+  /** A lucide icon name in kebab case (`quote`, `scan-eye`); see `GameIcon`. */
+  icon?: string;
+  /**
+   * Classic: the grid's columns. Value: the fields the clue is drawn from, one
+   * per day.
+   */
+  attributes?: string[];
+  /** Value: how the clue is written; see `lib/clues.ts`. Defaults to `attribute`. */
+  clue?: string;
+  /** Image: see {@link ImageEffect}. Defaults to `blur`. */
+  effect?: ImageEffect;
+  /** Image: the character field holding the picture. Defaults to the portrait. */
   imageKey?: string;
+  /** Image: misses it takes to reveal the picture. Defaults to 6. */
   levels?: number;
+  /** Image: see {@link ImageFit}. Defaults to `cover`. */
+  fit?: ImageFit;
+}
+
+/**
+ * The levels a universe plays. Without it: Easy and Hard, each its own roster.
+ */
+export interface DifficultyConfig {
+  /**
+   * The levels on offer, `[1, 2]` by default. `[1]` makes an Easy-only
+   * universe: no level switch, no Hard anywhere.
+   */
+  levels?: Difficulty[];
+  /**
+   * Hard draws from Easy's characters as well as its own. A character keeps
+   * its own badge: an Easy one is still Easy on its card.
+   */
+  hardIncludesEasy?: boolean;
 }
 
 export interface DatasetConfig {
@@ -63,12 +118,10 @@ export interface DatasetConfig {
   imageKey: string;
   locales?: string[];
   attributes: AttributeDef[];
-  games: {
-    classic: ClassicGameConfig;
-    value: ValueGameConfig;
-    hidden: ImageGameConfig;
-    zoomed: ImageGameConfig;
-  };
+  /** The mini games, in tab order. See {@link GameConfig}. */
+  games: Record<GameId, GameConfig>;
+  /** Easy and Hard unless it says otherwise. */
+  difficulty?: DifficultyConfig;
   /**
    * Fields offered as hints after enough wrong guesses, weakest first. A game
    * skips the ones it already shows, and the answer's empty ones.
@@ -100,4 +153,8 @@ export interface Dataset {
   localizeValue: ValueLocalizer;
 }
 
-export type GameId = "classic" | "value" | "hidden" | "zoomed";
+/**
+ * A mini game's key in `config.games`: `classic`, `value`, `hidden` (the
+ * Blurred game), `zoomed`, or any id a universe gives its own games.
+ */
+export type GameId = string;

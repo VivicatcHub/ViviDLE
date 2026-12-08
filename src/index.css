@@ -382,6 +382,17 @@
   }
 }
 
+/* What a silhouette stands on: a pale spotlight tinted by the universe, in
+   both themes, so a shape drawn solid black always reads against it. */
+.picture-spotlight {
+  background-color: color-mix(in oklab, var(--primary) 12%, oklch(0.96 0.006 260));
+  background-image: radial-gradient(closest-side, oklch(1 0 0 / 0.85), transparent);
+}
+.dark .picture-spotlight {
+  background-color: color-mix(in oklab, var(--primary) 22%, oklch(0.8 0.012 265));
+  background-image: radial-gradient(closest-side, oklch(0.93 0.01 265 / 0.75), transparent);
+}
+
 /* Horizontal scrollers on mobile shouldn't show ugly bars */
 .scrollbar-thin {
   scrollbar-width: thin;

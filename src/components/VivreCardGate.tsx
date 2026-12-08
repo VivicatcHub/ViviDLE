@@ -8,8 +8,8 @@ import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { difficultyLabel, gameLabel } from "@/i18n/labels";
 import { isOver } from "@/lib/day";
-import { difficultySlug } from "@/lib/difficulty";
-import { GAMES } from "@/lib/games";
+import { difficultySlug, hasLevelChoice } from "@/lib/difficulty";
+import { gameList } from "@/lib/games";
 import { cn } from "@/lib/utils";
 
 /**
@@ -28,6 +28,7 @@ function VivreCardLocked() {
   const { config } = useDataset();
   const { board } = useVivreCardOpen(datasetId);
   const easy = difficultyLabel(t, 1);
+  const games = gameList(config);
 
   return (
     <div className="flex flex-col gap-5">
@@ -40,7 +41,9 @@ function VivreCardLocked() {
             {t("vivreCard.locked.title")}
           </h1>
           <p className="text-muted-foreground mt-0.5 max-w-prose text-sm">
-            {t("vivreCard.locked.body", { total: GAMES.length, level: easy })}
+            {hasLevelChoice(config)
+              ? t("vivreCard.locked.body", { total: games.length, level: easy })
+              : t("vivreCard.locked.bodySingle", { total: games.length })}
           </p>
         </div>
       </header>
@@ -48,7 +51,7 @@ function VivreCardLocked() {
       <Card className="py-0">
         <CardContent className="p-2">
           <ul className="flex flex-col">
-            {GAMES.map((entry) => {
+            {games.map((entry) => {
               const done = isOver(board[1][entry.id]);
               const label = gameLabel(t, entry.id, config);
               const body = (

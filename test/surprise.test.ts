@@ -17,8 +17,7 @@ for (const { id } of index.datasets) {
       const keys = surpriseCandidates(config).map((a) => a.key);
       assert.ok(keys.length > 0);
       for (const key of keys) {
-        assert.ok(!config.games.classic.attributes.includes(key), key);
-        assert.ok(!config.games.value.attributes.includes(key), key);
+        for (const game of Object.values(config.games)) assert.ok(!(game.attributes ?? []).includes(key), key);
         assert.notEqual(key, config.nameKey);
       }
     });

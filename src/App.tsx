@@ -27,6 +27,7 @@ import { UniverseBackdrop } from "@/components/UniverseArt";
 import { VictoryConfetti } from "@/components/VictoryConfetti";
 import {
   DatasetProvider,
+  useDataset,
   useDatasetContext,
   useDatasetIndex,
   useFallbackDatasetId,
@@ -42,6 +43,7 @@ import { UpdatesGate } from "@/pages/UpdatesPage";
 import { ReplayWelcomeLink, WelcomeGate } from "@/pages/WelcomeTour";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
+import { gameList } from "@/lib/games";
 import { cn } from "@/lib/utils";
 
 // Hidden and rarely opened: kept out of the players' bundle.
@@ -82,7 +84,7 @@ function DatasetRoutes() {
     return <DatasetRedirect />;
   }
 
-  const home = `/${datasetId}/game/classic`;
+  const home = <GameHome datasetId={datasetId} />;
 
   return (
     <DatasetProvider id={datasetId}>
@@ -91,7 +93,7 @@ function DatasetRoutes() {
           <UpdatesGate datasetId={datasetId}>
             <DatasetGate>
               <Routes>
-                <Route index element={<Navigate to={home} replace />} />
+                <Route index element={home} />
                 <Route path="vivre-card" element={<VivreCardPage />} />
                 <Route path="vivre-card/stats" element={<RosterStatsPage />} />
                 <Route path="stats" element={<StatsPage />} />
@@ -106,7 +108,7 @@ function DatasetRoutes() {
                     </React.Suspense>
                   }
                 />
-                <Route path="game" element={<Navigate to={home} replace />} />
+                <Route path="game" element={home} />
                 {/* Without a difficulty segment GamePage redirects to the preferred one. */}
                 <Route path="game/:mode" element={<GamePage />} />
                 <Route path="game/:mode/:difficulty" element={<GamePage />} />
@@ -309,6 +311,14 @@ function DatasetName() {
     <span className="font-display text-[13px] leading-none opacity-85">
       {dataset.config.name}
     </span>
+  );
+}
+
+/** `/<universe>` and `/<universe>/game`: the universe's first game. */
+function GameHome({ datasetId }: { datasetId: string }) {
+  const { config } = useDataset();
+  return (
+    <Navigate to={`/${datasetId}/game/${gameList(config)[0].slug}`} replace />
   );
 }
 

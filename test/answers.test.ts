@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { dailyAnswers, DISTINCT_FROM, gameRoster } from "../src/lib/answers.ts";
 import { dailyIndex } from "../src/lib/daily.ts";
 import { DIFFICULTIES } from "../src/lib/difficulty.ts";
-import { GAME_IDS } from "../src/lib/games.ts";
+import { gameIds } from "../src/lib/games.ts";
 import type { Character, DatasetConfig } from "../src/lib/types.ts";
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url), "utf8"));
@@ -31,14 +31,14 @@ for (const { id } of index.datasets) {
         for (let day = DISTINCT_FROM; day < DISTINCT_FROM + DAYS; day += 1) {
           const today = dailyAnswers(id, config, characters, level, day);
           const yesterday = dailyAnswers(id, config, characters, level, day - 1);
-          for (const game of GAME_IDS) assert.notEqual(today[game]?.id, yesterday[game]?.id, `${game} on day ${day}`);
+          for (const game of gameIds(config)) assert.notEqual(today[game]?.id, yesterday[game]?.id, `${game} on day ${day}`);
         }
       });
 
       it("only asks about characters the game can show", () => {
         for (let day = DISTINCT_FROM; day < DISTINCT_FROM + 60; day += 1) {
           const answers = dailyAnswers(id, config, characters, level, day);
-          for (const game of GAME_IDS) {
+          for (const game of gameIds(config)) {
             const roster = gameRoster(config, characters, game, level, day);
             assert.ok(roster.some((c) => c.id === answers[game]?.id), `${game} on day ${day}`);
           }
@@ -48,7 +48,7 @@ for (const { id } of index.datasets) {
       it("leaves the days before the change as they were dealt", () => {
         for (let day = DISTINCT_FROM - 30; day < DISTINCT_FROM; day += 1) {
           const answers = dailyAnswers(id, config, characters, level, day);
-          for (const game of GAME_IDS) {
+          for (const game of gameIds(config)) {
             const roster = gameRoster(config, characters, game, level, day);
             const dealt = roster[dailyIndex(`${id}:${game}:d${level}`, roster.length, day)];
             assert.equal(answers[game]?.id, dealt.id);

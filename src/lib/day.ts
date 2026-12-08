@@ -8,10 +8,14 @@
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // these modules directly — it resolves ESM specifiers verbatim.
 import { DIFFICULTIES } from "./difficulty.ts";
-import { GAME_IDS } from "./games.ts";
 import { loadProgress, type GameProgress } from "./storage.ts";
 import type { Difficulty, GameId } from "./types";
 
+/**
+ * Each level's games, keyed by game id in the universe's tab order: the board
+ * carries that order, so everything here reads it from the board. (Game ids
+ * never look like numbers, so the keys keep their order.)
+ */
 export type DayBoard = Record<Difficulty, Record<GameId, GameProgress>>;
 
 export interface GameSlot {
@@ -19,14 +23,18 @@ export interface GameSlot {
   difficulty: Difficulty;
 }
 
-export function loadDayBoard(dataset: string, day: number): DayBoard {
+/** `games`: the universe's game ids, in tab order (`gameIds(config)`). */
+export function loadDayBoard(dataset: string, games: readonly GameId[], day: number): DayBoard {
   const board = {} as DayBoard;
   for (const { level } of DIFFICULTIES) {
     board[level] = {} as Record<GameId, GameProgress>;
-    for (const game of GAME_IDS) board[level][game] = loadProgress(dataset, game, level, day);
+    for (const game of games) board[level][game] = loadProgress(dataset, game, level, day);
   }
   return board;
 }
+
+/** The board's games, in tab order. */
+const gamesOf = (board: DayBoard): GameId[] => Object.keys(board[1]);
 
 /** Over either way: won, or given up. The same rule that opens Hard. */
 export const isOver = (progress: GameProgress) => progress.status !== "playing";
@@ -36,7 +44,7 @@ export const isOver = (progress: GameProgress) => progress.status !== "playing";
  * it: the whole cast in one place would otherwise give the answers away.
  */
 export function easyCleared(board: DayBoard): boolean {
-  return GAME_IDS.every((game) => isOver(board[1][game]));
+  return gamesOf(board).every((game) => isOver(board[1][game]));
 }
 
 /** Hard opens per game once that game's Easy puzzle is over — or when Easy has nobody. */
@@ -55,8 +63,9 @@ export function nextGame(
   from: GameSlot,
   counts: Record<Difficulty, number>,
 ): GameSlot | null {
-  const start = GAME_IDS.indexOf(from.game);
-  const after = [...GAME_IDS.slice(start + 1), ...GAME_IDS.slice(0, start)];
+  const games = gamesOf(board);
+  const start = games.indexOf(from.game);
+  const after = [...games.slice(start + 1), ...games.slice(0, start)];
   const waiting = (slot: GameSlot) =>
     isOpen(board, slot, counts) && !isOver(board[slot.difficulty][slot.game]);
 
@@ -66,7 +75,7 @@ export function nextGame(
   }
   for (const { level } of DIFFICULTIES) {
     if (level === from.difficulty) continue;
-    for (const game of GAME_IDS) {
+    for (const game of games) {
       const slot = { game, difficulty: level };
       if (waiting(slot)) return slot;
     }
@@ -89,7 +98,7 @@ export function clearedLevels(
   );
   if (!levels.includes(level)) return null;
   const cleared = levels.every((candidate) =>
-    GAME_IDS.every((game) => isOver(board[candidate][game])),
+    gamesOf(board).every((game) => isOver(board[candidate][game])),
   );
   return cleared ? levels : null;
 }
@@ -125,7 +134,7 @@ export function dayShareText(board: DayBoard, levels: Difficulty[], words: DaySh
   const lines = [words.header];
   for (const level of levels) {
     if (levels.length > 1) lines.push(words.levelLabel(level));
-    for (const game of GAME_IDS) {
+    for (const game of gamesOf(board)) {
       const progress = board[level][game];
       const label = words.gameLabel(game);
       lines.push(
@@ -144,7 +153,7 @@ export function dayScore(board: DayBoard, levels: Difficulty[]): { won: number; 
   let won = 0;
   let total = 0;
   for (const level of levels)
-    for (const game of GAME_IDS) {
+    for (const game of gamesOf(board)) {
       total += 1;
       if (board[level][game].status === "won") won += 1;
     }

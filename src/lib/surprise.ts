@@ -17,14 +17,13 @@ import type { AttributeDef, Character, DatasetConfig } from "./types";
 export const SURPRISE_COLUMN = "__surprise";
 
 /**
- * Fields the Surprise can draw: neither shown by the Classic grid, nor a
- * picture, nor the name, nor the Value game's clue (a quote, a fruit), which
+ * Fields the Surprise can draw: neither shown by a Classic grid, nor a
+ * picture, nor the name, nor a value game's clue (a quote, a fruit), which
  * would hand over another game's answer.
  */
 export function surpriseCandidates(config: DatasetConfig): AttributeDef[] {
   const shown = new Set([
-    ...config.games.classic.attributes,
-    ...config.games.value.attributes,
+    ...Object.values(config.games).flatMap((game) => game.attributes ?? []),
     config.nameKey,
   ]);
   return config.attributes.filter(

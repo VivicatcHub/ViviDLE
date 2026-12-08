@@ -4,7 +4,11 @@ import { useTranslation } from "react-i18next";
 import { Clamp } from "@/components/Clamp";
 import { difficultyLabel } from "@/i18n/labels";
 import type { ValueLocalizer } from "@/lib/compare";
-import { DIFFICULTIES, difficultyCounts } from "@/lib/difficulty";
+import {
+  DIFFICULTIES,
+  difficultyCounts,
+  universeLevels,
+} from "@/lib/difficulty";
 import { rosterInsights } from "@/lib/stats";
 import type { Character, DatasetConfig } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -32,6 +36,8 @@ export function RosterInsights({
     [characters, config],
   );
   const total = characters.length;
+  const levels = universeLevels(config);
+  const shown = DIFFICULTIES.filter((entry) => levels.includes(entry.level));
 
   return (
     <div className="flex flex-col gap-4">
@@ -39,50 +45,61 @@ export function RosterInsights({
         <div className="flex items-baseline gap-2">
           <span className="text-3xl font-semibold">{total}</span>
           <span className="text-muted-foreground text-sm">
-            {t("roster.across", { count: DIFFICULTIES.length })}
+            {shown.length > 1
+              ? t("roster.across", { count: shown.length })
+              : t("roster.single")}
           </span>
         </div>
 
-        <div className="flex h-3 gap-[2px] overflow-hidden">
-          {DIFFICULTIES.map((level, index) => (
-            <span
-              key={level.slug}
-              title={t("roster.levelCount", {
-                label: difficultyLabel(t, level.level),
-                count: counts[level.level],
-              })}
-              className={cn("rounded-[4px]", LEVEL_SHADES[index])}
-              style={{
-                width: `${total > 0 ? (counts[level.level] / total) * 100 : 0}%`,
-              }}
-            />
-          ))}
-        </div>
+        {/* By each character's own rating — with `hardIncludesEasy` too, so
+            the parts add up to the whole cast. One level: nothing to split. */}
+        {shown.length > 1 && (
+          <>
+            <div className="flex h-3 gap-[2px] overflow-hidden">
+              {shown.map((level, index) => (
+                <span
+                  key={level.slug}
+                  title={t("roster.levelCount", {
+                    label: difficultyLabel(t, level.level),
+                    count: counts[level.level],
+                  })}
+                  className={cn("rounded-[4px]", LEVEL_SHADES[index])}
+                  style={{
+                    width: `${total > 0 ? (counts[level.level] / total) * 100 : 0}%`,
+                  }}
+                />
+              ))}
+            </div>
 
-        <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {DIFFICULTIES.map((level, index) => (
-            <li
-              key={level.slug}
-              className="text-muted-foreground flex items-center gap-1.5 text-xs"
-            >
-              <span
-                className={cn("size-2.5 rounded-[3px]", LEVEL_SHADES[index])}
-                aria-hidden
-              />
-              {difficultyLabel(t, level.level)}
-              <span className="text-foreground font-medium tabular-nums">
-                {counts[level.level]}
-              </span>
-              <span className="tabular-nums">
-                (
-                {total > 0
-                  ? Math.round((counts[level.level] / total) * 100)
-                  : 0}
-                %)
-              </span>
-            </li>
-          ))}
-        </ul>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {shown.map((level, index) => (
+                <li
+                  key={level.slug}
+                  className="text-muted-foreground flex items-center gap-1.5 text-xs"
+                >
+                  <span
+                    className={cn(
+                      "size-2.5 rounded-[3px]",
+                      LEVEL_SHADES[index],
+                    )}
+                    aria-hidden
+                  />
+                  {difficultyLabel(t, level.level)}
+                  <span className="text-foreground font-medium tabular-nums">
+                    {counts[level.level]}
+                  </span>
+                  <span className="tabular-nums">
+                    (
+                    {total > 0
+                      ? Math.round((counts[level.level] / total) * 100)
+                      : 0}
+                    %)
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
       </div>
 
       <ul className="grid gap-3 sm:grid-cols-2">

@@ -29,7 +29,11 @@ import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useFoundCharacters } from "@/hooks/useFoundCharacters";
 import { difficultyBlurb, difficultyLabel } from "@/i18n/labels";
 import { formatValue, hasValue, toList, UNKNOWN } from "@/lib/compare";
-import { characterDifficulty, DIFFICULTIES } from "@/lib/difficulty";
+import {
+  characterDifficulty,
+  DIFFICULTIES,
+  universeLevels,
+} from "@/lib/difficulty";
 import { feedbackUrl } from "@/lib/feedback";
 import { characterName, normalize } from "@/lib/search";
 import type { Character, Difficulty } from "@/lib/types";
@@ -60,6 +64,9 @@ function VivreCardBrowser() {
   const [filters, setFilters] = React.useState<Record<string, string>>({});
   const [level, setLevel] = React.useState<Difficulty | null>(null);
   const [filtersOpen, setFiltersOpen] = React.useState(false);
+  // A universe with one level has no level to filter on, nor to badge.
+  const levels = universeLevels(config);
+  const leveled = levels.length > 1;
 
   const selected = React.useMemo(() => {
     const id = params.get("character");
@@ -214,35 +221,40 @@ function VivreCardBrowser() {
           id="vivre-card-filters"
           className={cn("flex-col gap-3", filtersOpen ? "flex" : "hidden")}
         >
-          {/* Difficulty is not an attribute — it is which game roster a character belongs to — so it gets its own row. */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-muted-foreground w-24 shrink-0 text-xs leading-tight font-medium tracking-wide uppercase">
-              {translate("common.level")}
-            </span>
-            <div className="flex flex-wrap gap-1.5">
-              {DIFFICULTIES.map((entry) => (
-                <button
-                  key={entry.slug}
-                  type="button"
-                  onClick={() =>
-                    setLevel((current) =>
-                      current === entry.level ? null : entry.level,
-                    )
-                  }
-                  aria-pressed={level === entry.level}
-                  title={difficultyBlurb(translate, entry.level)}
-                  className={cn(
-                    "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
-                    level === entry.level
-                      ? "bg-primary text-primary-foreground border-transparent"
-                      : "bg-card hover:bg-accent",
-                  )}
-                >
-                  {difficultyLabel(translate, entry.level)}
-                </button>
-              ))}
+          {/* Difficulty is not an attribute — it is which game roster a character belongs to — so it gets its own row.
+              It filters on the character's own badge: with `hardIncludesEasy`, Hard lists the Hard-rated ones. */}
+          {leveled && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-muted-foreground w-24 shrink-0 text-xs leading-tight font-medium tracking-wide uppercase">
+                {translate("common.level")}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {DIFFICULTIES.filter((entry) =>
+                  levels.includes(entry.level),
+                ).map((entry) => (
+                  <button
+                    key={entry.slug}
+                    type="button"
+                    onClick={() =>
+                      setLevel((current) =>
+                        current === entry.level ? null : entry.level,
+                      )
+                    }
+                    aria-pressed={level === entry.level}
+                    title={difficultyBlurb(translate, entry.level)}
+                    className={cn(
+                      "rounded-full border px-2.5 py-1 text-xs font-medium transition-colors",
+                      level === entry.level
+                        ? "bg-primary text-primary-foreground border-transparent"
+                        : "bg-card hover:bg-accent",
+                    )}
+                  >
+                    {difficultyLabel(translate, entry.level)}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {filterAttributes.map((key) => (
             <div key={key} className="flex flex-wrap items-center gap-1.5">
@@ -358,15 +370,17 @@ function VivreCardBrowser() {
                     {characterName(character, config)}
                   </span>
                   {/* The dots, in the universe's colour for the Hard ones. */}
-                  <DifficultyDots
-                    level={characterDifficulty(character)}
-                    className={cn(
-                      "ml-auto shrink-0",
-                      characterDifficulty(character) === 1
-                        ? "text-muted-foreground"
-                        : "text-primary",
-                    )}
-                  />
+                  {leveled && (
+                    <DifficultyDots
+                      level={characterDifficulty(character)}
+                      className={cn(
+                        "ml-auto shrink-0",
+                        characterDifficulty(character) === 1
+                          ? "text-muted-foreground"
+                          : "text-primary",
+                      )}
+                    />
+                  )}
                 </span>
                 {/* Line two: who they belong with, and nothing else. */}
                 <span className="text-muted-foreground truncate text-xs">
@@ -435,18 +449,23 @@ function VivreCardBrowser() {
               </DialogHeader>
 
               <dl className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <div className="bg-muted/40 rounded-lg border p-2.5">
-                  <dt className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
-                    {translate("common.level")}
-                  </dt>
-                  <dd className="mt-1 flex items-center gap-2 text-sm font-medium">
-                    {difficultyLabel(translate, characterDifficulty(selected))}
-                    <DifficultyDots
-                      level={characterDifficulty(selected)}
-                      className="text-muted-foreground"
-                    />
-                  </dd>
-                </div>
+                {leveled && (
+                  <div className="bg-muted/40 rounded-lg border p-2.5">
+                    <dt className="text-muted-foreground text-[11px] font-medium tracking-wide uppercase">
+                      {translate("common.level")}
+                    </dt>
+                    <dd className="mt-1 flex items-center gap-2 text-sm font-medium">
+                      {difficultyLabel(
+                        translate,
+                        characterDifficulty(selected),
+                      )}
+                      <DifficultyDots
+                        level={characterDifficulty(selected)}
+                        className="text-muted-foreground"
+                      />
+                    </dd>
+                  </div>
+                )}
                 {config.attributes
                   .filter((attribute) => attribute.type !== "image")
                   .filter((attribute) => attribute.key !== "name")

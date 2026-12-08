@@ -12,6 +12,17 @@ export const fr: Catalogue = {
     finished: "Terminées",
   },
 
+  numbers: {
+    one: "un",
+    two: "deux",
+    three: "trois",
+    four: "quatre",
+    five: "cinq",
+    six: "six",
+    seven: "sept",
+    eight: "huit",
+  },
+
   language: {
     label: "Langue",
     en: "English",
@@ -90,6 +101,18 @@ export const fr: Catalogue = {
       description: "Chaque erreur dézoome.",
       shareLabel: "Zoom",
     },
+    silhouette: {
+      label: "Silhouette",
+      title: "Silhouette DLE",
+      description: "Chaque erreur éclaircit l'ombre.",
+      shareLabel: "Silhouette",
+    },
+    picture: {
+      label: "Image",
+      title: "Image DLE",
+      description: "À qui appartient cette image ?",
+      shareLabel: "Image",
+    },
   },
 
   ladder: {
@@ -115,6 +138,7 @@ export const fr: Catalogue = {
     noImage: "Aucune image pour ce personnage",
     showOriginalBlur: "Revoir le flou d'origine",
     showOriginalZoom: "Revoir le zoom d'origine",
+    showOriginalSilhouette: "Revoir l'ombre d'origine",
     showCurrent: "Revenir à l'image actuelle",
     revealed: "Entièrement révélé",
     reveal: "Révélation {{step}}/{{levels}}",
@@ -127,12 +151,15 @@ export const fr: Catalogue = {
     aria: "Bienvenue sur ViviDLE",
     kicker: "Bienvenue sur",
     intro:
-      "Chaque jour, devinez des personnages de {{universe}} dans quatre mini-jeux. Les mêmes énigmes pour tout le monde, renouvelées à minuit.",
-    pillGames: "4 mini-jeux par jour",
+      "Chaque jour, devinez des personnages de {{universe}} dans {{games}} mini-jeux. Les mêmes énigmes pour tout le monde, renouvelées à minuit.",
+    pillGames_one: "{{count}} mini-jeu par jour",
+    pillGames_other: "{{count}} mini-jeux par jour",
     pillLevels: "Facile, puis Difficile",
     pillDaily: "Nouveau à minuit",
     levels:
-      "Chaque jeu a deux niveaux : terminez le Facile pour débloquer le Difficile. Finir les quatre énigmes Faciles ouvre la Vivre Card, la fiche de tous les personnages.",
+      "Chaque jeu a deux niveaux : terminez le Facile pour débloquer le Difficile. Finir les {{games}} énigmes Faciles ouvre la Vivre Card, la fiche de tous les personnages.",
+    levelsSingle:
+      "Finir les {{games}} énigmes du jour ouvre la Vivre Card, la fiche de tous les personnages.",
     step: "Étape {{current}} sur {{total}}",
     goTo: "Aller à l'étape {{step}}",
     classic:
@@ -141,6 +168,8 @@ export const fr: Catalogue = {
       "Un indice, un personnage : trouvez à qui il appartient. Des indices se débloquent après quelques erreurs, dans tous les jeux.",
     hidden: "L'image commence floue. Chaque erreur la rend un peu plus nette.",
     zoomed: "L'image commence très zoomée. Chaque erreur fait reculer la caméra.",
+    silhouette: "L'image commence en ombre noire. Chaque erreur laisse passer un peu plus de lumière.",
+    picture: "Toute l'image, dès le départ : elle est assez difficile comme ça. Des indices arrivent après quelques erreurs.",
     mystery: "Personnage mystère",
     settingsTitle: "Avant de jouer",
     languageTitle: "Votre langue",
@@ -191,11 +220,14 @@ export const fr: Catalogue = {
     solved_other: "Résolu en {{count}} essais.",
     played: "Parties · {{level}}",
     streak: "Série · {{level}}",
+    playedSingle: "Parties",
+    streakSingle: "Série",
     share: "Partager le résultat",
     copied: "Copié !",
     vivreCard: "Voir la Vivre Card",
     shareHeader:
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
+    shareHeaderSingle: "ViviDLE · {{universe}} — {{game}} #{{day}} {{score}}",
   },
 
   day: {
@@ -204,6 +236,7 @@ export const fr: Catalogue = {
     share: "Partager mes {{total}} jeux",
     gaveUp: "abandon",
     shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+    shareHeaderSingle: "ViviDLE · {{universe}} #{{day}} — {{won}}/{{total}}",
   },
 
   vivreCard: {
@@ -223,6 +256,8 @@ export const fr: Catalogue = {
     locked: {
       title: "La Vivre Card est verrouillée",
       body: "Terminez les {{total}} jeux {{level}} du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
+      bodySingle:
+        "Terminez les {{total}} jeux du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
       play: "Jouer",
       done: "Terminé",
     },
@@ -313,6 +348,7 @@ export const fr: Catalogue = {
 
   roster: {
     across: "personnages répartis sur {{count}} niveaux",
+    single: "personnages",
     distinct: "{{count}} valeurs distinctes",
     filled: "{{percent}} % renseigné",
     min: "min",

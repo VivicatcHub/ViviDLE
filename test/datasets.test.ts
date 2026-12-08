@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
-import { charactersAt, DIFFICULTIES } from "../src/lib/difficulty.ts";
+import { charactersAt, universeLevels } from "../src/lib/difficulty.ts";
+import { gameConfigErrors } from "../src/lib/games.ts";
 import { normalize } from "../src/lib/search.ts";
 import { parseHex } from "../src/lib/theme.ts";
-import type { Character, DatasetConfig } from "../src/lib/types.ts";
+import type { Character, DatasetConfig, Difficulty } from "../src/lib/types.ts";
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url), "utf8"));
 
@@ -48,9 +49,15 @@ for (const { id } of index.datasets) {
       assert.equal(new Set(names).size, names.length);
     });
 
+    it("describes its games the way the engine reads them", () => {
+      assert.deepEqual(gameConfigErrors(config), []);
+    });
+
     it("rates every character, and leaves no level empty", () => {
-      for (const c of characters) assert.ok(c.difficulty === 1 || c.difficulty === 2, `${c.id}: ${c.difficulty}`);
-      for (const { level } of DIFFICULTIES) assert.ok(charactersAt(characters, level).length > 0, `level ${level}`);
+      // Easy and Hard unless the universe declares otherwise (`difficulty.levels`).
+      const levels = universeLevels(config);
+      for (const c of characters) assert.ok(levels.includes(c.difficulty as Difficulty), `${c.id}: ${c.difficulty}`);
+      for (const level of levels) assert.ok(charactersAt(characters, level).length > 0, `level ${level}`);
     });
 
     it("gives every character a portrait", () => {
@@ -59,8 +66,8 @@ for (const { id } of index.datasets) {
 
     it("only references attributes it defines", () => {
       const used = [
-        ...config.games.classic.attributes,
-        ...config.games.value.attributes,
+        ...Object.values(config.games).flatMap((game) => game.attributes ?? []),
+        ...Object.values(config.games).flatMap((game) => (game.imageKey ? [game.imageKey] : [])),
         ...(config.hints ?? []),
         ...Object.values(config.games).flatMap((game) => game.hints ?? []),
         ...(config.vivreCard?.highlight ?? []),

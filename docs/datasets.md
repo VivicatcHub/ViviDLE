@@ -33,9 +33,9 @@ The `id` is the first segment of every URL for that universe. With more than one
 appears in the header; `default` decides where a universe-less URL lands for a first-time visitor.
 
 > [!TIP]
-> `npm test` validates every universe listed here: unique ids and names, a difficulty on every
-> character, no empty level, ordinal values inside their `order`, and translations that actually
-> translate.
+> `npm test` validates every universe listed here: unique ids and names, games the engine can
+> read, a difficulty on every character, no empty level, ordinal values inside their `order`, and
+> translations that actually translate.
 
 ## `config.json`
 
@@ -78,6 +78,7 @@ appears in the header; `default` decides where a universe-less URL lands for a f
     "hidden": { "levels": 6 }, // the Blurred game; "imageKey" can point it at another image field
     "zoomed": { "levels": 6 },
   },
+  "difficulty": { "levels": [1, 2] }, // optional: see Difficulty levels below
   "portraits": {
     "symbolKey": "village", // field the placeholder generator draws a symbol for
     "emblem": "headband", // "headband" (default) or "flag"
@@ -92,16 +93,91 @@ appears in the header; `default` decides where a universe-less URL lands for a f
 
 Attribute types decide how a guess is scored:
 
-| Type      | 🟩 Green                                 | 🟨 Yellow                              | 🟥 Red                                      |
-| --------- | ---------------------------------------- | -------------------------------------- | ------------------------------------------- |
-| `text`    | exact match                              | —                                      | anything else                               |
-| `list`    | same set                                 | overlapping, a value missing or extra  | no value in common                          |
-| `symbols` | same as `list`, drawn as icons           |                                        |                                             |
-| `number`  | equal                                    | —                                      | wrong, **with an arrow** towards the answer |
-| `ordinal` | same entry in `order`                    | —                                      | wrong, **with an arrow** towards the answer |
-| `image`   | never coloured, just shows the portrait  |                                        |                                             |
+| Type      | 🟩 Green                                | 🟨 Yellow                             | 🟥 Red                                      |
+| --------- | --------------------------------------- | ------------------------------------- | ------------------------------------------- |
+| `text`    | exact match                             | —                                     | anything else                               |
+| `list`    | same set                                | overlapping, a value missing or extra | no value in common                          |
+| `symbols` | same as `list`, drawn as icons          |                                       |                                             |
+| `number`  | equal                                   | —                                     | wrong, **with an arrow** towards the answer |
+| `ordinal` | same entry in `order`                   | —                                     | wrong, **with an arrow** towards the answer |
+| `image`   | never coloured, just shows the portrait |                                       |                                             |
 
 `value` picks one of its `attributes` per day, so the clue rotates too.
+
+### Mini games
+
+`games` lists the universe's mini games **in tab order**. The key is the game's id: the storage keys, the
+stats and the daily seeds are built from it, so a game keeps it for good once anyone has
+played it. Any number of games works (all universes have four), several of one kind included.
+
+| Field                           | For     | Meaning                                                                                        |
+| ------------------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| `kind`                          | all     | `classic` (the grid), `value` (one clue, name its owner) or `image` (a hidden picture)         |
+| `slug`                          | all     | the URL segment, `/<universe>/game/<slug>`; defaults to the id                                 |
+| `icon`                          | all     | a lucide icon in kebab case (`quote`, `swords`, `paw-print`…), from the list in `GameIcon.tsx` |
+| `label`, `description`, `hints` | all     | as above                                                                                       |
+| `tour`                          | all     | the welcome tour's sentence under the game's demo; defaults to the app's own for its kind      |
+| `attributes`                    | classic | the grid's columns                                                                             |
+| `attributes`                    | value   | the fields the clue is drawn from, one per day (each value game on its own seed)               |
+| `clue`                          | value   | how the clue is written: `attribute` (default) or `quote`; see `src/lib/clues.ts`              |
+| `effect`                        | image   | `blur` (default), `zoom`, `silhouette` or `none`                                               |
+| `imageKey`                      | image   | the character field holding the picture; defaults to the portrait                              |
+| `levels`                        | image   | misses it takes to reveal the picture; 6 by default                                            |
+| `fit`                           | image   | `cover` (default: cropped, kept to the top) or `contain` (whole, centred, with a margin)       |
+
+The four ids every universe started with need none of it: `classic` and `value` are their own
+kinds, `hidden` is a `blur` picture at the slug `blurred` and `zoomed` a `zoom` one. Any other id
+must say its `kind`. The picture effects:
+
+| Effect       | At the start                        | Each miss                                  | Fits                                                |
+| ------------ | ----------------------------------- | ------------------------------------------ | --------------------------------------------------- |
+| `blur`       | blurred                             | a little sharper                           | portraits                                           |
+| `zoom`       | zoomed right in on one of 6 anchors | pulls the camera back                      | portraits                                           |
+| `silhouette` | drawn solid black                   | a step lighter, the picture itself at last | artwork on a transparent background, with `contain` |
+| `none`       | the picture as it is                | nothing: only the hints change             | a picture hard enough by itself                     |
+
+A silhouette stands on a pale spotlight in both themes, so the black shape always reads. Two value
+games, three picture games (a silhouette among them) and an Easy-only universe look like this:
+
+```jsonc
+"games": {
+  "classic": { "label": "Pokémon", "attributes": ["image", "name", "type", "generation"] },
+  "value": { "label": "Quote", "attributes": ["quote"] },
+  "technique": {
+    "kind": "value",
+    "label": "Technique",
+    "description": "Who uses it?",
+    "icon": "swords",
+    "attributes": ["breathingForm", "bloodDemonArt"],
+    "clue": "quote",
+  },
+  "silhouette": {
+    "kind": "image",
+    "effect": "silhouette",
+    "fit": "contain",
+    "imageKey": "artwork",
+    "icon": "contrast",
+  },
+  "constellation": { "kind": "image", "effect": "none", "imageKey": "constellation", "fit": "contain", "icon": "star" },
+  "zoomed": { "levels": 6 },
+},
+"difficulty": { "levels": [1] },
+```
+
+`npm test` runs `gameConfigErrors()` on every universe: a missing `kind`, an unknown effect, two
+games on one slug fail it.
+
+### Difficulty levels
+
+`difficulty` is optional. Without it a universe plays Easy and Hard, each from the characters
+rated at that level.
+
+- `"levels": [1]`: an **Easy-only** universe. No level switch, no Hard URL (it redirects to Easy),
+  no level chips on the stats or the Vivre Card, no difficulty dots, and the tour and the share
+  lines say nothing of levels. Every character must then be rated 1.
+- `"hardIncludesEasy": true`: Hard draws from Easy's characters as well as its own. Easy is
+  unchanged, a character keeps its own badge (an Easy one stays Easy on the Vivre Card, whose
+  level filter goes by badge), and Hard never asks about one of the same day's Easy answers.
 
 ## `characters.json`
 
@@ -134,7 +210,9 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
 ```jsonc
 {
   "attributes": { "village": "Village", "debutArc": "Arc d'apparition" }, // column labels
-  "games": { "value": { "label": "Citation", "description": "Qui a dit ça ?" } }, // game names
+  "games": {
+    "value": { "label": "Citation", "description": "Qui a dit ça ?" },
+  }, // game names
   "values": { "Male": "Homme", "Land of Waves": "Le Pays des Vagues" }, // and their contents
 }
 ```
@@ -148,14 +226,16 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
 - Character **names** are never translated: they are what the search box indexes. French names
   (Itachi Uchiwa, Baggy, Kobby…) are added as `aliases` instead.
 
-`games` is hand-written: the data scripts that regenerate `fr.json` carry it over untouched.
+`games` is hand-written, keyed by game id like the config (`label`, `description`, `tour`): the
+data scripts that regenerate `fr.json` carry it over untouched.
 
 | Game    | Naruto   | One Piece | Tower of God |
 | ------- | -------- | --------- | ------------ |
 | Value   | Citation | Fruit     | Citation     |
 | Blurred | Jutsu    | _Flou_    | _Flou_       |
 
-The other games keep the app's generic names (_Personnage_, _Zoom_).
+The other games keep the app's generic names, by kind and effect (_Personnage_, _Valeur_, _Flou_,
+_Zoom_, _Silhouette_, _Image_).
 
 A universe opts in with `"locales": ["fr"]`. A missing or broken file costs the translation, not the
 game: the universe falls back to its canonical text.
@@ -221,16 +301,16 @@ the best-known characters are Easy, the rest Hard.
 
 ### Naruto: [Narutopedia](https://naruto.fandom.com)
 
-| Field                              | Source                                                                                                      |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| gender, status, species, age, rank | infobox; age and rank are the Part II values (Part I when there is no Part II)                              |
-| affiliations                       | infobox, kept to villages, Akatsuki, Root and the three summoning lands; anime-only entries dropped         |
-| nature types, kekkei genkai        | infobox `nature type`, `Kekkei Genkai` / `Tota` / `Mora`                                                    |
-| classifications                    | infobox (Sensor Type, Jinchūriki, Sage, S-rank, Sannin…)                                                    |
-| jutsu types                        | every jutsu the wiki lists for the character, cooperation jutsu excluded: Ninjutsu from 3, others from 2    |
-| debut, debut arc                   | manga debut chapter → the arc the wiki gives that chapter; the 19 manga arcs, fillers excluded              |
-| signature jutsu                    | the picture of one of the character's manga jutsu                                                           |
-| quote                              | an English quote and its French counterpart, paired by chapter/page reference                               |
+| Field                              | Source                                                                                                   |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| gender, status, species, age, rank | infobox; age and rank are the Part II values (Part I when there is no Part II)                           |
+| affiliations                       | infobox, kept to villages, Akatsuki, Root and the three summoning lands; anime-only entries dropped      |
+| nature types, kekkei genkai        | infobox `nature type`, `Kekkei Genkai` / `Tota` / `Mora`                                                 |
+| classifications                    | infobox (Sensor Type, Jinchūriki, Sage, S-rank, Sannin…)                                                 |
+| jutsu types                        | every jutsu the wiki lists for the character, cooperation jutsu excluded: Ninjutsu from 3, others from 2 |
+| debut, debut arc                   | manga debut chapter → the arc the wiki gives that chapter; the 19 manga arcs, fillers excluded           |
+| signature jutsu                    | the picture of one of the character's manga jutsu                                                        |
+| quote                              | an English quote and its French counterpart, paired by chapter/page reference                            |
 
 > [!NOTE]
 > The data stops at chapter 699: nothing from the epilogue or _Boruto_. A character sealed in the

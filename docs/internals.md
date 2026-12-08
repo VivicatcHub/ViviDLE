@@ -3,6 +3,23 @@
 How the app decides today's puzzle, gates the difficulty levels and handles languages. For the data
 format, see [datasets](datasets.md).
 
+## Mini games
+
+`src/lib/games.ts` reads a universe's `games` into a list of `GameDef` (id, slug, kind, effect,
+fit, levels, icon), in tab order: `gameList(config)`. Nothing else knows the ids; every screen
+walks that list. The game page renders `ClassicGame`, `ValueGame` or `ImageGame` by `kind`, keyed
+by id, so two games of one kind never share state.
+
+- A value game's clue goes through `writeClue()` in `src/lib/clues.ts`: the game, the tour's demo
+  and the backstage page all write it there. A new way of writing one (a name in the other
+  language, say) is one entry in `CLUE_STYLES`, picked with the game's `clue`; its `accepts()` says
+  which other characters the clue cannot tell from the answer.
+- A picture is drawn by `PictureStage` and `PictureLayer` (`src/components/Picture.tsx`) with
+  `pictureStyle()` from `src/lib/picture.ts`, the same in the game, the tour and the backstage.
+- A game without a universe name falls back on the app's words for its kind and effect
+  (`games.<words>` in the catalogues: `classic`, `value`, `hidden`, `zoomed`, `silhouette`,
+  `picture`).
+
 ## Routes and storage
 
 Every screen sits under its universe, `/<dataset>/…`, so a link carries its dataset with it and the
@@ -16,12 +33,12 @@ header switcher is a plain navigation to the same screen one segment over.
 - `/<dataset>/welcome` replays the welcome tour; `/welcome` sends it to the preferred universe.
 - `/<dataset>/updates` (linked from nowhere) shows the latest update's notes again; see
   [What's new](#whats-new).
-- `/<dataset>/backstage` (linked from nowhere, never locked, no tour over it) shows one character at a time: every field, including those outside the config, the Value clue, the picture at each blur and zoom step (with the zoom anchors), the hints each game gives, the Surprise field of the day, its turns as an answer from 30 days back to 365 ahead, and the raw JSON. `?character=<id>` picks one; ← and → browse. It is loaded only when opened.
+- `/<dataset>/backstage` (linked from nowhere, never locked, no tour over it) shows one character at a time: every field, including those outside the config, the clues of each value game, the picture of each picture game at every step (with the zoom anchors), the hints each game gives, the Surprise field of the day, its turns as an answer from 30 days back to 365 ahead (at every level whose pool holds it), and the raw JSON. `?character=<id>` picks one; ← and → browse. It is loaded only when opened.
 
 ## Welcome tour
 
 The first visit to each universe opens a full-screen tour over the page that was asked for: the
-logo and the goal, one step per mini game with a small looping demo, then the language switch and
+logo and the goal, one step per mini game of the universe, in tab order, with a small looping demo, then the language switch and
 the feedback button. **Play** closes it and leaves the visitor on that page; on `/<dataset>/welcome`
 it goes to the universe's game. A link in the footer replays it.
 
@@ -101,10 +118,16 @@ Both are covered by `test/daily.test.ts`. Each game _and each difficulty_ seeds 
 ### One character per game per day
 
 Since 6 Dec 2026 (`DISTINCT_FROM` in `src/lib/answers.ts`), the games of a day never share an
-answer. They are resolved together in tab order (Character, Value, Blurred, Zoomed): the first keeps
-its deal, and a later game that lands on a character already taken today steps to the next entry of
-_its own_ deal, skipping its answer from the day before as well. Levels need nothing of the kind: a
-character belongs to one difficulty only, so Easy and Hard never meet.
+answer. They are resolved together in tab order (the order of `games` in the config: Character,
+Value, Blurred, Zoomed in the bundled universes): the first keeps its deal, and a later game that
+lands on a character already taken today steps to the next entry of _its own_ deal, skipping its
+answer from the day before as well. Levels usually need nothing of the kind: a character belongs to
+one difficulty only, so Easy and Hard never meet. With `hardIncludesEasy` they do, so Hard is
+resolved after Easy with the day's Easy answers already taken.
+
+Every game seeds its deal with its own id (`<universe>:<game>:d<level>`), and a value game draws
+its field of the day on `<universe>:<game>-attribute`, so a second value game never mirrors the
+first and the original four keep the seeds they always had.
 
 The price is a small dent in "the whole roster before a repeat": a displaced game takes a character
 due later in its cycle, who then comes up twice in that cycle. Days before the cutoff keep their
@@ -166,7 +189,7 @@ bounds shows "…". `timeline()` in the same file.
 ## Vivre Card
 
 The whole cast in one place would give the day's answers away, so the Vivre Card, and the cast stats
-at `/<universe>/vivre-card/stats`, open once **today's four Easy puzzles are over**, won or given up.
+at `/<universe>/vivre-card/stats`, open once **all of today's Easy puzzles are over**, won or given up.
 They lock again at midnight. Until then the page lists the games left to play, and the nav tab wears
 a lock. The Stats tab only holds the player's own numbers.
 
@@ -186,10 +209,10 @@ without its full version a tap away: a Vivre Card tile opens the card, a game ta
 
 Every character carries a `difficulty`, and each level is played as its own game:
 
-| Level | In the UI | Who is in it                                    | Naruto | One Piece | Tower of God |
-| ----- | --------- | ----------------------------------------------- | ------ | --------- | ------------ |
-| 1     | Easy      | The names every fan knows by heart              | 85     | 75        | 57           |
-| 2     | Hard      | Deep cuts: not every fan remembers the name     | 85     | 92        | 123          |
+| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God |
+| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ |
+| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           |
+| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          |
 
 A difficulty is a **roster**, not a scoring rule: it decides which characters the answer is drawn
 from _and_ which ones the search box accepts. Each level keeps its own progress, distribution and
@@ -198,9 +221,15 @@ streak, so losing on Hard leaves your Easy streak alone.
 Characters without a `difficulty` count as Easy, so an older universe stays playable; its Hard tab
 simply says there is no puzzle there.
 
+A universe can change both (`difficulty` in its config, see
+[datasets](datasets.md#difficulty-levels)): `levels: [1]` plays Easy alone, with no switch and no
+Hard anywhere, and `hardIncludesEasy` lets Hard draw from Easy's characters too. The rules are
+`universeLevels()` and `levelRoster()` in `src/lib/difficulty.ts`; the ladder's counts are the
+level's pool (`levelCounts()`), the Vivre Card's badges and cast stats each character's own rating.
+
 ### The ladder
 
-The Easy / Hard switch only appears once **all four** of today's Easy puzzles are over (the same
+The Easy / Hard switch only appears once **all** of today's Easy puzzles are over (the same
 rule as the Vivre Card). Before that the chain of puzzles after each one is the way forward.
 
 Hard opens once today's Easy puzzle is **over**, per mini game and only for that day: tomorrow you
@@ -239,15 +268,16 @@ npm test
 Runs on Node's built-in test runner, with no extra dependency (Node strips the TypeScript types
 itself):
 
-| File                     | Covers                                                                       |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| `test/daily.test.ts`     | No repeat of yesterday, full roster before a repeat, date helpers            |
-| `test/answers.test.ts`   | No two games of a day share a character, on every bundled universe           |
-| `test/day.test.ts`       | Next game to offer, when a level is cleared, the day's share message         |
-| `test/surprise.test.ts`  | Surprise fields stay hidden from the grid, and keep to their row             |
-| `test/compare.test.ts`   | Green / yellow / red and arrows for every attribute type, accent-free search |
-| `test/i18n.test.ts`      | Same keys, placeholders and plural forms in English and French               |
-| `test/datasets.test.ts`  | Every bundled universe: ids, difficulties, ordinals, translations, colours   |
-| `test/welcome.test.ts`   | Tour shown once per universe, its URL, demo characters never today's answers |
-| `test/explain.test.ts`   | Cell pop-up wording for every colour and arrow, the arc timeline             |
-| `test/updates.test.ts`   | Who sees the update notes and when, the character diff, the shipped notes    |
+| File                    | Covers                                                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `test/daily.test.ts`    | No repeat of yesterday, full roster before a repeat, date helpers                                                                      |
+| `test/answers.test.ts`  | No two games of a day share a character, on every bundled universe                                                                     |
+| `test/day.test.ts`      | Next game to offer, when a level is cleared, the day's share message                                                                   |
+| `test/surprise.test.ts` | Surprise fields stay hidden from the grid, and keep to their row                                                                       |
+| `test/compare.test.ts`  | Green / yellow / red and arrows for every attribute type, accent-free search                                                           |
+| `test/i18n.test.ts`     | Same keys, placeholders and plural forms in English and French                                                                         |
+| `test/datasets.test.ts` | Every bundled universe: ids, games, difficulties, ordinals, translations, colours                                                      |
+| `test/welcome.test.ts`  | Tour shown once per universe, its URL, demo characters never today's answers                                                           |
+| `test/explain.test.ts`  | Cell pop-up wording for every colour and arrow, the arc timeline                                                                       |
+| `test/updates.test.ts`  | Who sees the update notes and when, the character diff, the shipped notes                                                              |
+| `test/games.test.ts`    | Game config defaults and errors, two games of a kind, picture effects, Easy-only and `hardIncludesEasy` (on `test/fixtures/engine.ts`) |

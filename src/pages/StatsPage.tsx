@@ -18,8 +18,12 @@ import { usePuzzleDay } from "@/hooks/useDailyGame";
 import { useStatsCells } from "@/hooks/useStatsCells";
 import { difficultyLabel, gameLabel } from "@/i18n/labels";
 import { formatDayNumber } from "@/lib/daily";
-import { DIFFICULTIES, difficultyFromSlug } from "@/lib/difficulty";
-import { GAMES, gameFromSlug } from "@/lib/games";
+import {
+  DIFFICULTIES,
+  difficultyFromSlug,
+  universeLevels,
+} from "@/lib/difficulty";
+import { gameFromSlug, gameList } from "@/lib/games";
 import {
   activityByDay,
   historySpan,
@@ -38,13 +42,19 @@ export function StatsPage() {
   const cells = useStatsCells(datasetId);
   const [params, setParams] = useSearchParams();
 
-  const game = gameFromSlug(params.get("mode") ?? undefined)?.id ?? null;
-  const level = difficultyFromSlug(params.get("level") ?? undefined);
+  const games = gameList(dataset.config);
+  const levels = universeLevels(dataset.config);
+  const single = levels.length === 1;
+  const game =
+    gameFromSlug(dataset.config, params.get("mode") ?? undefined)?.id ?? null;
+  const asked = difficultyFromSlug(params.get("level") ?? undefined);
+  // A level the universe doesn't play (Hard, in an Easy-only one) scopes nothing.
+  const level = asked && levels.includes(asked) && !single ? asked : null;
 
   const setScope = (nextGame: GameId | null, nextLevel: Difficulty | null) => {
     const next = new URLSearchParams(params);
     const gameSlug =
-      nextGame && GAMES.find((entry) => entry.id === nextGame)?.slug;
+      nextGame && games.find((entry) => entry.id === nextGame)?.slug;
     const levelSlug =
       nextLevel &&
       DIFFICULTIES.find((entry) => entry.level === nextLevel)?.slug;
@@ -113,7 +123,7 @@ export function StatsPage() {
             <Chip active={!game} onClick={() => setScope(null, level)}>
               {translate("common.all")}
             </Chip>
-            {GAMES.map((entry) => (
+            {games.map((entry) => (
               <Chip
                 key={entry.id}
                 active={game === entry.id}
@@ -123,20 +133,25 @@ export function StatsPage() {
               </Chip>
             ))}
           </ChipRow>
-          <ChipRow label={translate("common.level")}>
-            <Chip active={!level} onClick={() => setScope(game, null)}>
-              {translate("common.all")}
-            </Chip>
-            {DIFFICULTIES.map((entry) => (
-              <Chip
-                key={entry.slug}
-                active={level === entry.level}
-                onClick={() => setScope(game, entry.level)}
-              >
-                {difficultyLabel(translate, entry.level)}
+          {/* One level: nothing to slice by. */}
+          {!single && (
+            <ChipRow label={translate("common.level")}>
+              <Chip active={!level} onClick={() => setScope(game, null)}>
+                {translate("common.all")}
               </Chip>
-            ))}
-          </ChipRow>
+              {DIFFICULTIES.filter((entry) => levels.includes(entry.level)).map(
+                (entry) => (
+                  <Chip
+                    key={entry.slug}
+                    active={level === entry.level}
+                    onClick={() => setScope(game, entry.level)}
+                  >
+                    {difficultyLabel(translate, entry.level)}
+                  </Chip>
+                ),
+              )}
+            </ChipRow>
+          )}
         </div>
 
         <Headline totals={totals} scopeLabel={scopeLabel} />
@@ -338,14 +353,21 @@ function Matrix({
   const { config } = useDataset();
   const find = (id: GameId, difficulty: Difficulty) =>
     cells.find((cell) => cell.game === id && cell.difficulty === difficulty);
+  const levels = universeLevels(config);
+  const columns = DIFFICULTIES.filter((entry) => levels.includes(entry.level));
 
   return (
     <div className="scrollbar-thin -mx-1 overflow-x-auto px-1">
-      <table className="w-full min-w-[26rem] border-separate border-spacing-1 text-sm">
+      <table
+        className={cn(
+          "w-full border-separate border-spacing-1 text-sm",
+          columns.length > 1 && "min-w-[26rem]",
+        )}
+      >
         <thead>
           <tr>
             <th className="w-24" />
-            {DIFFICULTIES.map((entry) => (
+            {columns.map((entry) => (
               <th key={entry.slug} scope="col" className="p-0">
                 <button
                   type="button"
@@ -366,7 +388,7 @@ function Matrix({
           </tr>
         </thead>
         <tbody>
-          {GAMES.map((entry) => (
+          {gameList(config).map((entry) => (
             <tr key={entry.id}>
               <th scope="row" className="p-0">
                 <button
@@ -384,7 +406,7 @@ function Matrix({
                   {gameLabel(translate, entry.id, config)}
                 </button>
               </th>
-              {DIFFICULTIES.map((difficulty) => {
+              {columns.map((difficulty) => {
                 const cell = find(entry.id, difficulty.level);
                 const totals = totalsFor(cell ? [cell] : [], today);
                 const selected =

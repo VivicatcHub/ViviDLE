@@ -7,18 +7,16 @@ import {
   Check,
   ChevronDown,
   ChevronUp,
-  Eye,
-  Grid3x3,
   Languages,
   MessageSquarePlus,
   Play,
-  Quote,
   Sparkles,
   X,
-  ZoomIn,
 } from "lucide-react";
 
 import { BrandLogo } from "@/components/BrandLogo";
+import { GameIcon } from "@/components/GameIcon";
+import { PictureLayer, PictureStage } from "@/components/Picture";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { SymbolList } from "@/components/SymbolList";
 import { LanguageToggle } from "@/components/LanguageToggle";
@@ -26,12 +24,19 @@ import { Button } from "@/components/ui/button";
 import { useDatasetContext } from "@/data/DatasetProvider";
 import { markCurrentUpdateSeen } from "@/data/updateNotes";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
-import { gameDescription, gameTitle } from "@/i18n/labels";
+import {
+  countWord,
+  gameDescription,
+  gameTitle,
+  gameTour,
+} from "@/i18n/labels";
 import { dailyAnswers, gameImageKey } from "@/lib/answers";
-import { compareCharacter, formatValue, UNKNOWN } from "@/lib/compare";
-import { DIFFICULTIES } from "@/lib/difficulty";
+import { compareCharacter, UNKNOWN } from "@/lib/compare";
+import { hasLevelChoice, universeLevels } from "@/lib/difficulty";
+import { gameList, type GameDef } from "@/lib/games";
+import { writeClue } from "@/lib/clues";
 import { characterName } from "@/lib/search";
-import type { Character, Dataset, GameId } from "@/lib/types";
+import type { Character, Dataset } from "@/lib/types";
 import { assetUrl, cn } from "@/lib/utils";
 import {
   hasSeenWelcome,
@@ -42,14 +47,6 @@ import {
   type DemoCast,
 } from "@/lib/welcome";
 
-const GAME_STEPS: readonly GameId[] = ["classic", "value", "hidden", "zoomed"];
-const GAME_ICONS: Record<GameId, React.ElementType> = {
-  classic: Grid3x3,
-  value: Quote,
-  hidden: Eye,
-  zoomed: ZoomIn,
-};
-const STEP_COUNT = GAME_STEPS.length + 2;
 
 const reducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
@@ -128,6 +125,9 @@ function WelcomeTour({
 }) {
   const { t } = useTranslation();
   const [step, setStep] = React.useState(0);
+  // The intro, one step per game of the universe, in tab order, then settings.
+  const games = gameList(dataset.config);
+  const STEP_COUNT = games.length + 2;
   const last = step === STEP_COUNT - 1;
   const panel = React.useRef<HTMLDivElement>(null);
   const titleId = React.useId();
@@ -136,7 +136,7 @@ function WelcomeTour({
   const cast = React.useMemo(() => {
     // Never demo with one of today's answers, at any level.
     const today = new Set<number>();
-    for (const { level } of DIFFICULTIES) {
+    for (const level of universeLevels(dataset.config)) {
       const answers = dailyAnswers(
         datasetId,
         dataset.config,
@@ -151,7 +151,7 @@ function WelcomeTour({
 
   const go = React.useCallback(
     (next: number) => setStep(Math.max(0, Math.min(STEP_COUNT - 1, next))),
-    [],
+    [STEP_COUNT],
   );
 
   // The page under the tour stays put.
@@ -194,7 +194,7 @@ function WelcomeTour({
     }
   };
 
-  const game = GAME_STEPS[step - 1] as GameId | undefined;
+  const game = step > 0 ? games[step - 1] : undefined;
 
   return (
     <div
@@ -254,6 +254,7 @@ function WelcomeTour({
               titleId={titleId}
               game={game}
               index={step}
+              total={games.length}
               dataset={dataset}
               cast={cast}
             />
@@ -325,6 +326,15 @@ function IntroStep({
 }) {
   const { t } = useTranslation();
   const universe = dataset.config.name;
+  const count = gameList(dataset.config).length;
+  const games = countWord(t, count);
+  const leveled = hasLevelChoice(dataset.config);
+  const pills = [
+    t("welcome.pillGames", { count }),
+    // "Easy, then Hard" means nothing to a universe with one level.
+    ...(leveled ? [t("welcome.pillLevels")] : []),
+    t("welcome.pillDaily"),
+  ];
   return (
     <>
       <BrandLogo
@@ -345,23 +355,23 @@ function IntroStep({
         <p className="font-display text-xl">{universe}</p>
       </div>
       <p className="max-w-md text-base text-balance">
-        {t("welcome.intro", { universe })}
+        {t("welcome.intro", { universe, games })}
       </p>
       <ul className="flex flex-wrap justify-center gap-2">
-        {(["pillGames", "pillLevels", "pillDaily"] as const).map(
-          (key, index) => (
-            <li
-              key={key}
-              className="animate-pop-in bg-card rounded-full border px-3 py-1 text-sm font-medium shadow-sm"
-              style={{ animationDelay: `${300 + index * 120}ms` }}
-            >
-              {t(`welcome.${key}`)}
-            </li>
-          ),
-        )}
+        {pills.map((pill, index) => (
+          <li
+            key={pill}
+            className="animate-pop-in bg-card rounded-full border px-3 py-1 text-sm font-medium shadow-sm"
+            style={{ animationDelay: `${300 + index * 120}ms` }}
+          >
+            {pill}
+          </li>
+        ))}
       </ul>
       <p className="text-muted-foreground max-w-md text-sm text-balance">
-        {t("welcome.levels")}
+        {leveled
+          ? t("welcome.levels", { games })
+          : t("welcome.levelsSingle", { games })}
       </p>
     </>
   );
@@ -371,46 +381,53 @@ function GameStep({
   titleId,
   game,
   index,
+  total,
   dataset,
   cast,
 }: {
   titleId: string;
-  game: GameId;
+  game: GameDef;
   index: number;
+  total: number;
   dataset: Dataset;
   cast: DemoCast | null;
 }) {
   const { t } = useTranslation();
   const { config } = dataset;
-  const Icon = GAME_ICONS[game];
   return (
     <>
       <div className="flex flex-col items-center gap-2">
         <span className="bg-primary text-primary-foreground flex size-12 items-center justify-center rounded-2xl shadow-lg">
-          <Icon className="size-6" />
+          <GameIcon name={game.icon} className="size-6" />
         </span>
         <p className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
-          {index} / {GAME_STEPS.length}
+          {index} / {total}
         </p>
         <h1 id={titleId} className="font-display text-3xl sm:text-4xl">
-          {gameTitle(t, game, config)}
+          {gameTitle(t, game.id, config)}
         </h1>
         <p className="text-muted-foreground text-sm italic">
-          {gameDescription(t, game, config)}
+          {gameDescription(t, game.id, config)}
         </p>
       </div>
 
       {cast && (
         <div className="flex w-full justify-center">
-          {game === "classic" && <ClassicDemo dataset={dataset} cast={cast} />}
-          {game === "value" && <ValueDemo dataset={dataset} cast={cast} />}
-          {(game === "hidden" || game === "zoomed") && (
+          {game.kind === "classic" && (
+            <ClassicDemo dataset={dataset} cast={cast} />
+          )}
+          {game.kind === "value" && (
+            <ValueDemo dataset={dataset} cast={cast} game={game} />
+          )}
+          {game.kind === "image" && (
             <PictureDemo dataset={dataset} cast={cast} game={game} />
           )}
         </div>
       )}
 
-      <p className="max-w-md text-base text-balance">{t(`welcome.${game}`)}</p>
+      <p className="max-w-md text-base text-balance">
+        {gameTour(t, game.id, config)}
+      </p>
     </>
   );
 }
@@ -604,15 +621,32 @@ function ClassicDemo({ dataset, cast }: { dataset: Dataset; cast: DemoCast }) {
   );
 }
 
-function ValueDemo({ dataset, cast }: { dataset: Dataset; cast: DemoCast }) {
-  const { t } = useTranslation();
+function ValueDemo({
+  dataset,
+  cast,
+  game,
+}: {
+  dataset: Dataset;
+  cast: DemoCast;
+  game: GameDef;
+}) {
+  const { t, i18n } = useTranslation();
   const { config, attributeMap, localizeValue } = dataset;
   // 0: the clue · 1: a miss · 2–3: the right name.
   const phase = usePhase(5, 1500);
-  const attribute = cast.valueKey ? attributeMap[cast.valueKey] : undefined;
-  const clue = attribute
-    ? formatValue(cast.answer[attribute.key], attribute, localizeValue)
-    : "…";
+  const key = cast.clueKeys[game.id];
+  const attribute = key ? attributeMap[key] : undefined;
+  // Written as the game writes it, without the card's quotation marks.
+  const written = attribute
+    ? writeClue({
+        answer: cast.answer,
+        attribute,
+        game,
+        localize: localizeValue,
+        language: i18n.language,
+      })
+    : null;
+  const clue = written?.text ?? "…";
 
   return (
     <div
@@ -620,13 +654,16 @@ function ValueDemo({ dataset, cast }: { dataset: Dataset; cast: DemoCast }) {
       aria-hidden
     >
       <div className="bg-card relative w-full rounded-xl border p-5 shadow-sm">
-        <Quote className="text-primary/30 absolute top-2 left-2 size-6" />
+        <GameIcon
+          name={game.icon}
+          className="text-primary/30 absolute top-2 left-2 size-6"
+        />
         <p className="font-display line-clamp-4 text-lg leading-snug text-balance sm:text-xl">
           {clue}
         </p>
-        {attribute && (
+        {written?.label && (
           <p className="text-muted-foreground mt-2 text-xs uppercase">
-            {attribute.label}
+            {written.label}
           </p>
         )}
       </div>
@@ -686,9 +723,6 @@ function GuessChip({
   );
 }
 
-const MAX_BLUR_PX = 26;
-const MAX_SCALE = 7;
-
 function PictureDemo({
   dataset,
   cast,
@@ -696,58 +730,53 @@ function PictureDemo({
 }: {
   dataset: Dataset;
   cast: DemoCast;
-  game: "hidden" | "zoomed";
+  game: GameDef;
 }) {
   const { t } = useTranslation();
-  const source = cast.answer[gameImageKey(dataset.config, game)] as string;
-  const levels = dataset.config.games[game].levels ?? 6;
+  const source = cast.answer[gameImageKey(dataset.config, game.id)] as string;
+  const levels = game.levels;
+  // A picture shown as it is has no steps to play through.
+  const stepped = game.effect !== "none";
   // One wrong guess a beat, a pause on the full picture, then again. Halfway
   // and still for those who asked for no motion.
   const phase = usePhase(levels + 3, 900);
   const step = reducedMotion()
     ? Math.floor(levels / 2)
     : Math.min(phase, levels);
-  const progress = step / levels;
-
-  const style: React.CSSProperties =
-    game === "hidden"
-      ? {
-          filter: `blur(${(MAX_BLUR_PX * (1 - progress)).toFixed(1)}px)`,
-          transform: "scale(1.15)",
-        }
-      : {
-          transform: `scale(${(MAX_SCALE - (MAX_SCALE - 1) * progress).toFixed(2)})`,
-          transformOrigin: "50% 30%",
-        };
+  const progress = stepped ? step / levels : 1;
 
   return (
     <div
       className="flex w-full max-w-[15rem] flex-col items-center gap-3"
       aria-hidden
     >
-      <div className="bg-muted relative aspect-square w-full overflow-hidden rounded-xl border shadow-lg">
-        <div
-          className="absolute inset-0 transition-all duration-700 ease-out will-change-transform"
-          style={{
-            backgroundImage: `url("${assetUrl(source)}")`,
-            backgroundSize: "cover",
-            backgroundPosition: "center top",
-            ...style,
-          }}
+      <PictureStage
+        game={game}
+        className="w-full rounded-xl border shadow-lg"
+      >
+        <PictureLayer
+          url={assetUrl(source)}
+          game={game}
+          progress={progress}
+          // A fixed anchor: the demo never hints at today's.
+          anchor="50% 30%"
+          className="transition-all duration-700 ease-out will-change-transform"
         />
-      </div>
+      </PictureStage>
       {/* The reveal bar, as in the game: one segment per wrong guess. */}
-      <div className="flex w-full items-center gap-1.5">
-        {Array.from({ length: levels }, (_, index) => (
-          <div
-            key={index}
-            className={cn(
-              "h-1.5 flex-1 rounded-full transition-colors",
-              index < step ? "bg-primary" : "bg-muted",
-            )}
-          />
-        ))}
-      </div>
+      {stepped && (
+        <div className="flex w-full items-center gap-1.5">
+          {Array.from({ length: levels }, (_, index) => (
+            <div
+              key={index}
+              className={cn(
+                "h-1.5 flex-1 rounded-full transition-colors",
+                index < step ? "bg-primary" : "bg-muted",
+              )}
+            />
+          ))}
+        </div>
+      )}
       <span className="sr-only">{t("welcome.mystery")}</span>
     </div>
   );

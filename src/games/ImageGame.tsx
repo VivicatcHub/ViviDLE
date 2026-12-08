@@ -1,65 +1,71 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Eye, History, ScanEye, ZoomIn } from "lucide-react";
+import { History, ScanEye } from "lucide-react";
 
 import { CharacterSearch } from "@/components/CharacterSearch";
 import { GameHeader } from "@/components/GameHeader";
+import { GameIcon } from "@/components/GameIcon";
 import { GuessList } from "@/components/GuessList";
 import { HintPanel } from "@/components/HintPanel";
+import { PictureLayer, PictureStage } from "@/components/Picture";
 import { ResultPanel } from "@/components/ResultPanel";
 import { Button } from "@/components/ui/button";
 import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame } from "@/hooks/useDailyGame";
-import {
-  difficultyLabel,
-  gameDescription,
-  gameShareLabel,
-  gameTitle,
-} from "@/i18n/labels";
+import { gameDescription, gameShareHeader, gameTitle } from "@/i18n/labels";
 import { gameImageKey } from "@/lib/answers";
 import { dailyPick } from "@/lib/daily";
+import type { GameDef } from "@/lib/games";
 import { pickHints } from "@/lib/hints";
-import { anchorSeed, pictureStyle, ZOOM_ANCHORS } from "@/lib/picture";
+import { anchorSeed, ZOOM_ANCHORS } from "@/lib/picture";
 import { characterName } from "@/lib/search";
-import type { Difficulty } from "@/lib/types";
+import type { Difficulty, ImageEffect } from "@/lib/types";
 import { assetUrl } from "@/lib/utils";
 
-type ImageMode = "hidden" | "zoomed";
+/** The "back to how it started" button, per effect; `none` never changes. */
+const SHOW_ORIGINAL = {
+  blur: "play.showOriginalBlur",
+  zoom: "play.showOriginalZoom",
+  silhouette: "play.showOriginalSilhouette",
+} as const satisfies Partial<Record<ImageEffect, string>>;
 
 interface ImageGameProps {
-  mode: ImageMode;
+  game: GameDef;
   difficulty: Difficulty;
 }
 
-export function ImageGame({ mode, difficulty }: ImageGameProps) {
+export function ImageGame({ game: def, difficulty }: ImageGameProps) {
   const { t: translate } = useTranslation();
   const dataset = useDataset();
   const { config, attributeMap, localizeValue } = dataset;
-  const settings = config.games[mode];
-  const levels = settings.levels ?? 6;
-  const imageKey = gameImageKey(config, mode);
+  const effect = def.effect ?? "none";
+  // A picture shown as it is has nothing to reveal step by step.
+  const stepped = effect !== "none";
+  const levels = def.levels;
+  const imageKey = gameImageKey(config, def.id);
 
-  const game = useDailyGame(mode, difficulty);
+  const game = useDailyGame(def.id, difficulty);
   const solved = game.status !== "playing";
 
   const hints = React.useMemo(
-    () => pickHints(game.answer, config, mode, attributeMap, [], localizeValue),
-    [game.answer, config, attributeMap, localizeValue],
+    () =>
+      pickHints(game.answer, config, def.id, attributeMap, [], localizeValue),
+    [game.answer, config, def.id, attributeMap, localizeValue],
   );
 
   const step = Math.min(game.guesses.length, levels);
-  const revealed = solved ? 1 : step / levels;
+  const revealed = solved || !stepped ? 1 : step / levels;
 
-  // A look back at the image as the day began — fully blurred or zoomed in —
-  // and back again. A new guess returns to the current reveal.
+  // A look back at the image as the day began — fully blurred, zoomed in or
+  // black — and back again. A new guess returns to the current reveal.
   const [showOriginal, setShowOriginal] = React.useState(false);
   React.useEffect(() => setShowOriginal(false), [game.guesses.length]);
-  const canCompare = revealed > 0;
+  const canCompare = stepped && (solved || step > 0);
   const progress = showOriginal && canCompare ? 0 : revealed;
 
   const anchor = React.useMemo(
-    () => dailyPick(anchorSeed(config.id, mode), ZOOM_ANCHORS, game.day),
-    [config.id, mode, game.day],
+    () => dailyPick(anchorSeed(config.id, def.id), ZOOM_ANCHORS, game.day),
+    [config.id, def.id, game.day],
   );
 
   const source = game.answer[imageKey] as string | undefined;
@@ -81,24 +87,23 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
     };
   }, [imageUrl]);
 
-  const style = pictureStyle(mode, progress, anchor);
-
   const shareText = React.useMemo(() => {
     const squares = game.guesses
       .map((c) => (c.id === game.answer.id ? "🟩" : "🟥"))
       .join("");
-    const header = translate("result.shareHeader", {
-      universe: config.name,
-      game: gameShareLabel(translate, mode, config),
-      level: difficultyLabel(translate, difficulty),
-      day: game.day,
-      score: game.guesses.length,
-    });
+    const header = gameShareHeader(
+      translate,
+      config,
+      def.id,
+      difficulty,
+      game.day,
+      game.guesses.length,
+    );
     return `${header}\n${squares}`;
   }, [
     translate,
     config,
-    mode,
+    def.id,
     difficulty,
     game.day,
     game.status,
@@ -109,20 +114,15 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
   return (
     <div className="flex flex-col gap-5">
       <GameHeader
-        icon={
-          mode === "hidden" ? (
-            <Eye className="size-5" />
-          ) : (
-            <ZoomIn className="size-5" />
-          )
-        }
-        title={gameTitle(translate, mode, config)}
-        description={gameDescription(translate, mode, config)}
+        icon={<GameIcon name={def.icon} className="size-5" />}
+        title={gameTitle(translate, def.id, config)}
+        description={gameDescription(translate, def.id, config)}
       />
 
       <div className="flex flex-col items-center gap-3">
-        <div
-          className="bg-muted relative aspect-square w-full max-w-xs overflow-hidden rounded-xl border shadow-lg"
+        <PictureStage
+          game={def}
+          className="w-full max-w-xs rounded-xl border shadow-lg"
           role="img"
           aria-label={
             solved
@@ -138,16 +138,14 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
                   aria-hidden
                 />
               )}
-              <div
+              <PictureLayer
                 key={imageUrl}
-                className="absolute inset-0 transition-all duration-700 ease-out will-change-transform"
-                style={{
-                  backgroundImage: `url("${imageUrl}")`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center top",
-                  opacity: ready ? 1 : 0,
-                  ...style,
-                }}
+                url={imageUrl}
+                game={def}
+                progress={progress}
+                anchor={anchor}
+                className="transition-all duration-700 ease-out will-change-transform"
+                style={{ opacity: ready ? 1 : 0 }}
               />
             </>
           ) : (
@@ -160,28 +158,30 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
               {characterName(game.answer, config)}
             </p>
           )}
-        </div>
+        </PictureStage>
 
-        <div
-          className="flex w-full max-w-xs items-center gap-1.5"
-          role="img"
-          aria-label={
-            solved
-              ? translate("play.revealed")
-              : translate("play.reveal", { step, levels })
-          }
-        >
-          {Array.from({ length: levels }, (_, index) => (
-            <div
-              key={index}
-              className={`h-1.5 flex-1 rounded-full transition-colors ${
-                index < step || solved ? "bg-primary" : "bg-muted"
-              }`}
-            />
-          ))}
-        </div>
+        {stepped && (
+          <div
+            className="flex w-full max-w-xs items-center gap-1.5"
+            role="img"
+            aria-label={
+              solved
+                ? translate("play.revealed")
+                : translate("play.reveal", { step, levels })
+            }
+          >
+            {Array.from({ length: levels }, (_, index) => (
+              <div
+                key={index}
+                className={`h-1.5 flex-1 rounded-full transition-colors ${
+                  index < step || solved ? "bg-primary" : "bg-muted"
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
-        {canCompare && (
+        {effect !== "none" && canCompare && (
           <Button
             variant="outline"
             size="sm"
@@ -195,11 +195,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
             )}
             {showOriginal
               ? translate("play.showCurrent")
-              : translate(
-                  mode === "hidden"
-                    ? "play.showOriginalBlur"
-                    : "play.showOriginalZoom",
-                )}
+              : translate(SHOW_ORIGINAL[effect])}
           </Button>
         )}
       </div>
@@ -233,7 +229,7 @@ export function ImageGame({ mode, difficulty }: ImageGameProps) {
           dataset={dataset}
           guessCount={game.guesses.length}
           stats={game.stats}
-          game={mode}
+          game={def.id}
           day={game.day}
           difficulty={difficulty}
           shareText={shareText}

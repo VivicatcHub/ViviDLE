@@ -205,6 +205,11 @@ export function useDatasetContext(): DatasetContextValue {
   return context;
 }
 
+/** The loaded universe, or `null`: still loading, or outside any universe. Never throws. */
+export function useMaybeDataset(): Dataset | null {
+  return React.useContext(DatasetContext)?.dataset ?? null;
+}
+
 export function useDataset(): Dataset {
   const { dataset } = useDatasetContext();
   if (!dataset)

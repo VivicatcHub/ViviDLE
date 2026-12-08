@@ -6,8 +6,9 @@
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // them as they are.
 import { compareCharacter, hasValue } from "./compare.ts";
-import { charactersAt } from "./difficulty.ts";
-import type { Character, DatasetConfig } from "./types";
+import { levelRoster, universeLevels } from "./difficulty.ts";
+import { gameList, type GameDef } from "./games.ts";
+import type { Character, DatasetConfig, GameId } from "./types";
 
 const PREFIX = "vividle";
 
@@ -62,8 +63,10 @@ export interface DemoCast {
   guess: Character;
   /** The Classic columns the demo shows after the portrait. */
   columns: string[];
-  /** The field the Value demo quotes. */
+  /** The field the first value game's demo quotes. */
   valueKey: string | undefined;
+  /** The field each value game's demo quotes, by game id. */
+  clueKeys: Record<GameId, string | undefined>;
 }
 
 const DEMO_COLUMNS = 4;
@@ -79,7 +82,10 @@ export function pickDemoCast(
   exclude: ReadonlySet<number>,
 ): DemoCast | null {
   const attributes = new Map(config.attributes.map((a) => [a.key, a]));
-  const columns = config.games.classic.attributes
+  const games = gameList(config);
+  const columns = (
+    games.find((game) => game.kind === "classic")?.settings.attributes ?? []
+  )
     .filter((key) => {
       const type = attributes.get(key)?.type;
       return type && type !== "image" && key !== config.nameKey;
@@ -88,21 +94,31 @@ export function pickDemoCast(
   const pictured = (key: string) => (c: Character) => hasValue(c[key]);
   const imageKeys = [
     config.imageKey,
-    config.games.hidden.imageKey,
-    config.games.zoomed.imageKey,
+    ...games
+      .filter((game) => game.kind === "image")
+      .map((game) => game.settings.imageKey),
   ].filter((key): key is string => !!key);
 
-  const pool = charactersAt(characters, 1)
+  // The lowest level's names: the ones a newcomer is most likely to know.
+  const pool = levelRoster(config, characters, universeLevels(config)[0])
     .filter((c) => !exclude.has(c.id))
     .filter(pictured(config.imageKey));
 
-  const valueKeys = config.games.value.attributes;
+  const valueGames = games.filter((game) => game.kind === "value");
+  const clueKey = (c: Character, game: GameDef) =>
+    (game.settings.attributes ?? []).find((key) => hasValue(c[key]));
   const answer =
     pool.find(
       (c) =>
         imageKeys.every((key) => hasValue(c[key])) &&
-        valueKeys.some((key) => hasValue(c[key])),
-    ) ?? pool.find((c) => imageKeys.every((key) => hasValue(c[key])));
+        valueGames.every((game) => clueKey(c, game)),
+    ) ??
+    pool.find(
+      (c) =>
+        imageKeys.every((key) => hasValue(c[key])) &&
+        valueGames.some((game) => clueKey(c, game)),
+    ) ??
+    pool.find((c) => imageKeys.every((key) => hasValue(c[key])));
   if (!answer) return null;
 
   const defs = columns
@@ -127,10 +143,14 @@ export function pickDemoCast(
   }
   if (!guess) return null;
 
+  const clueKeys = Object.fromEntries(
+    valueGames.map((game) => [game.id, clueKey(answer, game)]),
+  );
   return {
     answer,
     guess,
     columns,
-    valueKey: valueKeys.find((key) => hasValue(answer[key])),
+    valueKey: valueGames.length ? clueKeys[valueGames[0].id] : undefined,
+    clueKeys,
   };
 }

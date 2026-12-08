@@ -20,6 +20,18 @@ export const en = {
     finished: "Finished",
   },
 
+  /** Small counts in words, for sentences ("four mini games"); larger ones stay digits. */
+  numbers: {
+    one: "one",
+    two: "two",
+    three: "three",
+    four: "four",
+    five: "five",
+    six: "six",
+    seven: "seven",
+    eight: "eight",
+  },
+
   language: {
     label: "Language",
     en: "English",
@@ -97,6 +109,20 @@ export const en = {
       description: "Each miss zooms out.",
       shareLabel: "Zoomed",
     },
+    /** A picture game drawn in solid black. */
+    silhouette: {
+      label: "Silhouette",
+      title: "Silhouette DLE",
+      description: "Each miss lightens the shadow.",
+      shareLabel: "Silhouette",
+    },
+    /** A picture game shown as it is from the start. */
+    picture: {
+      label: "Picture",
+      title: "Picture DLE",
+      description: "Who does this picture belong to?",
+      shareLabel: "Picture",
+    },
   },
 
   ladder: {
@@ -121,6 +147,7 @@ export const en = {
     noImage: "No image for this character",
     showOriginalBlur: "See the original blur",
     showOriginalZoom: "See the original zoom",
+    showOriginalSilhouette: "See the original shadow",
     showCurrent: "Back to the current image",
     revealed: "Fully revealed",
     reveal: "Reveal {{step}}/{{levels}}",
@@ -133,13 +160,18 @@ export const en = {
   welcome: {
     aria: "Welcome to ViviDLE",
     kicker: "Welcome to",
+    /** `games`: the number of mini games, in words ("four"). */
     intro:
-      "Every day, guess {{universe}} characters across four mini games. The same puzzles for everyone, new ones at midnight.",
-    pillGames: "4 mini games a day",
+      "Every day, guess {{universe}} characters across {{games}} mini games. The same puzzles for everyone, new ones at midnight.",
+    pillGames_one: "{{count}} mini game a day",
+    pillGames_other: "{{count}} mini games a day",
     pillLevels: "Easy, then Hard",
     pillDaily: "New at midnight",
     levels:
-      "Each game has two levels: finish Easy to unlock Hard. Clear all four Easy puzzles to open the Vivre Card, the file on every character.",
+      "Each game has two levels: finish Easy to unlock Hard. Clear all {{games}} Easy puzzles to open the Vivre Card, the file on every character.",
+    /** A universe with a single level. */
+    levelsSingle:
+      "Clear all {{games}} puzzles of the day to open the Vivre Card, the file on every character.",
     step: "Step {{current}} of {{total}}",
     goTo: "Go to step {{step}}",
     classic:
@@ -148,6 +180,8 @@ export const en = {
       "One clue, one character: find who it belongs to. Hints unlock after a few misses, in every game.",
     hidden: "The picture starts blurred. Every wrong guess makes it a little sharper.",
     zoomed: "The picture starts zoomed right in. Every wrong guess pulls the camera back.",
+    silhouette: "The picture starts as a black shadow. Every wrong guess lets a little more light in.",
+    picture: "The whole picture, from the very start: it is hard enough as it is. Hints come after a few misses.",
     mystery: "Mystery character",
     settingsTitle: "Before you play",
     languageTitle: "Your language",
@@ -198,12 +232,17 @@ export const en = {
     solved_other: "Solved in {{count}} guesses.",
     played: "Played · {{level}}",
     streak: "Streak · {{level}}",
+    /** The same in a universe with a single level. */
+    playedSingle: "Played",
+    streakSingle: "Streak",
     share: "Share result",
     copied: "Copied!",
     vivreCard: "See the Vivre Card",
     /** `ViviDLE · Naruto — Classic Easy #20658 4` */
     shareHeader:
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
+    /** `ViviDLE · Genshin Impact — Classic #20658 4`, with a single level. */
+    shareHeaderSingle: "ViviDLE · {{universe}} — {{game}} #{{day}} {{score}}",
   },
 
   day: {
@@ -213,6 +252,8 @@ export const en = {
     gaveUp: "gave up",
     /** `ViviDLE · Naruto #20658 — Easy 3/4`, the first line of the day's share. */
     shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+    /** `ViviDLE · Genshin Impact #20658 — 3/4`, with a single level. */
+    shareHeaderSingle: "ViviDLE · {{universe}} #{{day}} — {{won}}/{{total}}",
   },
 
   vivreCard: {
@@ -232,6 +273,8 @@ export const en = {
     locked: {
       title: "The Vivre Card is locked",
       body: "Finish today's {{total}} {{level}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
+      bodySingle:
+        "Finish today's {{total}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
       play: "Play",
       done: "Done",
     },
@@ -324,6 +367,8 @@ export const en = {
 
   roster: {
     across: "characters across {{count}} levels",
+    /** A universe with a single level. */
+    single: "characters",
     distinct: "{{count}} distinct",
     filled: "{{percent}}% filled",
     min: "min",
