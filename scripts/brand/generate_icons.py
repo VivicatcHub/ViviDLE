@@ -11,6 +11,7 @@ Needs Pillow (pip install pillow). Writes into --out:
     icon-192.png, icon-512.png (transparent, purpose "any")        PWA / Android
     icon-maskable-192.png, icon-maskable-512.png (opaque, 70%)     Android adaptive
     logo-128.png                                                   small in-app logo
+    logo-256.png                                                   card logo (universe picker)
     splash/apple-splash-WxH.png                                    iOS launch screens
 
 and prints the <link rel="apple-touch-startup-image"> tags for index.html on stdout.
@@ -145,6 +146,8 @@ def main() -> None:
     fit(logo, 48).save(out / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
 
     fit(logo, 128).save(out / "logo-128.png", optimize=True)
+    # Shown at up to ~110 CSS px on the universe picker: sharp on a 2x screen.
+    fit(logo, 256).save(out / "logo-256.png", optimize=True)
 
     fit(logo, 192).save(out / "icon-192.png", optimize=True)
     fit(logo, 512).save(out / "icon-512.png", optimize=True)

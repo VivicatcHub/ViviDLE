@@ -40,7 +40,22 @@ export const en = {
     vivreCard: "Vivre Card",
     game: "Game",
     stats: "Stats",
-    universe: "Universe",
+    /** The header button that opens the universe picker. */
+    universe: "Change universe (now: {{universe}})",
+    allUniverses: "All universes",
+  },
+
+  picker: {
+    title: "Pick a universe",
+    intro:
+      "Same games, same rules everywhere: each universe has its own puzzles of the day, its own progress and its own streaks.",
+    back: "Back to {{universe}}",
+    list: "Universes",
+    current: "Current",
+    new: "New",
+    allDone: "Everything finished today",
+    /** Read out after a level's dots: "Easy: 2 of 4 finished today". */
+    progress: "{{level}}: {{over}} of {{total}} finished today",
   },
 
   app: {
@@ -156,6 +171,9 @@ export const en = {
     feedbackTitle: "Something wrong?",
     feedbackBody:
       "A missing character, a wrong detail, a bug: the speech-bubble button in the top bar (in the ☰ menu on a phone) opens a short form.",
+    universesTitle: "Other universes",
+    universesBody:
+      "The universe button in the top bar shows them all, with how far you got today in each. Your progress stays with each universe.",
     replay: "Want this tour again? It is always at",
     skip: "Skip",
     back: "Back",

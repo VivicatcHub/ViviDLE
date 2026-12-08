@@ -5,13 +5,14 @@ import { describe, it } from "node:test";
 import { charactersAt, DIFFICULTIES } from "../src/lib/difficulty.ts";
 import { normalize } from "../src/lib/search.ts";
 import { parseHex } from "../src/lib/theme.ts";
+import { isReservedSegment, PICKER_SEGMENT } from "../src/lib/universes.ts";
 import type { Character, DatasetConfig } from "../src/lib/types.ts";
 
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../public/data/${path}`, import.meta.url), "utf8"));
 
 interface Index {
   default: string;
-  datasets: { id: string; name: string; color?: string }[];
+  datasets: { id: string; name: string; color?: string; counts?: { easy: number; hard: number } }[];
 }
 
 const index = read<Index>("index.json");
@@ -19,6 +20,21 @@ const index = read<Index>("index.json");
 describe("index.json", () => {
   it("points `default` at a listed universe", () => {
     assert.ok(index.datasets.some((d) => d.id === index.default));
+  });
+
+  it("has unique ids, none of them a reserved address such as /universes", () => {
+    const ids = index.datasets.map((d) => d.id);
+    assert.equal(new Set(ids).size, ids.length);
+    assert.ok(isReservedSegment(PICKER_SEGMENT));
+    for (const id of ids) assert.ok(!isReservedSegment(id), `"${id}" is a reserved URL segment (src/lib/universes.ts)`);
+  });
+
+  it("keeps the picker's character counts in step with each characters.json", () => {
+    for (const { id, counts } of index.datasets) {
+      const characters = read<Character[]>(`${id}/characters.json`);
+      const actual = { easy: charactersAt(characters, 1).length, hard: charactersAt(characters, 2).length };
+      assert.deepEqual(counts, actual, `index.json: set "counts" of "${id}" to ${JSON.stringify(actual)}`);
+    }
   });
 
   it("keeps 30° of hue between universes, clear of green/amber/red", () => {

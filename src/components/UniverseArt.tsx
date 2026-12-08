@@ -700,3 +700,57 @@ export function UniverseSeal({
     </div>
   );
 }
+
+/**
+ * The page's motif at the size of a card, for the universe picker: the seal
+ * half off the corner, a crest of curls, the Tower rising out of the frame.
+ * In `currentColor`. A universe with no art draws nothing; its card keeps the
+ * plain glow.
+ */
+export function UniverseMotif({
+  universe,
+  className,
+}: {
+  universe: string | undefined;
+  className?: string;
+}) {
+  if (universe === "naruto") {
+    return (
+      <NarutoSeal
+        className={cn(
+          "absolute -top-[38%] -right-[14%] h-[150%] w-auto",
+          className,
+        )}
+      />
+    );
+  }
+  if (universe === "onepiece") {
+    return (
+      <svg
+        viewBox="0 0 240 240"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinecap="round"
+        className={cn(
+          "absolute -top-[22%] -right-[10%] h-[140%] w-auto",
+          className,
+        )}
+        aria-hidden
+      >
+        <path d={CREST_PATH} />
+      </svg>
+    );
+  }
+  if (universe === "towerofgod") {
+    return (
+      <TowerShaft
+        className={cn(
+          "absolute right-[9%] -bottom-[6%] h-[150%] w-auto",
+          className,
+        )}
+      />
+    );
+  }
+  return null;
+}

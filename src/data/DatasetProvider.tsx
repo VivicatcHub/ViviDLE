@@ -15,11 +15,17 @@ import type {
   DatasetConfig,
 } from "@/lib/types";
 import { loadPreferredDataset, savePreferredDataset } from "@/lib/storage";
+import { markVisited } from "@/lib/universes";
 
 export interface DatasetSummary {
   id: string;
   name: string;
   color?: string;
+  /**
+   * Characters per level, for the universe picker — so it doesn't fetch every
+   * roster for a number. `test/datasets.test.ts` keeps it honest.
+   */
+  counts?: { easy: number; hard: number };
 }
 
 interface DatasetIndexValue {
@@ -178,7 +184,11 @@ export function DatasetProvider({
     };
   }, [id, language]);
 
-  React.useEffect(() => savePreferredDataset(id), [id]);
+  React.useEffect(() => {
+    savePreferredDataset(id);
+    // No more "New" on its card in the universe picker.
+    markVisited(id);
+  }, [id]);
 
   const value = React.useMemo<DatasetContextValue>(() => {
     const current: LoadState =

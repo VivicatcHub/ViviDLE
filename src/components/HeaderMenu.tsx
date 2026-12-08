@@ -1,15 +1,20 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, MessageSquarePlus, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LayoutGrid, Menu, MessageSquarePlus, X } from "lucide-react";
 
 import { FeedbackDialog } from "@/components/FeedbackButton";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { usePickerState } from "@/components/UniverseButton";
 import { Button } from "@/components/ui/button";
+import { useDatasetIndex } from "@/data/DatasetProvider";
+import { PICKER_PATH } from "@/lib/universes";
 
 /**
- * On a phone the band has room for the logo and the universe only: the
- * language, feedback and theme buttons fold into one ☰ menu.
+ * On a phone the band has room for the logo and the universe button only: the
+ * language, feedback and theme buttons fold into one ☰ menu, which also
+ * spells out the way to the other universes (the button is a bare sigil there).
  */
 export function HeaderMenu({ universe }: { universe?: string }) {
   const { t } = useTranslation();
@@ -17,6 +22,8 @@ export function HeaderMenu({ universe }: { universe?: string }) {
   const [feedback, setFeedback] = React.useState(false);
   const root = React.useRef<HTMLDivElement>(null);
   const panelId = React.useId();
+  const { datasets } = useDatasetIndex();
+  const pickerState = usePickerState();
 
   // A tap elsewhere or Escape closes it.
   React.useEffect(() => {
@@ -53,6 +60,19 @@ export function HeaderMenu({ universe }: { universe?: string }) {
           id={panelId}
           className="bg-popover text-popover-foreground animate-pop-in absolute top-full right-0 z-50 mt-2 flex w-64 flex-col gap-1 rounded-xl border p-2 shadow-xl"
         >
+          {universe && datasets.length > 1 && (
+            <Button
+              asChild
+              variant="ghost"
+              className="w-full justify-start"
+              onClick={() => setOpen(false)}
+            >
+              <Link to={PICKER_PATH} state={pickerState}>
+                <LayoutGrid className="size-4" />
+                {t("nav.allUniverses")}
+              </Link>
+            </Button>
+          )}
           <div className="flex items-center justify-between gap-3 px-3 py-1.5">
             <span className="text-sm font-medium">{t("language.label")}</span>
             <LanguageToggle />

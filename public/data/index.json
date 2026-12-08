@@ -4,17 +4,20 @@
     {
       "id": "naruto",
       "name": "Naruto",
-      "color": "#f97316"
+      "color": "#f97316",
+      "counts": { "easy": 84, "hard": 86 }
     },
     {
       "id": "onepiece",
       "name": "One Piece",
-      "color": "#0ea5e9"
+      "color": "#0ea5e9",
+      "counts": { "easy": 75, "hard": 92 }
     },
     {
       "id": "towerofgod",
       "name": "Tower of God",
-      "color": "#e01a4f"
+      "color": "#e01a4f",
+      "counts": { "easy": 57, "hard": 123 }
     }
   ]
 }

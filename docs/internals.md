@@ -5,12 +5,14 @@ format, see [datasets](datasets.md).
 
 ## Routes and storage
 
-Every screen sits under its universe, `/<dataset>/…`, so a link carries its dataset with it and the
-header switcher is a plain navigation to the same screen one segment over.
+Every screen sits under its universe, `/<dataset>/…`, so a link carries its dataset with it and
+changing universe is a plain navigation to the same screen one segment over.
 
 - A game URL without a difficulty lands on the one you last played.
-- A URL without a universe goes to the one you last played, else to `default` in `index.json`, so `/`
-  and old links such as `/game/value` still land somewhere sensible.
+- `/` goes to the universe you last played. Someone who has never opened one gets the
+  [universe picker](#universe-picker) instead.
+- Old links without a universe, such as `/game/value`, go to the one you last played, else to
+  `default` in `index.json`.
 - Progress, stats and streaks live in `localStorage`, per dataset, per game **and per difficulty**.
 - `?date=2026-08-01` on any game URL plays that day's puzzle.
 - `/<dataset>/welcome` replays the welcome tour; `/welcome` sends it to the preferred universe.
@@ -18,11 +20,40 @@ header switcher is a plain navigation to the same screen one segment over.
   [What's new](#whats-new).
 - `/<dataset>/backstage` (linked from nowhere, never locked, no tour over it) shows one character at a time: every field, including those outside the config, the Value clue, the picture at each blur and zoom step (with the zoom anchors), the hints each game gives, the Surprise field of the day, its turns as an answer from 30 days back to 365 ahead, and the raw JSON. `?character=<id>` picks one; ← and → browse. It is loaded only when opened.
 
+## Universe picker
+
+`/universes` shows every universe of `index.json` as a card in its own colours: logo, name, cast size,
+today's progress. The address is reserved (`RESERVED_SEGMENTS` in `src/lib/universes.ts`, checked
+against `index.json` by `test/datasets.test.ts`), along with the old universe-less bookmarks.
+
+- **Ways in.** A first visit to `/`. The universe button in the band (the universe's sigil, its name
+  from 640 px up), and "All universes" in the phone's ☰ menu. Neither shows with a single universe.
+- **Where a card leads.** From the landing, the universe's front page. Opened from a page, the page
+  it came from rides in the history state, and a card leads to the same page in that universe,
+  without `?character=` (`/naruto/game/zoomed` → `/onepiece/game/zoomed`); a game that universe
+  doesn't have, its front page instead. A "Back to …" link and Escape return to that page.
+  `pickerTarget()`.
+- **Progress.** Easy first: one dot per game of the universe (read from its `config.json`, so a
+  universe with fewer games shows fewer), filled in the accent when won, grey when given up, and
+  `over/total`. Hard joins as a second line once Easy is cleared (when the game itself first offers
+  Hard) or as soon as a Hard puzzle has been started. A green check sits on the card when every line
+  it shows is over. `universeDay()`.
+- **Cast size** comes from `counts` in `index.json` rather than the rosters (see
+  [datasets](datasets.md#adding-your-own-universe)).
+- **New.** Opening a universe adds it to `vividle:visited`. The last universe played, or anything
+  stored under `vividle:<dataset>:` (progress, stats, found characters, the tour), counts as a visit
+  too, so players from before the picker see no badges. A universe never visited wears "New", but
+  only for someone who has visited another one: on a first visit everything is new, and a badge on
+  every card would say nothing. `newUniverses()`.
+- Each card is scoped to its universe with `data-skin` (see
+  [A colour per universe](datasets.md#a-colour-per-universe)); the accent is a per-card stylesheet
+  from `scopedThemeStylesheet()`.
+
 ## Welcome tour
 
 The first visit to each universe opens a full-screen tour over the page that was asked for: the
-logo and the goal, one step per mini game with a small looping demo, then the language switch and
-the feedback button. **Play** closes it and leaves the visitor on that page; on `/<dataset>/welcome`
+logo and the goal, one step per mini game with a small looping demo, then the language switch, the
+feedback button and (with more than one universe) the universe button. **Play** closes it and leaves the visitor on that page; on `/<dataset>/welcome`
 it goes to the universe's game. A link in the footer replays it.
 
 - Seen once per universe: `vividle:<dataset>:welcomed`. Anyone who already has progress, stats or
@@ -68,8 +99,8 @@ Preparing an update:
 
 ## Phone layout
 
-Below 640 px the band keeps the logo and the universe switch; language, feedback and theme fold
-into a ☰ menu (`HeaderMenu`). On a touch screen, focusing the character search lifts the field to
+Below 640 px the band keeps the logo and the universe button (its sigil alone); language, feedback
+and theme fold into a ☰ menu (`HeaderMenu`), which also lists "All universes". On a touch screen, focusing the character search lifts the field to
 just under the band and sizes the suggestion list to the room left above the keyboard
 (`visualViewport`), with a spare bottom margin while typing so even a short page can lift.
 
@@ -247,7 +278,8 @@ itself):
 | `test/surprise.test.ts`  | Surprise fields stay hidden from the grid, and keep to their row             |
 | `test/compare.test.ts`   | Green / yellow / red and arrows for every attribute type, accent-free search |
 | `test/i18n.test.ts`      | Same keys, placeholders and plural forms in English and French               |
-| `test/datasets.test.ts`  | Every bundled universe: ids, difficulties, ordinals, translations, colours   |
+| `test/datasets.test.ts`  | Every bundled universe: ids, counts, difficulties, ordinals, translations…  |
 | `test/welcome.test.ts`   | Tour shown once per universe, its URL, demo characters never today's answers |
 | `test/explain.test.ts`   | Cell pop-up wording for every colour and arrow, the arc timeline             |
 | `test/updates.test.ts`   | Who sees the update notes and when, the character diff, the shipped notes    |
+| `test/universes.test.ts` | Picker address, visits and "New", a card's progress, where a pick leads      |

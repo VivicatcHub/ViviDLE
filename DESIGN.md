@@ -315,7 +315,7 @@ The skins' geometry lives only in their SVG art. Naruto has spirals, concentric 
 
 ### Header Band
 The band carries the universe's colour and ViviDLE's layout.
-- **Structure:** a brand row (the "V" tile in band ink with band-coloured text at 32px and radius 12px, the "ViviDLE" wordmark over the universe name in the display face), then the universe select, the FR/EN pair and the theme toggle. Below it is the page nav: Vivre Card, Jeu, Stats.
+- **Structure:** a brand row (the "V" tile in band ink with band-coloured text at 32px and radius 12px, the "ViviDLE" wordmark over the universe name in the display face), then the universe button, the FR/EN pair and the theme toggle. Below it is the page nav: Vivre Card, Jeu, Stats.
 - **Token re-pointing:** the `.shell` scope re-points `--foreground`, `--card`, `--accent`, `--border`, `--input`, `--primary` and `--ring` to mixes of the band and its ink. Ordinary components repaint themselves on the band without any variant. Selection inside the band inverts to ink.
 - **Active nav:** an ink pill with band-coloured text and `shadow-sm`. Inactive items are muted ink and pick up an accent wash on hover.
 - **Browser chrome:** `useDatasetTheme` syncs `<meta name="theme-color">` to the resolved band colour on every universe and theme change.
@@ -331,7 +331,15 @@ The band carries the universe's colour and ViviDLE's layout.
 ### Inputs / Fields
 - **Search:** a 44px field with card fill, a 1px `--input` border, radius 12px and 16px text. It is the primary action on every game screen.
 - **Focus:** the border turns `--ring` with a 3px ring at 40%.
-- **Universe select:** a native select (36px, radius 12px, semibold) with the universe sigil (`UniverseMark`) inset on the left. `color-scheme` keeps its popup in theme.
+- **Universe button:** a link in the band (36px, radius 12px, semibold, card fill) holding the universe sigil (`UniverseMark`), the universe's name from `sm` up and a grid glyph. It opens the universe picker.
+
+### Universe Picker Cards
+The one page that shows several skins at once. The page itself is unskinned (default palette, plain band); each card carries `data-skin="<id>"`, so the skin's tokens and display face apply inside it, and a per-card accent stylesheet.
+- **Grid:** 1 column below 360px, 2 on phones and tablets, 3 from `lg`; 12px gaps (16px at `sm`).
+- **Art (16:10):** the card's band colour (`--shell`), a soft white glow behind the logo, the universe's motif (`UniverseMotif`) in band ink at 17% (30% on hover), the logo (`logo-256.png`, up to 7rem) with the band's dark halo. "New" is a band-ink pill top left; a `--correct` disc with a check top right when the day is done.
+- **Body:** card fill, the name in the display face, the cast size as an 11–12px tabular line, then one row per level under a 1px rule: label, one 6–8px dot per game (accent = won, muted = given up, ring = to play), `over/total` in tabular Archivo with a check once the level is over.
+- **Current universe:** accent border and an accent "Current" label.
+- **Motion:** pop-in staggered 50ms per card; hover lifts 2px with `shadow-lg` and scales the logo 5%. All of it off under reduced motion.
 
 ### Game Tabs
 A 4-column grid inside an opaque card strip (radius 16px, 4px inset). The active tab is an accent fill with `shadow-sm`. Inactive tabs are muted text with an accent wash on hover. Icons appear from `sm` up.

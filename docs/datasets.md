@@ -22,18 +22,26 @@ see [A colour per universe](#a-colour-per-universe)).
 {
   "default": "naruto",
   "datasets": [
-    { "id": "naruto", "name": "Naruto", "color": "#f97316" },
-    { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9" },
-    { "id": "towerofgod", "name": "Tower of God", "color": "#e01a4f" }
+    { "id": "naruto", "name": "Naruto", "color": "#f97316", "counts": { "easy": 84, "hard": 86 } },
+    { "id": "onepiece", "name": "One Piece", "color": "#0ea5e9", "counts": { "easy": 75, "hard": 92 } },
+    { "id": "towerofgod", "name": "Tower of God", "color": "#e01a4f", "counts": { "easy": 57, "hard": 123 } }
   ]
 }
 ```
 
-The `id` is the first segment of every URL for that universe. With more than one entry a switcher
-appears in the header; `default` decides where a universe-less URL lands for a first-time visitor.
+The `id` is the first segment of every URL for that universe, so it can't be one of the reserved
+segments in `src/lib/universes.ts` (`universes`, the picker's address, and the old universe-less
+bookmarks `game`, `stats`, `vivre-card`…). With more than one entry, the universe button in the
+header opens the universe picker at `/universes`, which is also where a first-time visitor to `/`
+lands; `default` decides where a universe-less bookmark (`/game/value`) goes for someone who has
+never played.
+
+`counts` is how many characters each level holds. The picker shows the total on the universe's card
+without downloading every `characters.json` for one number; `npm test` fails with the right values
+if it drifts from the roster, so update it along with the characters.
 
 > [!TIP]
-> `npm test` validates every universe listed here: unique ids and names, a difficulty on every
+> `npm test` validates every universe listed here: unique, unreserved ids and names, `counts`, a difficulty on every
 > character, no empty level, ordinal values inside their `order`, and translations that actually
 > translate.
 
@@ -162,8 +170,8 @@ game: the universe falls back to its canonical text.
 
 ## A colour per universe
 
-`color` in `index.json` is the universe's accent: logo, active tab, buttons, focus ring, switcher
-swatch and page backdrop all follow it. It lives in `index.json` rather than `config.json` so the
+`color` in `index.json` is the universe's accent: logo, active tab, buttons, focus ring, header
+band, its card on the universe picker and page backdrop all follow it. It lives in `index.json` rather than `config.json` so the
 colour is up before the universe has loaded.
 
 Only the **hue** of the hex reaches the page. `src/lib/theme.ts` converts it to OKLCH and rebuilds
@@ -173,6 +181,14 @@ Chroma is clamped, and `--ring` sits 18° further round the wheel for the logo g
 > [!NOTE]
 > Pick a hue clear of green, amber and red (the Classic grid's feedback colours). The tests require
 > 30° of hue between any two universes.
+
+A skin in `src/universes.css` keys off `:root[data-universe="<id>"]` for the page, and should also
+list `[data-skin="<id>"]` (and `.dark [data-skin="<id>"]` for its dark block): that is how its card
+on the universe picker wears the universe's palette and display face on a neutral page. The card
+draws `UniverseMotif` from `src/components/UniverseArt.tsx` (the page's motif at card size) and the
+logo from `public/brand/<id>/logo-256.png` (`logo-128.png` on a 1x screen), both optional: without
+them the card keeps a plain glow and the universe's sigil. `scripts/brand/build.sh` generates the
+logos from `brand/<id>.png`.
 
 ## Portraits
 
