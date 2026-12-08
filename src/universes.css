@@ -9,6 +9,12 @@
  *
  * A universe with no block here simply keeps the default palette in its own
  * accent: new universes need no CSS to work, only to look like themselves.
+ *
+ * Each block also answers to `[data-skin="<id>"]` (and `.dark [data-skin]`):
+ * the same skin on one element and what it holds, so every card of the
+ * universe picker wears its own universe on a neutral page. A new skin should
+ * list both selectors; without the second, its card keeps the default palette
+ * in its accent.
  */
 
 /* ---------------------------------------------------------------------------
@@ -16,7 +22,8 @@
  * Indigo night under Kurama's orange; seal ink for type; a brush display face.
  * ------------------------------------------------------------------------- */
 
-:root[data-universe="naruto"] {
+:root[data-universe="naruto"],
+[data-skin="naruto"] {
   --display-face: "Potta One", "Archivo Variable", sans-serif;
 
   --background: oklch(0.966 0.012 286);
@@ -39,7 +46,8 @@
   --motif: oklch(0.36 0.09 283 / 0.06);
 }
 
-:root.dark[data-universe="naruto"] {
+:root.dark[data-universe="naruto"],
+.dark [data-skin="naruto"] {
   --background: oklch(0.172 0.036 282);
   --foreground: oklch(0.955 0.013 286);
   --card: oklch(0.212 0.042 282);
@@ -74,7 +82,8 @@
  * armament black for the coat; a solid heavy gothic for display.
  * ------------------------------------------------------------------------- */
 
-:root[data-universe="onepiece"] {
+:root[data-universe="onepiece"],
+[data-skin="onepiece"] {
   --display-face: "Dela Gothic One", "Archivo Variable", sans-serif;
 
   --background: oklch(0.97 0.013 222);
@@ -98,7 +107,8 @@
   --haki: oklch(0.17 0.016 262);
 }
 
-:root.dark[data-universe="onepiece"] {
+:root.dark[data-universe="onepiece"],
+.dark [data-skin="onepiece"] {
   --background: oklch(0.168 0.038 238);
   --foreground: oklch(0.958 0.012 222);
   --card: oklch(0.208 0.045 238);
@@ -137,7 +147,8 @@
  * logo's own crimson, to stay 30° from Naruto and clear of the "wrong" red.
  * ------------------------------------------------------------------------- */
 
-:root[data-universe="towerofgod"] {
+:root[data-universe="towerofgod"],
+[data-skin="towerofgod"] {
   --display-face: "Archivo Variable", "Segoe UI", sans-serif;
 
   --background: oklch(0.968 0.008 18);
@@ -162,7 +173,8 @@
   --motif: oklch(0.38 0.13 18 / 0.07);
 }
 
-:root.dark[data-universe="towerofgod"] {
+:root.dark[data-universe="towerofgod"],
+.dark [data-skin="towerofgod"] {
   --background: oklch(0.15 0.01 18);
   --foreground: oklch(0.955 0.008 18);
   --card: oklch(0.19 0.016 18);
@@ -183,12 +195,13 @@
   --motif: color-mix(in oklab, var(--primary) 9%, transparent);
 }
 
-/* A dark band: native controls in it (the universe select) go dark too. */
+/* A dark band: native controls in it (scrollbars, form popups) go dark too. */
 :root[data-universe="towerofgod"] .shell {
   color-scheme: dark;
 }
 
-:root[data-universe="towerofgod"] .font-display {
+:root[data-universe="towerofgod"] .font-display,
+[data-skin="towerofgod"] .font-display {
   font-stretch: 125%;
   font-weight: 850;
   letter-spacing: -0.01em;

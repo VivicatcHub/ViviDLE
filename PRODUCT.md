@@ -22,7 +22,7 @@ One engine, many universes: the same four mini games, rules, ladder and stats ru
 
 - A daily ritual: one answer per game × difficulty × universe per day, a countdown to the next, a shareable emoji board.
 - The difficulty ladder (Easy → Medium → Hard) unlocks within the day as each level is finished.
-- Switching universes is a header select that keeps the same screen (`/naruto/game/zoomed` → `/onepiece/game/zoomed`).
+- A universe picker (`/universes`) shows every universe with its logo and today's progress. It is the front door for a first visit, and the universe button in the header opens it; picking from there keeps the same screen (`/naruto/game/zoomed` → `/onepiece/game/zoomed`).
 - Pages per universe: Game (four mini games), Vivre Card (searchable roster with detail panel), Stats.
 - French by default, English one tap away; light and dark themes, both first-class.
 

@@ -89,6 +89,27 @@ function accents(base: Oklch, recipe: typeof LIGHT) {
 }
 
 export function themeStylesheet(color: string | undefined): string {
+  return accentRules(color, ":root", ".dark");
+}
+
+/**
+ * The same accent for one element and what it holds rather than the page:
+ * every card on the universe picker wears its own. Zero specificity, so a
+ * skin's `[data-skin]` block (universes.css) still wins, as its
+ * `:root[data-universe]` block does over the page-wide rules.
+ */
+export function scopedThemeStylesheet(
+  color: string | undefined,
+  selector: string,
+): string {
+  return accentRules(color, `:where(${selector})`, `:where(.dark ${selector})`);
+}
+
+function accentRules(
+  color: string | undefined,
+  lightSelector: string,
+  darkSelector: string,
+): string {
   const base = color ? parseHex(color) : null;
   if (!base) return "";
 
@@ -96,13 +117,13 @@ export function themeStylesheet(color: string | undefined): string {
   const dark = accents(base, DARK);
 
   return [
-    ":root {",
+    `${lightSelector} {`,
     `  --primary: ${light.primary};`,
     `  --primary-foreground: ${light.foreground};`,
     `  --ring: ${light.ring};`,
     `  --shell: ${light.shell};`,
     "}",
-    ".dark {",
+    `${darkSelector} {`,
     `  --primary: ${dark.primary};`,
     `  --primary-foreground: ${dark.foreground};`,
     `  --ring: ${dark.ring};`,

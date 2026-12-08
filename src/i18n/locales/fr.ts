@@ -43,7 +43,20 @@ export const fr: Catalogue = {
     vivreCard: "Vivre Card",
     game: "Jeu",
     stats: "Stats",
-    universe: "Univers",
+    universe: "Changer d'univers (actuel : {{universe}})",
+    allUniverses: "Tous les univers",
+  },
+
+  picker: {
+    title: "Choisissez un univers",
+    intro:
+      "Les mêmes jeux et les mêmes règles partout : chaque univers a ses propres énigmes du jour, sa progression et ses séries.",
+    back: "Retour à {{universe}}",
+    list: "Univers",
+    current: "Actuel",
+    new: "Nouveau",
+    allDone: "Tout est terminé aujourd'hui",
+    progress: "{{level}} : {{over}} sur {{total}} terminées aujourd'hui",
   },
 
   app: {
@@ -178,6 +191,9 @@ export const fr: Catalogue = {
     feedbackTitle: "Un problème ?",
     feedbackBody:
       "Un personnage manquant, une info fausse, un bug : la bulle dans la barre du haut (dans le menu ☰ sur téléphone) ouvre un court formulaire.",
+    universesTitle: "D'autres univers",
+    universesBody:
+      "Le bouton de l'univers, dans la barre du haut, les montre tous, avec où vous en êtes aujourd'hui dans chacun. Chaque univers garde sa propre progression.",
     replay: "Envie de revoir cette visite ? Elle est toujours sur",
     skip: "Passer",
     back: "Retour",

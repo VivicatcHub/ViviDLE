@@ -8,6 +8,7 @@ import {
   ChevronDown,
   ChevronUp,
   Languages,
+  LayoutGrid,
   MessageSquarePlus,
   Play,
   Sparkles,
@@ -20,8 +21,9 @@ import { PictureLayer, PictureStage } from "@/components/Picture";
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { SymbolList } from "@/components/SymbolList";
 import { LanguageToggle } from "@/components/LanguageToggle";
+import { UniverseMark } from "@/components/UniverseArt";
 import { Button } from "@/components/ui/button";
-import { useDatasetContext } from "@/data/DatasetProvider";
+import { useDatasetContext, useDatasetIndex } from "@/data/DatasetProvider";
 import { markCurrentUpdateSeen } from "@/data/updateNotes";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
 import {
@@ -440,6 +442,7 @@ function SettingsStep({
   datasetId: string;
 }) {
   const { t } = useTranslation();
+  const { datasets: universes } = useDatasetIndex();
   const path = welcomePath(datasetId);
   return (
     <>
@@ -484,6 +487,32 @@ function SettingsStep({
             <MessageSquarePlus className="size-4" />
           </span>
         </section>
+
+        {universes.length > 1 && (
+          <section
+            className="bg-card animate-pop-in flex flex-col gap-3 rounded-xl border p-4 shadow-sm sm:col-span-2 sm:flex-row sm:items-center sm:gap-4"
+            style={{ animationDelay: "240ms" }}
+          >
+            <div className="flex flex-1 flex-col gap-3">
+              <h2 className="flex items-center gap-2 font-semibold">
+                <LayoutGrid className="text-primary size-4" />
+                {t("welcome.universesTitle")}
+              </h2>
+              <p className="text-muted-foreground text-sm">
+                {t("welcome.universesBody")}
+              </p>
+            </div>
+            {/* A picture of the real button in the band. */}
+            <span
+              aria-hidden
+              className="flex h-9 shrink-0 items-center gap-2 self-start rounded-lg border px-2.5 text-sm font-semibold sm:self-center"
+            >
+              <UniverseMark universe={datasetId} className="size-3.5" />
+              {universes.find((entry) => entry.id === datasetId)?.name}
+              <LayoutGrid className="size-3.5 opacity-70" />
+            </span>
+          </section>
+        )}
       </div>
 
       <p className="text-muted-foreground max-w-md text-sm text-balance">

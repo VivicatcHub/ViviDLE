@@ -1,5 +1,7 @@
+import * as React from "react";
 import { useTranslation } from "react-i18next";
 
+import { UniverseMark } from "@/components/UniverseArt";
 import { brandAsset, hasBrand } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -61,5 +63,52 @@ export function BrandLoader({ universe }: { universe: string | undefined }) {
       />
       <p className="text-sm">{t("app.loading")}</p>
     </div>
+  );
+}
+
+/**
+ * The universe's logo at card size (the universe picker): `logo-256.png` on a
+ * dense screen, `logo-128.png` otherwise, and the 128 alone if the 256 was
+ * never generated. Without a logo, its sigil on a disc of band ink.
+ */
+export function UniverseLogo({
+  universe,
+  className,
+}: {
+  universe: string;
+  className?: string;
+}) {
+  const [dense, setDense] = React.useState(true);
+  if (!hasBrand(universe)) {
+    return (
+      <span
+        className={cn(
+          "bg-shell-foreground text-shell flex items-center justify-center rounded-full",
+          className,
+        )}
+      >
+        <UniverseMark universe={universe} className="size-1/2" />
+      </span>
+    );
+  }
+  return (
+    <img
+      src={brandAsset(universe, "logo-128.png")}
+      srcSet={
+        dense
+          ? `${brandAsset(universe, "logo-128.png")} 128w, ${brandAsset(universe, "logo-256.png")} 256w`
+          : undefined
+      }
+      sizes="7rem"
+      onError={() => setDense(false)}
+      alt=""
+      width={256}
+      height={256}
+      decoding="async"
+      className={cn(
+        "shrink-0 object-contain [filter:drop-shadow(0_0_1px_oklch(0.15_0.04_270/0.75))_drop-shadow(0_4px_8px_oklch(0.15_0.04_270/0.35))]",
+        className,
+      )}
+    />
   );
 }

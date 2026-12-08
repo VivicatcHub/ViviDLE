@@ -18,12 +18,12 @@ import {
 } from "lucide-react";
 
 import { BrandLoader, BrandLogo } from "@/components/BrandLogo";
-import { DatasetSwitcher } from "@/components/DatasetSwitcher";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { HeaderMenu } from "@/components/HeaderMenu";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { UniverseBackdrop } from "@/components/UniverseArt";
+import { UniverseButton } from "@/components/UniverseButton";
 import { VictoryConfetti } from "@/components/VictoryConfetti";
 import {
   DatasetProvider,
@@ -39,11 +39,13 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { StatsPage } from "@/pages/StatsPage";
 import { RosterStatsPage } from "@/pages/RosterStatsPage";
 import { VivreCardPage } from "@/pages/VivreCardPage";
+import { UniversePickerPage } from "@/pages/UniversePickerPage";
 import { UpdatesGate } from "@/pages/UpdatesPage";
 import { ReplayWelcomeLink, WelcomeGate } from "@/pages/WelcomeTour";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import { applyBrandIcons } from "@/lib/brand";
 import { gameList } from "@/lib/games";
+import { isFirstVisit, isLegacyPath, PICKER_PATH } from "@/lib/universes";
 import { cn } from "@/lib/utils";
 
 // Hidden and rarely opened: kept out of the players' bundle.
@@ -68,6 +70,8 @@ const NAV = [
 export function App() {
   return (
     <Routes>
+      {/* Reserved: no universe may be called "universes" (see lib/universes). */}
+      <Route path={PICKER_PATH} element={<PickerRoute />} />
       <Route path="/:datasetId/*" element={<DatasetRoutes />} />
       {/* "/" and anything else that doesn't start with a universe. */}
       <Route path="*" element={<DatasetRedirect />} />
@@ -129,14 +133,32 @@ function DatasetRoutes() {
   );
 }
 
+/** The universe picker, outside every universe: the plain ViviDLE band. */
+function PickerRoute() {
+  const { loading, error, datasets } = useDatasetIndex();
+  const { t } = useTranslation();
+  return (
+    <Shell>
+      {loading ? (
+        <Loading />
+      ) : error || datasets.length === 0 ? (
+        <ErrorBox message={error ?? t("errors.noUniverse")} />
+      ) : (
+        <UniversePickerPage />
+      )}
+    </Shell>
+  );
+}
+
 /**
  * Sends a universe-less URL to the preferred universe, keeping the rest of the
- * path: `/game/value` — an old bookmark — becomes `/naruto/game/value`. Any
- * other unknown address gets the 404 page.
+ * path: `/game/value` — an old bookmark — becomes `/naruto/game/value`. A
+ * first visit to `/` gets the universe picker instead; any other unknown
+ * address gets the 404 page.
  */
 function DatasetRedirect() {
   const location = useLocation();
-  const { loading, error } = useDatasetIndex();
+  const { loading, error, datasets } = useDatasetIndex();
   const fallback = useFallbackDatasetId();
   const { t } = useTranslation();
 
@@ -154,10 +176,7 @@ function DatasetRedirect() {
     );
   }
 
-  const keepsPath =
-    /^\/(game|vivre-card|stats|welcome|backstage|updates)(\/|$)/.test(
-      location.pathname,
-    );
+  const keepsPath = isLegacyPath(location.pathname);
   // Neither the home page nor an old bookmark: an address that never existed.
   if (!keepsPath && location.pathname !== "/") {
     return (
@@ -165,6 +184,14 @@ function DatasetRedirect() {
         <NotFoundPage />
       </Shell>
     );
+  }
+  // Never been anywhere: the front door shows every universe.
+  if (
+    location.pathname === "/" &&
+    datasets.length > 1 &&
+    isFirstVisit(datasets.map((entry) => entry.id))
+  ) {
+    return <Navigate to={`${PICKER_PATH}${location.search}`} replace />;
   }
   const rest = keepsPath ? location.pathname : "/game/classic";
   return <Navigate to={`/${fallback}${rest}${location.search}`} replace />;
@@ -212,7 +239,7 @@ function Shell({
               {datasetId && <DatasetName />}
             </span>
           </NavLink>
-          {datasetId && <DatasetSwitcher current={datasetId} />}
+          {datasetId && <UniverseButton current={datasetId} />}
           {wide ? (
             <>
               <LanguageToggle />
