@@ -1,0 +1,1253 @@
+{
+ "fields": {
+  "absalom": {
+   "aliases+": [
+    [
+     "Absa",
+     "Abusa"
+    ]
+   ]
+  },
+  "aramaki": {
+   "aliases+": [
+    [
+     "Green Bull",
+     "Greenbull",
+     "Ryokugyuu"
+    ]
+   ]
+  },
+  "bartholomew-kuma": {
+   "aliases+": [
+    [
+     "Bartholomew"
+    ]
+   ]
+  },
+  "bartolomeo": {
+   "aliases+": [
+    [
+     "Balto Romeo"
+    ]
+   ]
+  },
+  "basil-hawkins": {
+   "aliases+": [
+    [
+     "Magician"
+    ]
+   ]
+  },
+  "bell-mere": {
+   "aliases+": [
+    [
+     "Belle-Mere",
+     "Bellemare",
+     "Bellemere",
+     "Bellmere"
+    ]
+   ],
+   "crew": [
+    "Marines"
+   ]
+  },
+  "bellamy": {
+   "aliases+": [
+    [
+     "Bellemy"
+    ]
+   ]
+  },
+  "belo-betty": {
+   "aliases+": [
+    [
+     "Betty"
+    ]
+   ]
+  },
+  "benn-beckman": {
+   "aliases+": [
+    [
+     "Beckman",
+     "Beckmann",
+     "Ben",
+     "Ben Beckman",
+     "Ben Beckmann",
+     "Benn"
+    ]
+   ]
+  },
+  "bentham": {
+   "aliases+": [
+    [
+     "Bonclay",
+     "Mister Two"
+    ]
+   ]
+  },
+  "black-maria": {
+   "aliases+": [
+    [
+     "Illusion Mist"
+    ]
+   ]
+  },
+  "boa-hancock": {
+   "aliases+": [
+    [
+     "Hancock",
+     "Hebihime"
+    ]
+   ]
+  },
+  "borsalino": {
+   "aliases+": [
+    [
+     "Admiral Kizaru",
+     "Yellow Monkey"
+    ]
+   ]
+  },
+  "brogy": {
+   "aliases+": [
+    [
+     "Broggy",
+     "Burogy"
+    ]
+   ]
+  },
+  "brook": {
+   "aliases+": [
+    [
+     "Brooke"
+    ]
+   ]
+  },
+  "caesar-clown": {
+   "aliases+": [
+    [
+     "CC",
+     "Caesar",
+     "Caesar Crown",
+     "Ceasar Clown",
+     "Clown",
+     "Gastino"
+    ]
+   ]
+  },
+  "camie": {
+   "aliases+": [
+    [
+     "Caimie",
+     "Kamy"
+    ]
+   ]
+  },
+  "capone-bege": {
+   "aliases+": [
+    [
+     "Capone"
+    ]
+   ]
+  },
+  "cavendish": {
+   "aliases+": [
+    [
+     "Cabbage",
+     "Hakuba"
+    ]
+   ]
+  },
+  "charlotte-cracker": {
+   "aliases+": [
+    [
+     "Cracker"
+    ]
+   ]
+  },
+  "charlotte-linlin": {
+   "aliases+": [
+    [
+     "Big Mam",
+     "Big Mum",
+     "Bigmam",
+     "Linlin"
+    ]
+   ]
+  },
+  "charlotte-perospero": {
+   "aliases+": [
+    [
+     "Charlotte Perosperaw",
+     "Charlotte Perosupero",
+     "Perospero"
+    ]
+   ]
+  },
+  "charlotte-pudding": {
+   "aliases+": [
+    [
+     "Charlotte Purin",
+     "Pudding"
+    ]
+   ]
+  },
+  "charlotte-smoothie": {
+   "aliases+": [
+    [
+     "Smoothie"
+    ]
+   ]
+  },
+  "crocus": {
+   "aliases+": [
+    [
+     "Krokas"
+    ]
+   ]
+  },
+  "curly-dadan": {
+   "aliases+": [
+    [
+     "Carly Dadan"
+    ]
+   ]
+  },
+  "daz-bonez": {
+   "aliases+": [
+    [
+     "Bones",
+     "Daz",
+     "Daz Bones",
+     "Mister one"
+    ]
+   ]
+  },
+  "denjiro": {
+   "aliases+": [
+    [
+     "Inemuri Kyoshiro",
+     "Ushimitsu Kozo",
+     "Ushimitsu Kozо",
+     "Witching Hour Boy"
+    ]
+   ]
+  },
+  "don-krieg": {
+   "occupation": [
+    "Pirate Captain/Admiral"
+   ]
+  },
+  "donquixote-doflamingo": {
+   "aliases+": [
+    [
+     "Doffy",
+     "Dofy",
+     "Don Quixote",
+     "Don Quixote Doflamingo",
+     "Donflamingo",
+     "Don Quichotte Doflamingo"
+    ]
+   ]
+  },
+  "donquixote-rosinante": {
+   "aliases+": [
+    [
+     "Cora",
+     "Don Quixote Rocinante",
+     "Don Quixote Rosinante",
+     "Donquixote Rocinante",
+     "Kora",
+     "Rocinante",
+     "Don Quichotte Rossinante"
+    ]
+   ]
+  },
+  "dorry": {
+   "aliases+": [
+    [
+     "Dorey"
+    ]
+   ]
+  },
+  "dracule-mihawk": {
+   "aliases+": [
+    [
+     "Diego Mihawk",
+     "Juracule Mihawk",
+     "Juraquille",
+     "Juraquille Mihawk"
+    ]
+   ]
+  },
+  "edward-newgate": {
+   "aliases+": [
+    [
+     "Newgate",
+     "Ward Newgate",
+     "White Beard"
+    ]
+   ]
+  },
+  "emporio-ivankov": {
+   "aliases+": [
+    [
+     "Emperio Ivankov",
+     "Emporio Ivancov",
+     "Ivan",
+     "Iwa"
+    ]
+   ]
+  },
+  "enel": {
+   "aliases+": [
+    [
+     "Enerl"
+    ]
+   ]
+  },
+  "eustass-kid": {
+   "aliases+": [
+    [
+     "Eustass Kidd",
+     "Kid"
+    ]
+   ]
+  },
+  "fisher-tiger": {
+   "aliases+": [
+    [
+     "Fisher",
+     "Tiger"
+    ]
+   ]
+  },
+  "foxy": {
+   "aliases+": [
+    [
+     "Foxy Tactics",
+     "Foxy the Silver Fox",
+     "Splithead"
+    ]
+   ]
+  },
+  "franky": {
+   "aliases+": [
+    [
+     "Cyborg Franky",
+     "Flanky",
+     "Iron Man"
+    ]
+   ]
+  },
+  "galdino": {
+   "aliases+": [
+    [
+     "Mister three"
+    ]
+   ]
+  },
+  "gan-fall": {
+   "aliases+": [
+    [
+     "Ganfall",
+     "Ganfor",
+     "Gun Fall",
+     "Gunfall",
+     "Knight of the Sky"
+    ]
+   ]
+  },
+  "gecko-moria": {
+   "aliases+": [
+    [
+     "Gekko Moria",
+     "Gekko Moriah",
+     "Kouzuki Moria",
+     "Kozuki Moria",
+     "Moriah"
+    ]
+   ]
+  },
+  "gin": {
+   "aliases+": [
+    [
+     "Ghin"
+    ]
+   ],
+   "title": [
+    "… the Man-Demon"
+   ]
+  },
+  "gol-d-roger": {
+   "aliases+": [
+    [
+     "Gold D. Roger"
+    ]
+   ]
+  },
+  "hatchan": {
+   "aliases+": [
+    [
+     "Hacchi",
+     "Hatchi",
+     "Hatchin"
+    ]
+   ],
+   "title": [
+    "Six Sword Style Hachi"
+   ]
+  },
+  "helmeppo": {
+   "aliases+": [
+    [
+     "Helmepp"
+    ]
+   ]
+  },
+  "hiriluk": {
+   "aliases+": [
+    [
+     "Doctor Hiriluk",
+     "Doctor Hiruluk",
+     "Dr. Hiluluk",
+     "Dr. Hiriluk",
+     "Dr. Hiruluk",
+     "Hiluruk",
+     "Hiruluk",
+     "Hiruruku"
+    ]
+   ]
+  },
+  "hody-jones": {
+   "aliases+": [
+    [
+     "Hodi",
+     "Hodi Jones",
+     "Hody",
+     "Hordy",
+     "Hordy Jones"
+    ]
+   ]
+  },
+  "iceburg": {
+   "aliases+": [
+    [
+     "Iceberg"
+    ]
+   ]
+  },
+  "imu": {
+   "aliases+": [
+    [
+     "Im",
+     "Saint Imu",
+     "Saint Nerona Imu",
+     "St. Imu",
+     "St. Nerona Imu"
+    ]
+   ]
+  },
+  "inuarashi": {
+   "aliases+": [
+    [
+     "Dogstorm",
+     "Dogupine",
+     "Inu-Arashi"
+    ]
+   ]
+  },
+  "issho": {
+   "aliases+": [
+    [
+     "Admiral Fujitora",
+     "Isshou",
+     "Wisteria Tiger"
+    ]
+   ]
+  },
+  "jabra": {
+   "aliases+": [
+    [
+     "Jabura",
+     "Jyabura"
+    ]
+   ]
+  },
+  "jesus-burgess": {
+   "aliases+": [
+    [
+     "Burgess",
+     "Jesus",
+     "Mr. Store"
+    ]
+   ]
+  },
+  "jewelry-bonney": {
+   "aliases+": [
+    [
+     "Bonny",
+     "Jewelry"
+    ]
+   ]
+  },
+  "jinbe": {
+   "aliases+": [
+    [
+     "First Son of the Sea",
+     "Jimbei",
+     "Kaikyo no Jinbe"
+    ]
+   ]
+  },
+  "jozu": {
+   "aliases+": [
+    [
+     "Jaws",
+     "Joss"
+    ]
+   ]
+  },
+  "kalifa": {
+   "aliases+": [
+    [
+     "Califa",
+     "Calipha",
+     "Kalipha"
+    ]
+   ]
+  },
+  "kaya": {
+   "aliases+": [
+    [
+     "Miss Kaya"
+    ]
+   ]
+  },
+  "kikunojo": {
+   "aliases+": [
+    [
+     "Okiku"
+    ]
+   ]
+  },
+  "kin-emon": {
+   "aliases+": [
+    [
+     "Foxfire Kin'emon",
+     "Kin"
+    ]
+   ]
+  },
+  "king": {
+   "aliases+": [
+    [
+     "Arber"
+    ]
+   ]
+  },
+  "koby": {
+   "title": [
+    "Hero"
+   ]
+  },
+  "kozuki-toki": {
+   "aliases+": [
+    [
+     "Amatsuki Toki"
+    ]
+   ]
+  },
+  "kuina": {
+   "crew": [
+    "Shimotsuki Family"
+   ]
+  },
+  "kureha": {
+   "aliases+": [
+    [
+     "Doctor Kureha",
+     "Doctorine",
+     "Dr. Kureha"
+    ]
+   ]
+  },
+  "kuro": {
+   "aliases+": [
+    [
+     "Captain Kuro",
+     "Clahador",
+     "Klahadore",
+     "Kurahadol",
+     "Nukiashi"
+    ]
+   ]
+  },
+  "kurozumi-kanjuro": {
+   "aliases+": [
+    [
+     "Kanjurou",
+     "Kanjuurou"
+    ]
+   ]
+  },
+  "kurozumi-orochi": {
+   "aliases+": [
+    [
+     "Orochi Two Sword Style"
+    ]
+   ],
+   "crew": [
+    "Wano Country"
+   ]
+  },
+  "kuzan": {
+   "aliases+": [
+    [
+     "Admiral Aokiji",
+     "Blue Pheasant"
+    ]
+   ]
+  },
+  "kyros": {
+   "aliases+": [
+    [
+     "Curos",
+     "One-legged Soldier",
+     "Thunder Soldier",
+     "Thunderous Soldier of Rage"
+    ]
+   ]
+  },
+  "laboon": {
+   "aliases+": [
+    [
+     "Raboon"
+    ]
+   ]
+  },
+  "laffitte": {
+   "aliases+": [
+    [
+     "Laffite",
+     "Lafitte",
+     "Raffit"
+    ]
+   ]
+  },
+  "lucky-roux": {
+   "aliases+": [
+    [
+     "Lucky",
+     "Roo",
+     "Roux",
+     "Self-Bowling"
+    ]
+   ]
+  },
+  "magellan": {
+   "aliases+": [
+    [
+     "Mazelan",
+     "Mazellan",
+     "Mazeran"
+    ]
+   ]
+  },
+  "marshall-d-teach": {
+   "aliases+": [
+    [
+     "Marshall D. Teech",
+     "Teech"
+    ]
+   ]
+  },
+  "monet": {
+   "aliases+": [
+    [
+     "Harpie Mone",
+     "Harpy Mone",
+     "Mone"
+    ]
+   ]
+  },
+  "monkey-d-dragon": {
+   "aliases+": [
+    [
+     "Dragon the Revolutionary"
+    ]
+   ]
+  },
+  "monkey-d-luffy": {
+   "aliases+": [
+    [
+     "Lufi",
+     "Mugiwara no Luffy",
+     "Ruffy",
+     "Rufi",
+     "Rufy",
+     "Straw Hat Luffy"
+    ]
+   ]
+  },
+  "montblanc-cricket": {
+   "aliases+": [
+    [
+     "Monbran Cricket"
+    ]
+   ]
+  },
+  "montblanc-noland": {
+   "aliases+": [
+    [
+     "Maron Noland",
+     "Mont Blanc Norland",
+     "Norland",
+     "Norland Montblanc"
+    ]
+   ]
+  },
+  "morgan": {
+   "aliases+": [
+    [
+     "Axe-Hand",
+     "Axe-Hand Morgan",
+     "Captain Morgan"
+    ]
+   ]
+  },
+  "nefertari-cobra": {
+   "aliases+": [
+    [
+     "Nebra",
+     "Nefeltari Cobra",
+     "Nefeltari Nebra",
+     "Nefertari Nebra",
+     "Nefetari Cobra"
+    ]
+   ]
+  },
+  "nefertari-vivi": {
+   "aliases+": [
+    [
+     "Bibi",
+     "Mrs. Wednesday",
+     "Ms. Wednesday",
+     "Nefeltari Vivi",
+     "Princess Vivi",
+     "Wednesday"
+    ]
+   ]
+  },
+  "nekomamushi": {
+   "aliases+": [
+    [
+     "Cat Viper",
+     "Neko-Mamushi"
+    ]
+   ]
+  },
+  "neptune": {
+   "aliases+": [
+    [
+     "King Neptune"
+    ]
+   ]
+  },
+  "nico-robin": {
+   "aliases+": [
+    [
+     "All Sunday",
+     "Miss Sunday",
+     "Ms. All Sunday",
+     "Ms. Sunday",
+     "Robin"
+    ]
+   ]
+  },
+  "nojiko": {
+   "crew": [
+    "Bell-mère's mikan"
+   ]
+  },
+  "otohime": {
+   "aliases+": [
+    [
+     "Queen Otohime"
+    ]
+   ]
+  },
+  "page-one": {
+   "aliases+": [
+    [
+     "Pageone"
+    ]
+   ]
+  },
+  "pekoms": {
+   "aliases+": [
+    [
+     "Mr. Pecoms",
+     "Pecoms"
+    ]
+   ]
+  },
+  "perona": {
+   "aliases+": [
+    [
+     "Berona",
+     "Pelona",
+     "Perhona",
+     "Verona"
+    ]
+   ]
+  },
+  "portgas-d-ace": {
+   "aliases+": [
+    [
+     "Firefist Ace",
+     "Gol D. Ace",
+     "Portgas D Trace",
+     "Portgaz D Trace",
+     "Portgaz D. Ace",
+     "Trace"
+    ]
+   ]
+  },
+  "queen": {
+   "aliases+": [
+    [
+     "Scien"
+    ]
+   ]
+  },
+  "rob-lucci": {
+   "aliases+": [
+    [
+     "Massacre Weapon",
+     "Rob"
+    ]
+   ]
+  },
+  "rocks-d-xebec": {
+   "aliases+": [
+    [
+     "Davy D. Xebec",
+     "Rox"
+    ]
+   ]
+  },
+  "roronoa-zoro": {
+   "aliases+": [
+    [
+     "Bushido",
+     "Marimo",
+     "Mr. Bushido",
+     "Roronoa Zolo",
+     "Shitty Marimo",
+     "Zoro"
+    ]
+   ]
+  },
+  "sakazuki": {
+   "aliases+": [
+    [
+     "Admiral Akainu",
+     "Red Dog"
+    ]
+   ]
+  },
+  "sanji": {
+   "aliases+": [
+    [
+     "Mr. Prince",
+     "San-gorou",
+     "Sangoro"
+    ]
+   ]
+  },
+  "scopper-gaban": {
+   "aliases+": [
+    [
+     "Copper Gyaban",
+     "Gaban",
+     "Gabin",
+     "Scooper Gyaban",
+     "Scooper Gyabun",
+     "Scopper",
+     "Scopper Gabin",
+     "Scopper Gavin",
+     "Scopper Gyaban",
+     "Ya",
+     "Ya-san"
+    ]
+   ]
+  },
+  "scratchmen-apoo": {
+   "aliases+": [
+    [
+     "Scratchman Apoo"
+    ]
+   ]
+  },
+  "sengoku": {
+   "aliases+": [
+    [
+     "Fleet Admiral Sengoku"
+    ]
+   ]
+  },
+  "shakuyaku": {
+   "aliases+": [
+    [
+     "Shakki",
+     "Shakkie",
+     "Shaky"
+    ]
+   ],
+   "crew": [
+    "Shakky's Rip-off Bar"
+   ]
+  },
+  "shanks": {
+   "aliases+": [
+    [
+     "Akagami no Shanks",
+     "Figarland Shanks"
+    ]
+   ]
+  },
+  "shirahoshi": {
+   "aliases+": [
+    [
+     "Princess Shirahoshi"
+    ]
+   ]
+  },
+  "shiryu": {
+   "aliases+": [
+    [
+     "Shiryuu"
+    ]
+   ]
+  },
+  "silvers-rayleigh": {
+   "aliases+": [
+    [
+     "Raleigh",
+     "Reyleigh",
+     "Silver",
+     "Silvers"
+    ]
+   ]
+  },
+  "sir-crocodile": {
+   "aliases+": [
+    [
+     "Mister zero"
+    ]
+   ]
+  },
+  "smoker": {
+   "aliases+": [
+    [
+     "Captain Smoker",
+     "Chaser"
+    ]
+   ]
+  },
+  "spandam": {
+   "aliases+": [
+    [
+     "Spanda"
+    ]
+   ]
+  },
+  "tama": {
+   "aliases+": [
+    [
+     "Otama"
+    ]
+   ],
+   "crew": [
+    "Kurozumi Family"
+   ]
+  },
+  "thatch": {
+   "aliases+": [
+    [
+     "Satch",
+     "Satchi"
+    ]
+   ]
+  },
+  "tony-tony-chopper": {
+   "aliases+": [
+    [
+     "Chobro",
+     "Choniki",
+     "Choppa",
+     "Chopper",
+     "Tony"
+    ]
+   ]
+  },
+  "trafalgar-d-water-law": {
+   "aliases+": [
+    [
+     "Trafalgar",
+     "Trafalgar D. Law",
+     "Traffy"
+    ]
+   ]
+  },
+  "trebol": {
+   "aliases+": [
+    [
+     "Trevor"
+    ]
+   ]
+  },
+  "van-augur": {
+   "aliases+": [
+    [
+     "Auger",
+     "Augur",
+     "Ogre",
+     "Van",
+     "Van Auge",
+     "Van Ogre"
+    ]
+   ]
+  },
+  "vegapunk": {
+   "aliases+": [
+    [
+     "Begapunk",
+     "Doctor Vegapunk",
+     "Satellites",
+     "Stella"
+    ]
+   ],
+   "crew": [
+    "Marines"
+   ]
+  },
+  "vinsmoke-ichiji": {
+   "aliases+": [
+    [
+     "Ichiji",
+     "Sparking Red"
+    ]
+   ]
+  },
+  "vinsmoke-judge": {
+   "aliases+": [
+    [
+     "Garuda",
+     "Judge"
+    ]
+   ]
+  },
+  "vinsmoke-niji": {
+   "aliases+": [
+    [
+     "Dengeki Blue",
+     "Niji"
+    ]
+   ]
+  },
+  "vinsmoke-reiju": {
+   "aliases+": [
+    [
+     "Poison Pink",
+     "Reiju"
+    ]
+   ]
+  },
+  "vinsmoke-yonji": {
+   "aliases+": [
+    [
+     "Winch Green",
+     "Yonji"
+    ]
+   ]
+  },
+  "viola": {
+   "aliases+": [
+    [
+     "Riku Viola"
+    ]
+   ]
+  },
+  "vista": {
+   "aliases+": [
+    [
+     "Kaken"
+    ]
+   ]
+  },
+  "wapol": {
+   "aliases+": [
+    [
+     "Wapol Konzern"
+    ]
+   ]
+  },
+  "who-s-who": {
+   "aliases+": [
+    [
+     "CAT'S"
+    ]
+   ]
+  },
+  "x-drake": {
+   "aliases+": [
+    [
+     "Diez Drake",
+     "Drake",
+     "Drie",
+     "Four bladed axe"
+    ]
+   ]
+  },
+  "yasopp": {
+   "aliases+": [
+    [
+     "Yasop",
+     "Yassop"
+    ]
+   ]
+  },
+  "zeff": {
+   "aliases+": [
+    [
+     "Blood Leg",
+     "Red Leg"
+    ]
+   ]
+  }
+ },
+ "translations": {
+  "Benn Beckman": {
+   "fr": [
+    "Ben Beckmann"
+   ]
+  },
+  "Chef Drop": {
+   "fr": [
+    "Ryoricho Drop"
+   ]
+  },
+  "Contract": {
+   "fr": [
+    "Keiyaku"
+   ]
+  },
+  "Diabolical Covenant": {
+   "fr": [
+    "A Kuwaru"
+   ]
+  },
+  "Dracule Mihawk": {
+   "fr": [
+    "Mihawk"
+   ]
+  },
+  "Eustass Kid": {
+   "fr": [
+    "Eustass Kidd"
+   ]
+  },
+  "Gum-Gum Pistol": {
+   "fr": [
+    "Gomu Gomu no Pistol"
+   ]
+  },
+  "Invisiskating": {
+   "fr": [
+    "Skating"
+   ]
+  },
+  "Iron Guard": {
+   "fr": [
+    "Spider"
+   ]
+  },
+  "Jabra": {
+   "fr": [
+    "Jabura"
+   ]
+  },
+  "Kaido": {
+   "fr": [
+    "Kaidou"
+   ]
+  },
+  "Kin'emon": {
+   "fr": [
+    "Kinemon"
+   ]
+  },
+  "King": {
+   "fr": [
+    "Alber"
+   ]
+  },
+  "Millet Dumpling": {
+   "fr": [
+    "Kibi Dango"
+   ]
+  },
+  "Ninpo: Shadow Clone Jutsu": {
+   "fr": [
+    "Ninpo: Bunshin no Jutsu"
+   ]
+  },
+  "Reporter": {
+   "fr": [
+    "Commandant en Chef des Zombies et des Soldats Zombie"
+   ]
+  },
+  "Shinuchi": {
+   "fr": [
+    "Pirate"
+   ]
+  },
+  "Slip-Slip Tracks": {
+   "fr": [
+    "Sube Sube Spur"
+   ]
+  },
+  "Sticky Sticky Chain": {
+   "fr": [
+    "Beta Beta Chain"
+   ]
+  },
+  "Tentacle Sword Overload": {
+   "fr": [
+    "Takoashi Kiken"
+   ]
+  },
+  "Thatch": {
+   "fr": [
+    "Satch"
+   ]
+  },
+  "Trafalgar D. Water Law": {
+   "fr": [
+    "Trafalgar Law"
+   ]
+  },
+  "Viola": {
+   "fr": [
+    "Riku Viola"
+   ]
+  },
+  "White Swan Arabesque": {
+   "fr": [
+    "Hakucho Arabesque"
+   ]
+  }
+ }
+}

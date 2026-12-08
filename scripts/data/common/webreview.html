@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revue des données</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #fff; --ink: #1c1f24; --muted: #6b7280; --line: #e3e6ea;
+    --yes: #15803d; --yes-bg: #dcfce7; --no: #b91c1c; --no-bg: #fee2e2; --later: #475569; --later-bg: #e2e8f0;
+    --warn: #92400e; --warn-bg: #fef3c7; --accent: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); }
+  header { position: sticky; top: 0; z-index: 5; background: #111827; color: #f9fafb; padding: 10px 20px;
+           display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; box-shadow: 0 2px 8px #0003; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; }
+  header .section-title { font-size: 15px; color: #c7d2fe; }
+  header .spacer { flex: 1; }
+  header input, header select { font: inherit; padding: 5px 8px; border-radius: 6px; border: 1px solid #374151; background: #1f2937; color: #f9fafb; }
+  .counts span { margin-right: 10px; font-variant-numeric: tabular-nums; }
+  .c-yes { color: #86efac; } .c-no { color: #fca5a5; } .c-later { color: #cbd5e1; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; border: 1px solid transparent; padding: 5px 11px; }
+  .btn { background: #374151; color: #f9fafb; }
+  .btn:hover { background: #4b5563; }
+  .btn-primary { background: var(--accent); color: #fff; font-weight: 600; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-stop { background: transparent; border-color: #6b7280; color: #e5e7eb; }
+  main { max-width: 1150px; margin: 0 auto; padding: 18px 20px 80px; }
+  .warning { background: var(--warn-bg); color: var(--warn); border: 1px solid #fcd34d; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; }
+  .group { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; }
+  .group-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fafbfc; flex-wrap: wrap; }
+  .group-head h2 { font-size: 15px; margin: 0; }
+  .group-head .links { font-size: 12px; color: var(--muted); }
+  .group-head .links a { margin-right: 10px; }
+  .group-head .bulk { margin-left: auto; display: flex; gap: 6px; }
+  .bulk button { font-size: 12px; padding: 3px 8px; background: #f1f5f9; border-color: var(--line); }
+  .bulk button:hover { background: #e2e8f0; }
+  .card { padding: 8px 14px; border-bottom: 1px dashed var(--line); font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+  .change { display: grid; grid-template-columns: 150px 1fr auto; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); align-items: start; }
+  .change:last-child { border-bottom: 0; }
+  .change.a-o { background: #f0fdf4; } .change.a-n { background: #fef2f2; }
+  .change.locked { opacity: .55; }
+  .change.blocked .values, .change.blocked .fr { opacity: .55; }
+  .label { font-weight: 600; word-break: break-word; }
+  .source { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .values { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+  .old, .new { padding: 4px 8px; border-radius: 6px; max-width: 100%; word-break: break-word; }
+  .old { background: var(--no-bg); color: #7f1d1d; }
+  .new { background: var(--yes-bg); color: #14532d; font-weight: 500; }
+  .arrow { color: var(--muted); padding-top: 4px; }
+  .empty { font-style: italic; opacity: .7; }
+  .chip { display: inline-block; padding: 1px 7px; margin: 2px 3px 2px 0; border-radius: 10px; background: #ffffffaa; border: 1px solid #0001; }
+  .chip.added { background: #bbf7d0; border-color: #4ade80; }
+  .chip.removed { background: #fecaca; border-color: #f87171; text-decoration: line-through; }
+  .fr { font-size: 12px; color: var(--muted); margin-top: 5px; }
+  .fr b { color: #374151; font-weight: 600; }
+  .note { font-size: 12px; color: var(--warn); background: var(--warn-bg); display: inline-block; padding: 2px 7px; border-radius: 5px; margin-top: 5px; margin-right: 5px; }
+  .why { font-size: 12px; color: var(--no); margin-top: 5px; }
+  img.pic { max-height: 140px; max-width: 220px; border-radius: 6px; display: block; background: #0001; }
+  .choice { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .choice button { border-radius: 0; background: #fff; color: var(--muted); padding: 6px 12px; border: 0; border-right: 1px solid var(--line); }
+  .choice button:last-child { border-right: 0; }
+  .choice button.on.o { background: var(--yes); color: #fff; }
+  .choice button.on.n { background: var(--no); color: #fff; }
+  .choice button.on.p { background: var(--later); color: #fff; }
+  .choice button.on.e { background: var(--accent); color: #fff; }
+  .change.a-e { background: #eff6ff; }
+  .editor { margin-top: 8px; display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  .editor textarea, .editor input, .editor select { font: inherit; padding: 6px 8px; border: 2px solid var(--accent); border-radius: 6px; min-width: 320px; background: #fff; }
+  .editor textarea { min-height: 70px; width: 100%; max-width: 620px; }
+  .editor .hint { font-size: 12px; color: var(--muted); width: 100%; }
+  .c-edit { color: #93c5fd; }
+  .choice button:disabled { cursor: not-allowed; }
+  .center { text-align: center; padding: 60px 20px; color: var(--muted); }
+  .spinner { width: 34px; height: 34px; border: 4px solid #cbd5e1; border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  pre.log { text-align: left; background: #111827; color: #d1d5db; padding: 12px; border-radius: 8px; max-height: 320px; overflow: auto; font-size: 12px; white-space: pre-wrap; }
+  .result-ok { color: var(--yes); font-size: 18px; font-weight: 600; }
+  .result-bad { color: var(--no); font-size: 18px; font-weight: 600; }
+  .keys { font-size: 12px; color: #9ca3af; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1px solid #0003; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Revue</h1>
+  <span class="section-title" id="sectionTitle"></span>
+  <span class="counts" id="counts"></span>
+  <span class="spacer"></span>
+  <span id="tools" class="hidden">
+    <select id="fieldFilter" title="Filtrer par champ"><option value="">Tous les champs</option></select>
+    <input id="search" placeholder="Chercher un perso…" size="16">
+    <button class="btn" id="allYes" title="Oui à tout ce qui est affiché">Tout oui</button>
+    <button class="btn" id="allNo" title="Non à tout ce qui est affiché">Tout non</button>
+    <button class="btn" id="allLater" title="Plus tard pour tout ce qui est affiché">Tout plus tard</button>
+    <button class="btn-primary" id="submit">Valider la section →</button>
+    <button class="btn-stop" id="stop" title="Applique ce qui est accepté et arrête la revue">Arrêter ici</button>
+  </span>
+</header>
+<main id="main"><div class="center"><div class="spinner"></div>Connexion…</div></main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let seq = null, section = null, answers = {}, byId = {};
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const isImage = (s) => typeof s === "string" && /^https?:\/\//.test(s) && (/\.(png|jpe?g|gif|webp)(\?|\/|$)/i.test(s) || /nocookie\.net/.test(s));
+const linkify = (s) => esc(s).replace(/https?:\/\/[^\s<]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.length > 70 ? u.slice(0, 67) + "…" : u}</a>`);
+
+function value(v, other, side) {
+  if (v === null || v === undefined || v === "") return '<span class="empty">(vide)</span>';
+  if (Array.isArray(v)) {
+    if (!v.length) return '<span class="empty">[ ]</span>';
+    const others = Array.isArray(other) ? other.map(String) : [];
+    return v.map((x) => {
+      let cls = "chip";
+      if (Array.isArray(other)) {
+        if (side === "new" && !others.includes(String(x))) cls += " added";
+        if (side === "old" && !others.includes(String(x))) cls += " removed";
+      }
+      return `<span class="${cls}">${isImage(x) ? `<img class="pic" src="${esc(x)}">` : esc(x)}</span>`;
+    }).join("");
+  }
+  if (isImage(v)) return `<a href="${esc(v)}" target="_blank" rel="noopener"><img class="pic" loading="lazy" src="${esc(v)}" title="${esc(v)}"></a>`;
+  if (typeof v === "string" && /^https?:\/\//.test(v)) return linkify(v);
+  if (typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v)) return `<span class="swatch" style="background:${v}"></span>${esc(v)}`;
+  if (typeof v === "number") return esc(v.toLocaleString("fr-FR"));
+  return esc(v);
+}
+
+function frLine(fr) {
+  if (!fr) return "";
+  const [a, b] = fr;
+  if (a === null || a === undefined) return `<div class="fr">FR : <b>${value(b)}</b></div>`;
+  return `<div class="fr">FR : ${value(a)} → <b>${value(b)}</b></div>`;
+}
+
+function render() {
+  const s = section;
+  $("#sectionTitle").textContent = s.title;
+  const fields = [...new Set(s.groups.flatMap((g) => g.changes.map((c) => c.label)))].sort();
+  $("#fieldFilter").innerHTML = '<option value="">Tous les champs</option>' + fields.map((f) => `<option>${esc(f)}</option>`).join("");
+  let html = s.warning ? `<div class="warning">⚠ ${esc(s.warning)}</div>` : "";
+  s.groups.forEach((g, gi) => {
+    html += `<section class="group" data-g="${gi}" data-title="${esc(g.title.toLowerCase())}">
+      <div class="group-head"><h2>${esc(g.title)}</h2>
+        <span class="links">${g.header.map(linkify).join(" ")}</span>
+        <span class="bulk"><button data-bulk="o">Tout oui</button><button data-bulk="n">Tout non</button><button data-bulk="p">Plus tard</button></span>
+      </div>`;
+    if (g.card && g.card.length) html += g.card.map((l) => {
+      const url = (l.match(/https?:\/\/\S+/) || [])[0];
+      return `<div class="card">${isImage(url) ? `<img class="pic" src="${esc(url)}">` : ""}<span>${linkify(l)}</span></div>`;
+    }).join("");
+    g.changes.forEach((c) => {
+      const disabled = c.blocked ? "disabled" : "";  // blocked: only "Plus tard" and "Autre…"
+      html += `<div class="change" data-id="${c.id}" data-label="${esc(c.label)}">
+        <div><div class="label">${esc(c.label)}</div>${c.source ? `<div class="source">${esc(c.source)}</div>` : ""}</div>
+        <div>
+          <div class="values">
+            ${c.show_old ? `<div class="old">${value(c.old, c.new, "old")}</div><div class="arrow">→</div>` : ""}
+            <div class="new">${value(c.new, c.show_old ? c.old : null, "new")}</div>
+          </div>
+          ${frLine(c.fr)}
+          ${c.notes.map((n) => `<span class="note">⚠ ${esc(n)}</span>`).join("")}
+          ${c.blocked ? `<div class="why">✗ non applicable : ${esc(c.blocked)}</div>` : ""}
+          ${c.requires ? `<div class="source requires">s'applique seulement si le perso est ajouté</div>` : ""}
+          <div class="editor hidden"></div>
+        </div>
+        <div class="choice">
+          <button class="o" data-a="o" ${disabled} title="Appliquer">✓ Oui</button>
+          <button class="n" data-a="n" ${disabled} title="Refuser (mémorisé)">✗ Non</button>
+          <button class="p" data-a="p" title="Ne rien faire cette fois">Plus tard</button>
+          ${c.editable ? `<button class="e" data-a="e" title="Écrire une autre valeur à la place">✎ Autre…</button>` : ""}
+        </div>
+      </div>`;
+    });
+    html += "</section>";
+  });
+  $("#main").innerHTML = html;
+  refresh();
+  window.scrollTo(0, 0);
+}
+
+function set(id, a) {
+  const c = byId[id];
+  if (!c || (c.blocked && (!c.editable || (a !== "e" && a !== "p")))) return;
+  if (a === "e") return openEditor(c);
+  answers[id] = a;
+  closeEditor(c.id);
+}
+
+function initial(c) {
+  const v = c.new ?? c.old;
+  if (Array.isArray(v)) return v.join("\n");
+  return v === null || v === undefined ? "" : String(v);
+}
+
+function openEditor(c) {
+  const box = document.querySelector(`.change[data-id="${c.id}"] .editor`);
+  const like = c.new ?? c.old;
+  const current = typeof answers[c.id] === "object" ? answers[c.id].value : initial(c);
+  let field;
+  if (c.choices && !Array.isArray(like)) {
+    field = `<select>${c.choices.map((x) => `<option ${String(x) === current ? "selected" : ""}>${esc(x)}</option>`).join("")}</select>`;
+  } else if (Array.isArray(like) || String(current).length > 60) {
+    field = `<textarea>${esc(current)}</textarea>`;
+  } else {
+    field = `<input type="${typeof like === "number" ? "number" : "text"}" value="${esc(current)}">`;
+  }
+  const hint = Array.isArray(like) ? "une valeur par ligne" : typeof like === "number" ? "un nombre entier" : "la valeur à écrire à la place";
+  box.innerHTML = field + `<div class="hint">${hint} — la proposition du wiki sera mémorisée comme refusée</div>`;
+  box.classList.remove("hidden");
+  const input = box.querySelector("input, textarea, select");
+  const save = () => { answers[c.id] = { a: "e", value: input.value }; refresh(); };
+  input.addEventListener("input", save);
+  input.addEventListener("change", save);
+  save();
+  input.focus();
+}
+
+function closeEditor(id) {
+  const box = document.querySelector(`.change[data-id="${id}"] .editor`);
+  if (box) box.classList.add("hidden");
+}
+
+const kind = (a) => (typeof a === "object" && a ? "e" : a);
+
+function refresh() {
+  let n = { o: 0, n: 0, p: 0, e: 0 };
+  document.querySelectorAll(".change").forEach((el) => {
+    const c = byId[el.dataset.id];
+    const locked = c.requires && answers[c.requires] !== "o";
+    const a = kind(answers[c.id] || "p");
+    el.classList.toggle("blocked", !!c.blocked);
+    el.classList.toggle("locked", !!locked);
+    el.classList.remove("a-o", "a-n", "a-p");
+    el.classList.add("a-" + a);
+    el.querySelectorAll(".choice button").forEach((b) => {
+      b.classList.toggle("on", b.dataset.a === a);
+      b.disabled = !!locked || (!!c.blocked && (b.dataset.a === "o" || b.dataset.a === "n"));
+    });
+    if (!c.blocked || c.editable) n[a]++;
+  });
+  $("#counts").innerHTML = `<span class="c-yes">✓ ${n.o}</span><span class="c-edit">✎ ${n.e}</span><span class="c-no">✗ ${n.n}</span><span class="c-later">… ${n.p}</span>`;
+}
+
+function visibleChanges() {
+  return [...document.querySelectorAll(".change")].filter((el) => el.offsetParent !== null);
+}
+
+function applyFilter() {
+  const f = $("#fieldFilter").value, q = $("#search").value.trim().toLowerCase();
+  document.querySelectorAll(".group").forEach((g) => {
+    let any = false;
+    g.querySelectorAll(".change").forEach((el) => {
+      const show = (!f || el.dataset.label === f) && (!q || g.dataset.title.includes(q));
+      el.classList.toggle("hidden", !show);
+      any = any || show;
+    });
+    g.classList.toggle("hidden", !any);
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || !section) return;
+  if (b.dataset.a) { set(b.closest(".change").dataset.id, b.dataset.a); refresh(); }
+  if (b.dataset.bulk) {
+    b.closest(".group").querySelectorAll(".change:not(.hidden)").forEach((el) => {
+      if (typeof answers[el.dataset.id] !== "object") set(el.dataset.id, b.dataset.bulk);
+    });
+    refresh();
+  }
+});
+$("#allYes").onclick = () => { visibleChanges().forEach((el) => set(el.dataset.id, "o")); refresh(); };
+$("#allNo").onclick = () => { visibleChanges().forEach((el) => set(el.dataset.id, "n")); refresh(); };
+$("#allLater").onclick = () => { visibleChanges().forEach((el) => set(el.dataset.id, "p")); refresh(); };
+$("#fieldFilter").onchange = applyFilter;
+$("#search").oninput = applyFilter;
+$("#submit").onclick = () => send(false);
+$("#stop").onclick = () => { if (confirm("Arrêter la revue ? Ce qui est accepté sera appliqué, le reste reproposé la prochaine fois.")) send(true); };
+
+async function send(stop) {
+  const refused = Object.values(answers).filter((a) => a === "n").length;
+  const empty = Object.entries(answers).filter(([id, a]) => kind(a) === "e" && !String(a.value).trim() && typeof byId[id].new !== "object");
+  if (empty.length && !confirm(`${empty.length} valeur(s) modifiée(s) vide(s) : continuer quand même ?`)) return;
+  if (!stop && refused > 20 && !confirm(`${refused} refus seront mémorisés (plus jamais reproposés). Continuer ?`)) return;
+  const r = await fetch("/answer", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ seq, answers, stop }) });
+  if (r.ok) { section = null; showLoading([]); }
+}
+
+function showLoading(log) {
+  $("#tools").classList.add("hidden");
+  $("#sectionTitle").textContent = "";
+  $("#counts").innerHTML = "";
+  $("#main").innerHTML = `<div class="center"><div class="spinner"></div>Lecture des wikis et calcul des changements…
+    <pre class="log">${esc(log.slice(-25).join("\n"))}</pre></div>`;
+}
+
+function showDone(st) {
+  const r = st.result || {};
+  $("#tools").classList.add("hidden");
+  $("#sectionTitle").textContent = "Terminé";
+  $("#counts").innerHTML = "";
+  const status = r.written && r.written.length
+    ? (r.tests_ok ? '<div class="result-ok">✓ Fichiers écrits, npm test OK</div>' : '<div class="result-bad">✗ Fichiers écrits, mais des tests échouent</div>')
+    : '<div class="result-ok">Fichiers du jeu inchangés</div>';
+  $("#main").innerHTML = `<div class="center">${status}
+    <p>${r.accepted ?? 0} accepté(s), ${r.refused ?? 0} refusé(s), ${r.later ?? 0} pour plus tard, ${r.skipped ?? 0} déjà refusé(s) avant.</p>
+    ${r.written && r.written.length ? `<p>Écrits : ${r.written.map(esc).join(", ")}</p>` : ""}
+    <pre class="log">${esc((st.log || []).slice(-40).join("\n"))}</pre>
+    <p class="keys">Tu peux fermer cet onglet.</p></div>`;
+}
+
+async function poll() {
+  try {
+    const st = await (await fetch("/state")).json();
+    $("#title").textContent = st.title;
+    document.title = "Revue — " + st.title;
+    if (st.status === "section" && st.seq !== seq) {
+      seq = st.seq; section = st.section; answers = {}; byId = {};
+      section.groups.forEach((g) => g.changes.forEach((c) => { byId[c.id] = c; }));
+      $("#tools").classList.remove("hidden");
+      render();
+    } else if (st.status === "loading" && !section) {
+      showLoading(st.log);
+    } else if (st.status === "done") {
+      showDone(st);
+      return;
+    }
+  } catch (e) {
+    if (!section) $("#main").innerHTML = '<div class="center">Le script ne répond plus (terminé ou arrêté).</div>';
+  }
+  setTimeout(poll, 1000);
+}
+poll();
+</script>
+</body>
+</html>

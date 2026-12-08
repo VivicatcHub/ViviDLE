@@ -1,0 +1,1349 @@
+{
+ "fields": {
+  "0": {
+   "aliases+": [
+    [
+     "Foruth hokage",
+     "Fourth Fire Shadow",
+     "Kamikaze Minato",
+     "Minato",
+     "Namikaze",
+     "Namikaze Minato",
+     "The Fourth Hokage",
+     "Yondaime Hokage",
+     "Yondamie"
+    ]
+   ]
+  },
+  "1": {
+   "aliases+": [
+    [
+     "Itachi",
+     "Uchiha Itachi"
+    ]
+   ]
+  },
+  "10": {
+   "aliases+": [
+    [
+     "Gama Sennin",
+     "Jariya",
+     "Jira-chan",
+     "Jiriaya",
+     "Perverted Hermit",
+     "Sato no Kyoki",
+     "Sato no Kyouki",
+     "Toad Sage"
+    ]
+   ]
+  },
+  "100": {
+   "aliases+": [
+    [
+     "Kurenai",
+     "Kurenai Sarutobi",
+     "Kurenai Yuuhi",
+     "Kurenei",
+     "Sarutobi Kurenai",
+     "Yuhi Kurenai",
+     "Yuuhi Kurenai"
+    ]
+   ]
+  },
+  "101": {
+   "aliases+": [
+    [
+     "Inoichi"
+    ]
+   ]
+  },
+  "102": {
+   "aliases+": [
+    [
+     "Juugo"
+    ]
+   ]
+  },
+  "103": {
+   "aliases+": [
+    [
+     "Fourth Lightning Shadow",
+     "Supreme Leader",
+     "Taiken",
+     "Yondaime Raikage"
+    ]
+   ]
+  },
+  "104": {
+   "aliases+": [
+    [
+     "Ohnoki",
+     "Oonoki",
+     "Sandaime Tsuchikage",
+     "Third Earth Shadow",
+     "Ōnoki of Both Scales"
+    ]
+   ]
+  },
+  "105": {
+   "aliases+": [
+    [
+     "Anko",
+     "Mitarashi Anko"
+    ]
+   ]
+  },
+  "106": {
+   "aliases+": [
+    [
+     "Ibiki",
+     "Morino Ibiki"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/6/6a/Summoning_Technique.png/revision/latest/scale-to-width-down/600?cb=20150120115239"
+   ]
+  },
+  "107": {
+   "aliases+": [
+    [
+     "Kotetsu"
+    ]
+   ]
+  },
+  "108": {
+   "aliases+": [
+    [
+     "Izumo"
+    ]
+   ]
+  },
+  "109": {
+   "aliases+": [
+    [
+     "Hanabi"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/3f/Neji_vs_Naruto.png/revision/latest/scale-to-width-down/600?cb=20150109173830"
+   ]
+  },
+  "11": {
+   "aliases+": [
+    [
+     "International Criminal",
+     "Saskue Uchiha",
+     "Sasuke",
+     "Uchiha Sasuke"
+    ]
+   ]
+  },
+  "110": {
+   "aliases+": [
+    [
+     "Hizashi"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/3f/Neji_vs_Naruto.png/revision/latest/scale-to-width-down/600?cb=20150109173830"
+   ]
+  },
+  "111": {
+   "aliases+": [
+    [
+     "Inuzuka Tsume",
+     "Tsume"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/a/a1/Fang_passing_fang.png/revision/latest/scale-to-width-down/600?cb=20240908045504"
+   ]
+  },
+  "112": {
+   "aliases+": [
+    [
+     "Aburame Shibi",
+     "Shibi"
+    ]
+   ]
+  },
+  "115": {
+   "aliases+": [
+    [
+     "Udon"
+    ]
+   ]
+  },
+  "116": {
+   "aliases+": [
+    [
+     "Moegi"
+    ]
+   ]
+  },
+  "117": {
+   "aliases+": [
+    [
+     "Dan",
+     "Dan Katou"
+    ]
+   ]
+  },
+  "119": {
+   "aliases+": [
+    [
+     "Torune"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/0/05/Poison.png/revision/latest/scale-to-width-down/600?cb=20200901225406"
+   ]
+  },
+  "12": {
+   "aliases+": [
+    [
+     "Eighth Hokage",
+     "Nara Shikamaru",
+     "Shikamaru"
+    ]
+   ]
+  },
+  "120": {
+   "aliases+": [
+    [
+     "Foo",
+     "Fuu Yamanaka"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/38/Shintenshin.png/revision/latest/scale-to-width-down/600?cb=20150504140335"
+   ]
+  },
+  "121": {
+   "aliases+": [
+    [
+     "Uzuki",
+     "Yugao",
+     "Yuugao",
+     "Yuugao Uzuki"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/e/ed/Kumo_Swords.png/revision/latest/scale-to-width-down/600?cb=20200901230312"
+   ]
+  },
+  "122": {
+   "aliases+": [
+    [
+     "Raido",
+     "Raidou"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/1/17/Kokut%C5%8D.png/revision/latest/scale-to-width-down/600?cb=20210913003552"
+   ]
+  },
+  "123": {
+   "aliases+": [
+    [
+     "Aoba",
+     "Yamashiro Aoba"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/1/17/Mind_Reading.png/revision/latest/scale-to-width-down/600?cb=20151130205007"
+   ]
+  },
+  "124": {
+   "aliases+": [
+    [
+     "Ton Ton"
+    ]
+   ]
+  },
+  "125": {
+   "aliases+": [
+    [
+     "Kagami",
+     "Uchiha Kagami"
+    ]
+   ]
+  },
+  "129": {
+   "aliases+": [
+    [
+     "Kidoumaru"
+    ]
+   ]
+  },
+  "13": {
+   "aliases+": [
+    [
+     "Hyuga Neji",
+     "Hyuuga Neji",
+     "Neji",
+     "Neji Hyuuga"
+    ]
+   ]
+  },
+  "130": {
+   "aliases+": [
+    [
+     "Jiroubou"
+    ]
+   ]
+  },
+  "131": {
+   "aliases+": [
+    [
+     "Ukon and Sakon"
+    ]
+   ]
+  },
+  "132": {
+   "aliases+": [
+    [
+     "Dosu",
+     "Dosu Kinata",
+     "Kinuta Dosu"
+    ]
+   ]
+  },
+  "133": {
+   "aliases+": [
+    [
+     "Abumi Zaku",
+     "Zaku"
+    ]
+   ]
+  },
+  "134": {
+   "aliases+": [
+    [
+     "Tsuchi Kin"
+    ]
+   ]
+  },
+  "136": {
+   "aliases+": [
+    [
+     "Fourth Wind Shadow",
+     "Yondaime Kazekage"
+    ]
+   ]
+  },
+  "138": {
+   "aliases+": [
+    [
+     "The Third Kazekage",
+     "Third Wind Shadow"
+    ]
+   ]
+  },
+  "14": {
+   "aliases+": [
+    [
+     "Nidaime Hokage",
+     "Second Fire Shadow",
+     "Senju Tobirama",
+     "Tobirama"
+    ]
+   ]
+  },
+  "140": {
+   "aliases+": [
+    [
+     "Ichibi no Shukaku",
+     "Incarnation of the Sand",
+     "One-Tailed Shukaku",
+     "Shukaku of the Sand",
+     "Suna no Keshin",
+     "Suna no Shukaku",
+     "The Incarnation of the Sand"
+    ]
+   ]
+  },
+  "141": {
+   "aliases+": [
+    [
+     "Two-Tailed Demon Cat",
+     "Two-Tailed Monster Cat"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "142": {
+   "aliases+": [
+    [
+     "Three Tailed Beast",
+     "Three-Tailed Demon Turtle",
+     "Three-Tailed Giant Turtle",
+     "Three-Tailed Turtle"
+    ]
+   ]
+  },
+  "143": {
+   "aliases+": [
+    [
+     "Four-Tailed Beast",
+     "Four-Tailed Monkey",
+     "Four-Tailed Son Goku",
+     "Four-Tails Son Goku",
+     "Son",
+     "Son Gokuu",
+     "Yonbi no Saru"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "144": {
+   "aliases+": [
+    [
+     "Five-Tailed Beast",
+     "Five-Tailed Dolphin Horse",
+     "Five-Tailed Horse",
+     "Gobi no Irukauma",
+     "Kokuou"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "145": {
+   "aliases+": [
+    [
+     "Rokubi no Namekuji",
+     "Six-Tailed Beast",
+     "Six-Tailed Slug"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "146": {
+   "aliases+": [
+    [
+     "Choumei",
+     "Seven tailed horned beetle",
+     "Seven-Tailed Beast",
+     "Shichibi"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "147": {
+   "aliases+": [
+    [
+     "Roushi"
+    ]
+   ]
+  },
+  "149": {
+   "aliases+": [
+    [
+     "Fuu"
+    ]
+   ]
+  },
+  "15": {
+   "aliases+": [
+    [
+     "First Fire Shadow",
+     "Founding Fire Shadow",
+     "Hashimara",
+     "Hashirama",
+     "Senju Hashirama",
+     "Shodai Hokage",
+     "Shodaime Hokage"
+    ]
+   ]
+  },
+  "151": {
+   "aliases+": [
+    [
+     "Hamura"
+    ]
+   ]
+  },
+  "154": {
+   "aliases+": [
+    [
+     "Cee",
+     "Shee",
+     "Shi",
+     "Shii"
+    ]
+   ]
+  },
+  "155": {
+   "aliases+": [
+    [
+     "Sandaime Raikage",
+     "Third Lightning Shadow"
+    ]
+   ]
+  },
+  "157": {
+   "aliases+": [
+    [
+     "Mangetsu",
+     "Mangetsu Houzuki"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/e/ef/Ch%C5%8Dj%C5%ABr%C5%8D_Wielding_Hiramekarei.png/revision/latest/scale-to-width-down/600?cb=20220213105741"
+   ]
+  },
+  "158": {
+   "aliases+": [
+    [
+     "Kushimaru"
+    ]
+   ]
+  },
+  "159": {
+   "aliases+": [
+    [
+     "Jinin"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/8/81/Kabutowari.png/revision/latest/scale-to-width-down/600?cb=20220403103723"
+   ]
+  },
+  "16": {
+   "aliases+": [
+    [
+     "Daidora"
+    ]
+   ]
+  },
+  "160": {
+   "aliases+": [
+    [
+     "Jinpachi"
+    ]
+   ]
+  },
+  "161": {
+   "aliases+": [
+    [
+     "Ameyuri",
+     "Ringo",
+     "Ringo Ameyuri"
+    ]
+   ]
+  },
+  "162": {
+   "aliases+": [
+    [
+     "Fuguki"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/9/9f/Samehada_unwrapped.png/revision/latest/scale-to-width-down/600?cb=20150207111701"
+   ]
+  },
+  "163": {
+   "aliases+": [
+    [
+     "Black Earth",
+     "Kurozuchi"
+    ]
+   ]
+  },
+  "164": {
+   "aliases+": [
+    [
+     "Akakuchi",
+     "Akazuchi",
+     "Red Earth"
+    ]
+   ]
+  },
+  "165": {
+   "aliases+": [
+    [
+     "Yellow Earth"
+    ]
+   ]
+  },
+  "167": {
+   "aliases+": [
+    [
+     "Monkey King"
+    ]
+   ]
+  },
+  "169": {
+   "aliases+": [
+    [
+     "Ken",
+     "Strong Toad"
+    ]
+   ]
+  },
+  "17": {
+   "aliases+": [
+    [
+     "Fifth Wind Shadow",
+     "Gaara of the Desert",
+     "Gaara of the Sand",
+     "Gaara of the Sand Waterfall",
+     "Godaime Kazekage",
+     "Jinchūriki of the Sand",
+     "Sabaku no Gaara"
+    ]
+   ]
+  },
+  "18": {
+   "aliases+": [
+    [
+     "Sasori Akasun"
+    ]
+   ]
+  },
+  "19": {
+   "aliases+": [
+    [
+     "Fuzzy Brow",
+     "Guy",
+     "Might",
+     "Might Gai",
+     "Mito Gai"
+    ]
+   ]
+  },
+  "2": {
+   "aliases+": [
+    [
+     "Dark Naruto",
+     "Evil Naruto",
+     "Konoha no Orenji Hokage",
+     "Nanadaime Hokage",
+     "Naruto",
+     "Naruto Uzamaki",
+     "Naruto uzimaki",
+     "Naurto Uzumaki",
+     "Orange Hokage",
+     "Orenji Hokage",
+     "Sage Naruto",
+     "Uzumaki Naruto",
+     "Yami Naruto"
+    ]
+   ]
+  },
+  "21": {
+   "aliases+": [
+    [
+     "Bushy Brow",
+     "Green Beast",
+     "Lee",
+     "Rokku Ri"
+    ]
+   ]
+  },
+  "22": {
+   "aliases+": [
+    [
+     "Akai Chishio no Habanero",
+     "Kushina",
+     "Red Hot Blooded Habanero",
+     "Tomato",
+     "Uzumaki Kushina"
+    ]
+   ]
+  },
+  "24": {
+   "aliases+": [
+    [
+     "Black Kurama",
+     "Black Kyuubi",
+     "Black Nine-Tails",
+     "Demon fox",
+     "Kuro Kyuubi",
+     "Kuro Kyūbi",
+     "Kyuubi",
+     "Mecha Kurama",
+     "Nine Tailed Demon Fox",
+     "Nine tail fox",
+     "Nine-Tailed Fox",
+     "Nine-Tailed Kurama",
+     "Yang Kurama",
+     "Yin Kurama"
+    ]
+   ]
+  },
+  "25": {
+   "aliases+": [
+    [
+     "Demon of the Hidden Mist",
+     "Kirigakure no Kijin",
+     "Momochi Zabuza",
+     "Zabuza"
+    ]
+   ]
+  },
+  "26": {
+   "aliases+": [
+    [
+     "Akatsuki Leader",
+     "God",
+     "Kami",
+     "Leader of Akatsuki",
+     "Rain Daimyo"
+    ]
+   ]
+  },
+  "27": {
+   "aliases+": [
+    [
+     "Kaguya",
+     "Kaguya Ootsutsuki",
+     "Ootsutsuki Kaguya"
+    ]
+   ]
+  },
+  "28": {
+   "aliases+": [
+    [
+     "Iruka",
+     "Umino Iruka"
+    ]
+   ]
+  },
+  "29": {
+   "aliases+": [
+    [
+     "Fugaku",
+     "Uchiha Fugaku"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/4/48/Grandfire_Ball.PNG/revision/latest/scale-to-width-down/600?cb=20160429031210"
+   ]
+  },
+  "3": {
+   "aliases+": [
+    [
+     "Copy Ninja Kakashi",
+     "Copy Ninja Kakashi Hatake",
+     "Hatake Kakashi",
+     "Inner Kakashi",
+     "Kakashi",
+     "Kakashi of the Sharingan",
+     "Kakshi",
+     "Kopi Ninja no Hatake Kakashi",
+     "Kopii Ninja no Hatake Kakashi",
+     "Rokudaime Hokage",
+     "Sukea",
+     "Young Kakashi",
+     "Young Kakashi Hatake"
+    ]
+   ]
+  },
+  "30": {
+   "aliases+": [
+    [
+     "Densetsu no Kamo",
+     "Fifth Fire Shadow",
+     "Godaime Hokage",
+     "Konoha no Namekuji Tsunade-hime",
+     "Lady Tsunade",
+     "Legendary Sucker",
+     "Slug Princess",
+     "The Legendary Sucker"
+    ]
+   ]
+  },
+  "32": {
+   "aliases+": [
+    [
+     "Ten Ten"
+    ]
+   ]
+  },
+  "33": {
+   "aliases+": [
+    [
+     "Mito"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/f/fd/Negative_Emotions_Sensing.png/revision/latest/scale-to-width-down/600?cb=20180608102955"
+   ]
+  },
+  "34": {
+   "aliases+": [
+    [
+     "Mokuton no Tenzo",
+     "Mokuton no Tenzou",
+     "Tenzo of the Wood Release",
+     "Tenzou",
+     "Tenzou of the Wood Release"
+    ]
+   ]
+  },
+  "35": {
+   "aliases+": [
+    [
+     "Demon Shark",
+     "Hoshigaki Kisame",
+     "Kirigakure no Kaijin",
+     "Kisame",
+     "Monster of the Hidden Mist",
+     "O o Motanai Biju",
+     "O o Motanai Bijuu",
+     "Scourge of the Hidden Mist",
+     "Tailed Beast without a Tail",
+     "The Tailed Beast without a Tail"
+    ]
+   ]
+  },
+  "37": {
+   "aliases+": [
+    [
+     "Tenshi"
+    ]
+   ]
+  },
+  "38": {
+   "aliases+": [
+    [
+     "Temari Nara"
+    ]
+   ]
+  },
+  "39": {
+   "aliases+": [
+    [
+     "Sai Yamanaka"
+    ]
+   ]
+  },
+  "4": {
+   "aliases+": [
+    [
+     "Haruno Sakura",
+     "Inner Sakura.",
+     "Sakura",
+     "Sakura Uchiha",
+     "Sakura chan",
+     "Uchi Naru Sakura"
+    ]
+   ]
+  },
+  "40": {
+   "aliases+": [
+    [
+     "B",
+     "Jinchūriki-sama",
+     "Killerbee",
+     "Kira Hachi",
+     "Kirabi",
+     "Lord Jinchūriki"
+    ]
+   ]
+  },
+  "41": {
+   "aliases+": [
+    [
+     "Indra",
+     "Uchiha Clan Ancestor",
+     "Uchiha ancestor"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/2/2b/Susanoo.png/revision/latest/scale-to-width-down/600?cb=20150207103348"
+   ]
+  },
+  "42": {
+   "aliases+": [
+    [
+     "Hiruzen",
+     "Sandaime Hokage",
+     "Saru",
+     "Sarutobi Hiruzen",
+     "The Professor",
+     "Third Fire Shadow"
+    ]
+   ]
+  },
+  "43": {
+   "aliases+": [
+    [
+     "Izuna"
+    ]
+   ]
+  },
+  "44": {
+   "aliases+": [
+    [
+     "Rin"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/f/f0/Mystical_Palm_Technique.png/revision/latest/scale-to-width-down/600?cb=20230224021339"
+   ]
+  },
+  "45": {
+   "aliases+": [
+    [
+     "Inuzuka Kiba",
+     "Kiba",
+     "Whirlwind Wolf Fang"
+    ]
+   ]
+  },
+  "47": {
+   "aliases+": [
+    [
+     "Kakazu",
+     "Kakuza"
+    ]
+   ]
+  },
+  "48": {
+   "aliases+": [
+    [
+     "Dai",
+     "Duy",
+     "Might Dai"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/e/e3/Eight_Gates-Rock_Lee.png/revision/latest/scale-to-width-down/600?cb=20210219185416"
+   ]
+  },
+  "49": {
+   "aliases+": [
+    [
+     "Inner Ino",
+     "Ino",
+     "Uchi Naru Ino",
+     "Yamanaka Ino"
+    ]
+   ]
+  },
+  "5": {
+   "aliases+": [
+    [
+     "Shisui",
+     "Shisui of the Body Flicker",
+     "Shisui the Teleporter",
+     "Shunshin no Shisui",
+     "Uchiha Shisui"
+    ]
+   ]
+  },
+  "50": {
+   "aliases+": [
+    [
+     "Kankurou",
+     "Maizuru"
+    ]
+   ]
+  },
+  "51": {
+   "aliases+": [
+    [
+     "Kabuto",
+     "Sage Kabuto",
+     "Yakushi Kabuto"
+    ]
+   ]
+  },
+  "52": {
+   "aliases+": [
+    [
+     "Fifth Water Shadow",
+     "Godaime Mizukage",
+     "Mei",
+     "Mei Terumii",
+     "Terumi",
+     "Terumi Mei",
+     "Terumii"
+    ]
+   ]
+  },
+  "53": {
+   "aliases+": [
+    [
+     "Aburame Shino",
+     "Shino"
+    ]
+   ]
+  },
+  "54": {
+   "aliases+": [
+    [
+     "Hoozuki Suigetsu",
+     "Reincarnation of the Kijin",
+     "Suigetsu",
+     "Suigetsu Hoozuki",
+     "Suigetsu Houzuki"
+    ]
+   ]
+  },
+  "55": {
+   "aliases+": [
+    [
+     "Genma"
+    ]
+   ]
+  },
+  "56": {
+   "aliases+": [
+    [
+     "Bagoromo Ōtsutsuki",
+     "Hagoromo",
+     "Ootsutsuki Bagoromo",
+     "Ootsutsuki Hagoromo",
+     "Rikudou Sennin",
+     "Sage of Six Path",
+     "Sage of Six Paths",
+     "The Sage of the Six Paths"
+    ]
+   ]
+  },
+  "57": {
+   "aliases+": [
+    [
+     "Asuma",
+     "Sarutobi Asuma"
+    ]
+   ]
+  },
+  "58": {
+   "aliases+": [
+    [
+     "Tayuya of the North Gate"
+    ]
+   ]
+  },
+  "59": {
+   "aliases+": [
+    [
+     "Konohamaru"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/2/28/Rasengan.png/revision/latest/scale-to-width-down/600?cb=20250401003710"
+   ]
+  },
+  "6": {
+   "aliases+": [
+    [
+     "Hatake Sakumo",
+     "Konoha no Shiroi Kiba",
+     "Sakumo",
+     "The White Fang",
+     "White Fang"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/2/21/Kakashi_White_Light_Chakra_Sabre.png/revision/latest/scale-to-width-down/600?cb=20131220214339"
+   ]
+  },
+  "60": {
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/5/5d/Combined_Transformation.png/revision/latest/scale-to-width-down/600?cb=20150506011817"
+   ]
+  },
+  "62": {
+   "aliases+": [
+    [
+     "Candidate Sixth Hokage",
+     "Danzou",
+     "Danzou Shimura",
+     "Darkness of the Shinobi",
+     "Kanzo",
+     "Rokudaime Hokage Koho",
+     "Rokudaime Hokage Kouho",
+     "Shimura Danzo",
+     "Shinobi no Yami",
+     "Sixth Hokage Candidate",
+     "The Darkness of the Shinobi",
+     "The Shinobi of Darkness"
+    ]
+   ]
+  },
+  "63": {
+   "aliases+": [
+    [
+     "Gekkō Hayate",
+     "Hayate"
+    ]
+   ]
+  },
+  "64": {
+   "aliases+": [
+    [
+     "Ashura",
+     "Ashura Otsutsuki",
+     "Asura",
+     "Senju Clan Ancestor"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/c/cc/Obito%27s_Jinchuriki_Form_from_behind.png/revision/latest/scale-to-width-down/600?cb=20140918123404"
+   ]
+  },
+  "65": {
+   "aliases+": [
+    [
+     "Six-Tails Jinchūriki"
+    ]
+   ]
+  },
+  "66": {
+   "aliases+": [
+    [
+     "Fourth Water Shadow",
+     "Yagura",
+     "Yondaime Mizukage"
+    ]
+   ]
+  },
+  "7": {
+   "aliases+": [
+    [
+     "Madara",
+     "Madara Uchi",
+     "Madarra",
+     "Mandara",
+     "Uchiha Madara"
+    ]
+   ]
+  },
+  "70": {
+   "aliases+": [
+    [
+     "Deva",
+     "God Realm"
+    ]
+   ]
+  },
+  "71": {
+   "aliases+": [
+    [
+     "Nara Shikaku",
+     "Shikaku"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/f/fd/Shadow_Neck_Binding.png/revision/latest/scale-to-width-down/600?cb=20150307030619"
+   ]
+  },
+  "72": {
+   "aliases+": [
+    [
+     "Bunta"
+    ]
+   ]
+  },
+  "73": {
+   "aliases+": [
+    [
+     "Daidarabotchi",
+     "Datara",
+     "Deidarabotchi",
+     "Juubi",
+     "Ten-Tailed Beast"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/3/35/Tailed_Beast_Balls.png/revision/latest/scale-to-width-down/600?cb=20150917120801"
+   ]
+  },
+  "74": {
+   "aliases+": [
+    [
+     "Grandma Chiyo"
+    ]
+   ]
+  },
+  "75": {
+   "aliases+": [
+    [
+     "Mikoto"
+    ]
+   ]
+  },
+  "77": {
+   "aliases+": [
+    [
+     "Akimichi Choji",
+     "Akimichi Chouji",
+     "Choji",
+     "Chouji",
+     "Chouji Akimichi"
+    ]
+   ]
+  },
+  "78": {
+   "aliases+": [
+    [
+     "Hanzou",
+     "Salamander Hanzō"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/0/05/Poison.png/revision/latest/scale-to-width-down/600?cb=20200901225406"
+   ]
+  },
+  "8": {
+   "aliases+": [
+    [
+     "Fake Madara",
+     "Masked Madara",
+     "Obito",
+     "Uchiha Obito",
+     "Young Obito"
+    ]
+   ]
+  },
+  "81": {
+   "aliases+": [
+    [
+     "Tatsu",
+     "Toad Dragon"
+    ]
+   ]
+  },
+  "82": {
+   "aliases+": [
+    [
+     "Choujuurou"
+    ]
+   ]
+  },
+  "83": {
+   "aliases+": [
+    [
+     "Gengetsu",
+     "Nidaime Mizukage",
+     "Second Water Shadow"
+    ]
+   ]
+  },
+  "84": {
+   "aliases+": [
+    [
+     "Nii Yugito",
+     "Yogito",
+     "Yugito"
+    ]
+   ]
+  },
+  "85": {
+   "aliases+": [
+    [
+     "Muu",
+     "Nidaime Tsuchikage",
+     "Second Earth Shadow"
+    ]
+   ]
+  },
+  "86": {
+   "aliases+": [
+    [
+     "Karui Akimichi"
+    ]
+   ]
+  },
+  "88": {
+   "aliases+": [
+    [
+     "Homura"
+    ]
+   ]
+  },
+  "9": {
+   "aliases+": [
+    [
+     "Awakened Hinata",
+     "Byakugan Princess",
+     "Hinata",
+     "Hinata Hyuuga",
+     "Hinata Uzumaki",
+     "Hyuga Hinata",
+     "Hyuuga Hinata"
+    ]
+   ]
+  },
+  "90": {
+   "aliases+": [
+    [
+     "Ma"
+    ]
+   ]
+  },
+  "91": {
+   "aliases+": [
+    [
+     "Head of the Hyūga clan",
+     "Hiashi",
+     "Hyuga Hiashi"
+    ]
+   ]
+  },
+  "92": {
+   "aliases+": [
+    [
+     "Katsuya"
+    ]
+   ]
+  },
+  "94": {
+   "aliases+": [
+    [
+     "Eight-Tailed Beast",
+     "Eight-Tailed Giant Ox",
+     "Eigth tails",
+     "Gyuuki",
+     "Hachibi-sama",
+     "Lord Eight-Tails"
+    ]
+   ]
+  },
+  "95": {
+   "aliases+": [
+    [
+     "Chouza",
+     "Chouza Akimichi",
+     "Choza"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/8/83/Multi-Size_Technique.png/revision/latest/scale-to-width-down/600?cb=20150424175425"
+   ]
+  },
+  "96": {
+   "aliases+": [
+    [
+     "Fukusaku",
+     "Pa"
+    ]
+   ],
+   "signature-jutsu": [
+    "https://static.wikia.nocookie.net/naruto/images/5/50/Sage_mode.png/revision/latest/scale-to-width-down/600?cb=20150125202353"
+   ]
+  },
+  "98": {
+   "aliases+": [
+    [
+     "Koharu"
+    ]
+   ]
+  }
+ }
+}

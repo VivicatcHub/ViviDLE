@@ -29,6 +29,7 @@ npm-debug.log*
 # Python data pipeline
 scripts/data/.cache/
 scripts/data/.venv/
+scripts/data/snapshots/
 __pycache__/
 
 # Audit notes (never committed)

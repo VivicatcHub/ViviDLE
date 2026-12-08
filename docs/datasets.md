@@ -203,9 +203,13 @@ hair; any `.png`/`.jpg` you drop in that folder is left alone.
 
 ## Data accuracy
 
-Every field was checked against the Fandom wikis (English for the facts, French for the French words)
-instead of being written from memory. The pipeline that did it lives in
-[`scripts/data/`](../scripts/data/README.md).
+Every field comes from the Fandom wikis (English for the facts, French for the French words), not
+from memory. `scripts/data/sync_<universe>.py` reads them again, shows what changed and applies
+what you accept: see [`scripts/data/README.md`](../scripts/data/README.md). The opening comment of
+each script lists where each of its fields comes from.
+
+Difficulty is a fame score (AniList favourites, wiki backlinks, article length, language editions):
+the best-known characters are Easy, the rest Hard.
 
 ### Naruto: [Narutopedia](https://naruto.fandom.com)
 
@@ -217,41 +221,36 @@ instead of being written from memory. The pipeline that did it lives in
 | classifications                    | infobox (Sensor Type, Jinchūriki, Sage, S-rank, Sannin…)                                                    |
 | jutsu types                        | every jutsu the wiki lists for the character, cooperation jutsu excluded: Ninjutsu from 3, others from 2    |
 | debut, debut arc                   | manga debut chapter → the arc the wiki gives that chapter; the 19 manga arcs, fillers excluded              |
+| signature jutsu                    | the picture of one of the character's manga jutsu                                                           |
 | quote                              | an English quote and its French counterpart, paired by chapter/page reference                               |
 
 > [!NOTE]
-> The data stops at chapter 700: nothing from _Boruto_ (Naruto, Sasuke and Hinata are alive, Ōnoki
-> is alive, Temari and Karui are Suna and Kumo, Moegi has no Wood Release).
+> The data stops at chapter 699: nothing from the epilogue or _Boruto_. A character sealed in the
+> _Boruto_ era ("Incapacitated") is alive.
 
 ### One Piece: [One Piece Wiki](https://onepiece.fandom.com)
 
 - Gender and Haki come from the categories, debut saga from the first chapter (a silhouette-only
   first appearance is skipped when a real one follows).
-- Bounty is in millions (the live one, else the last struck-through one), age is after the timeskip.
-- `crew` is the main group the character is known by.
-- `title` is the official epithet with `…` standing in for the character's own name
+- Bounty is in berries (the live one, else the last struck-through one), age is the latest one.
+- `crew` is one of the character's groups (the first current one for a new character).
+- `title` is one of the official epithets with `…` standing in for the character's own name
   ("… of the Beasts"), in English from the English wiki and in French from the French one.
-- `signatureAttack` only lists moves found on one of the two wikis; the French text is the
-  romanised name the French wiki uses.
-- `hairColor` is not in the infobox and is **not** wiki-checked.
+- `signatureAttack` is one of the character's techniques on the wiki (its official English name when
+  the wiki gives the VIZ one); the French text is the romanised name the French wiki uses.
+- `hairColor` is one the "Appearance" section names.
 
 A few values are genuinely unknown in canon and are stored as `—` or left out.
 
 ### Tower of God: [Tower of God Wiki](https://towerofgod.fandom.com)
 
-Built by `scripts/data/tog_fetch.py` then `tog_build.py` (see `scripts/data/README.md`).
-
-- The roster is the wiki's _Characters_ category ranked by article length, plus the main cast;
-  minor Lo Po Bias are capped at 12, or Part 3's long articles would fill the Hard roster.
-  Easy is a hand-picked list of the cast every reader knows (`EASY` in `tog_build.py`).
 - Gender falls back on the _Males_ / _Females_ categories; the debut on the French wiki.
 - `rank` is the current one, folded to Regular → Ranker → High Ranker. `family` is the Great
   Family (or Zahard), else `None`.
-- `debutArc` folds the first appearance (volume + chapter) into 8 story parts, using the chapter
-  ranges of the wiki's _List of Arcs_.
+- `debutArc` places the first appearance (volume + chapter) in the main arcs of the wiki's
+  _List of Arcs_.
 - Hair and eye colours are folded to a base palette. Colours that are also a character's name
   (White, Grey) stay untranslated, since the value map is shared with the name column.
-- `quote` is the shortest English quote that ends a sentence and does not say the speaker's own
-  name. Its French comes from the French wiki when it has the same quote (same chapter);
-  otherwise it is a translation made for the game, in `scripts/data/tog_quotes_fr.json`.
+- `quote` is an English quote that does not say the speaker's own name, with the French wiki's
+  quote at the same chapter (or a French translation kept from before).
 - Portraits are the wiki's page images: webtoon panels, so some carry speech bubbles.
