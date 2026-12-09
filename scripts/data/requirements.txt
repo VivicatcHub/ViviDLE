@@ -1,3 +1,4 @@
 requests
 mwparserfromhell
 playwright
+pillow

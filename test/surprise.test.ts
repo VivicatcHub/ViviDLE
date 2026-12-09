@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
+import { universeLevels } from "../src/lib/difficulty.ts";
 import { surpriseAttribute, surpriseCandidates } from "../src/lib/surprise.ts";
 import type { Character, DatasetConfig } from "../src/lib/types.ts";
 
@@ -11,6 +12,9 @@ const index = read<{ datasets: { id: string }[] }>("index.json");
 for (const { id } of index.datasets) {
   const config = read<DatasetConfig>(`${id}/config.json`);
   const characters = read<Character[]>(`${id}/characters.json`);
+
+  // The Surprise column is Hard's: an Easy-only universe never draws one.
+  if (!universeLevels(config).includes(2)) continue;
 
   describe(`Surprise · ${id}`, () => {
     it("only draws fields the grid hides, never a picture, the name or the Value clue", () => {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import { compactNumber, formatValue } from "../src/lib/compare.ts";
-import { HINT_THRESHOLDS, hintKeys, pickHints } from "../src/lib/hints.ts";
+import { HINT_THRESHOLDS, hintKeys, pickHints, resolveHintKey } from "../src/lib/hints.ts";
 import type { AttributeDef, Character, DatasetConfig } from "../src/lib/types.ts";
 
 const attrs: AttributeDef[] = [
@@ -34,6 +34,42 @@ describe("pickHints", () => {
     assert.deepEqual(hintKeys(config, "value"), ["rank", "occupation", "status", "age"]);
     const hints = pickHints(answer, config, "value", map, []);
     assert.deepEqual(hints.map((h) => h.attribute.key), ["rank", "status", "age"]);
+  });
+});
+
+describe("hints built on the day's clue", () => {
+  const fields: AttributeDef[] = [
+    { key: "skill", label: "Skill", type: "text" },
+    { key: "burst", label: "Burst", type: "text" },
+    { key: "skillIcon", label: "Skill icon", type: "image" },
+    { key: "burstIcon", label: "Burst icon", type: "image" },
+    { key: "weapon", label: "Weapon", type: "text" },
+  ];
+  const byKey = Object.fromEntries(fields.map((a) => [a.key, a]));
+  const attack = {
+    games: { attack: { kind: "value", attributes: ["skill", "burst"], hints: ["weapon", "{clue}Icon"] } },
+  } as unknown as DatasetConfig;
+  const hero = {
+    id: 7,
+    skill: "Salon Solitaire",
+    burst: "Let the People Rejoice",
+    skillIcon: "https://example.org/skill.png",
+    burstIcon: "https://example.org/burst.png",
+    weapon: "Sword",
+  } as Character;
+
+  it("fills {clue} with the field the value game shows today", () => {
+    assert.equal(resolveHintKey("{clue}Icon", "burst"), "burstIcon");
+    assert.equal(resolveHintKey("weapon", "burst"), "weapon");
+    assert.deepEqual(hintKeys(attack, "attack", "skill"), ["weapon", "skillIcon"]);
+    const hints = pickHints(hero, attack, "attack", byKey, ["burst"], undefined, "burst");
+    assert.deepEqual(hints.map((h) => h.attribute.key), ["weapon", "burstIcon"]);
+    assert.equal(hints[1].raw, "https://example.org/burst.png");
+  });
+
+  it("skips such keys when there is no clue to fill them with", () => {
+    assert.equal(resolveHintKey("{clue}Icon"), null);
+    assert.deepEqual(hintKeys(attack, "attack"), ["weapon"]);
   });
 });
 

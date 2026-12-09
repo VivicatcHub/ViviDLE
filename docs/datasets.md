@@ -194,6 +194,12 @@ games, three picture games (a silhouette among them) and an Easy-only universe l
 "difficulty": { "levels": [1] },
 ```
 
+A hint key can be built on a value game's clue: `{clue}` stands for the field the game shows today,
+so `"hints": ["weapon", "{clue}Icon"]` on a game drawing from `["skill", "burst"]` hints `skillIcon`
+on a skill day and `burstIcon` on a burst day (Genshin Impact's Attack game). Other games skip such
+a key. A hint whose field is an `image` shows the picture, small, on a dark tile (game icons are
+often white line art).
+
 `npm test` runs `gameConfigErrors()` on every universe: a missing `kind`, an unknown effect, two
 games on one slug fail it.
 
@@ -264,6 +270,8 @@ data scripts that regenerate `fr.json` carry it over untouched.
 | ------- | -------- | --------- | ------------ |
 | Value   | Citation | Fruit     | Citation     |
 | Blurred | Jutsu    | _Flou_    | _Flou_       |
+
+Genshin Impact names all four of its games: _Personnage_, _Flou_, _Constellation_ and _Attaque_.
 
 The other games keep the app's generic names, by kind and effect (_Personnage_, _Valeur_, _Flou_,
 _Zoom_, _Silhouette_, _Image_).
@@ -405,6 +413,38 @@ the best-known characters are Easy, the rest Hard. Pokémon goes by generation i
 - `hairColor` is one the "Appearance" section names.
 
 A few values are genuinely unknown in canon and are stored as `—` or left out.
+
+### Genshin Impact: [Genshin Impact Wiki](https://genshin-impact.fandom.com) and [Project Amber](https://gi.yatta.moe)
+
+A game rather than a manga, so two sources: the Fandom wiki (English, and French for element and
+region names) for who is in and the facts, and Project Amber (gi.yatta.moe), a data API read from
+the game files in every language, for the talents, the ascension stat, the in-game titles and the
+official French names. Each fact the two both give (element, weapon, rarity, body type) is checked
+against the other.
+
+| Field                       | Source                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- |
+| roster                      | the wiki's _Playable Characters_, released as of the run; Easy only                                     |
+| element, weapon, rarity     | infobox; icons are the wiki's `Element <X>.png` and `Icon <Weapon>.png`                                  |
+| region                      | infobox `region`, emblem `Emblem <Region>.png`; Nod-Krai is its own region, as on the wiki               |
+| body                        | the _<Short/Medium/Tall> <Female/Male> Characters_ category (the in-game model); text, not ordinal       |
+| version                     | the _Released in Version …_ category; `order` is 1.0 → 5.8, Luna I → Luna VIII, 7.0 → the latest         |
+| ascension, title            | Project Amber, in English and French                                                                    |
+| skill, burst (+ icons)      | Project Amber's first Elemental Skill and Elemental Burst; icons are the wiki's `Talent <Name>.png`      |
+| image, splash, constellation | the wiki's `<Name> Icon.png`, the infobox's _Wish_ art, the constellation page's star chart            |
+
+- **The Traveler** is two characters, **Aether** and **Lumine** (one wiki page, two redirects).
+  Their element is the list of every element they have resonated with in a released version (all
+  seven today), so their Element cell is yellow against anyone but themselves. Their talents and
+  constellation depend on the element, so they have none: they are never the answer of the
+  Constellation or Attack games (a game only asks about characters who have its field).
+- **Region "Unknown"** (French _Inconnue_, the wiki's _Nation Unknown_ emblem) is for a character
+  whose infobox names no region: Aloy, Skirk, Nicole, and the Traveler.
+- The Miliastra Wonderland **Manekin** and **Manekina** are left out: customisable avatars with no
+  element, constellation or region.
+- Body types read _Short / Medium / Tall_ and _Female / Male_ like the wiki's categories; French
+  _Femme (petite)_ etc. from `dictionaries/genshin.fr.json`.
+- French character names that differ (_Shogun Raiden_, _Nomade_, _Voyageur_…) are aliases.
 
 ### Tower of God: [Tower of God Wiki](https://towerofgod.fandom.com)
 

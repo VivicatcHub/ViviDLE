@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils";
  * fills them from its own power system: Naruto with a fūinjutsu seal, One
  * Piece with a devil fruit and the black coat of armament Haki, Tower of God
  * with shinsu — a baang and its orbits — and the Tower itself, Pokémon with
- * the Poké Ball. A universe
+ * the Poké Ball, Genshin Impact with a Vision and the star chart of a
+ * constellation. A universe
  * with no art here falls back to plain defaults, so adding one stays
  * data-only.
  */
@@ -658,6 +659,157 @@ function star(cx: number, cy: number, r: number): string {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Genshin Impact — Visions and constellations                              */
+/* ------------------------------------------------------------------------ */
+
+/** A four-pointed star, its sides curving in, centred on (x, y). */
+function sparkle(x: number, y: number, r: number): string {
+  const [l, t, rr, b] = [fmt(x - r), fmt(y - r), fmt(x + r), fmt(y + r)];
+  const [cx, cy] = [fmt(x), fmt(y)];
+  return `M${cx} ${t} Q${cx} ${cy} ${rr} ${cy} Q${cx} ${cy} ${cx} ${b} Q${cx} ${cy} ${l} ${cy} Q${cx} ${cy} ${cx} ${t} Z`;
+}
+
+/**
+ * The six constellation stars around the answer, C1 to C6: a ring of nodes,
+ * joined in order, the way the constellation screen links them.
+ */
+const CONSTELLATION_NODES: Point[] = [-112, -58, -8, 52, 128, 178].map(
+  (angle, index) => {
+    const r = index % 2 ? 80 : 74;
+    return [CX + r * Math.cos(rad(angle)), CY + r * Math.sin(rad(angle))];
+  },
+);
+const CONSTELLATION_LINE = toPath(CONSTELLATION_NODES);
+
+/** A Vision: the diamond frame and the star it holds. The header mark. */
+function VisionMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M100 10 L176 100 L100 190 L24 100 Z" strokeWidth={14} />
+      <path d={sparkle(100, 100, 52)} fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/**
+ * The answer's constellation activating: a ring draws around the portrait,
+ * the line runs from star to star, and C1 to C6 light up one after another.
+ * Lost, the chart stays, unlit.
+ */
+function ConstellationFrame({ lit }: { lit: boolean }) {
+  const draw = lit ? "seal-draw" : undefined;
+  const mark = lit ? "seal-mark" : undefined;
+  const delay = (ms: number) => (lit ? { animationDelay: `${ms}ms` } : undefined);
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <circle cx={CX} cy={CY} r={95} fill="currentColor" fillOpacity={0.08} stroke="none" />
+      <circle cx={CX} cy={CY} r={54} strokeWidth={3.5} pathLength={1} className={draw} />
+      <circle
+        cx={CX}
+        cy={CY}
+        r={94}
+        strokeWidth={1.25}
+        strokeDasharray={lit ? undefined : "2 5"}
+        pathLength={lit ? 1 : undefined}
+        className={draw}
+        style={delay(120)}
+      />
+      <path
+        d={CONSTELLATION_LINE}
+        strokeWidth={1.75}
+        strokeOpacity={0.8}
+        pathLength={1}
+        className={draw}
+        style={delay(260)}
+      />
+      {CONSTELLATION_NODES.map(([x, y], index) => (
+        <React.Fragment key={index}>
+          <circle
+            cx={fmt(x)}
+            cy={fmt(y)}
+            r={8.5}
+            fill="var(--card)"
+            strokeWidth={1.5}
+            className={mark}
+            style={delay(420 + index * 90)}
+          />
+          <path
+            d={sparkle(x, y, 7)}
+            fill="currentColor"
+            stroke="none"
+            className={mark}
+            style={delay(440 + index * 90)}
+          />
+        </React.Fragment>
+      ))}
+    </svg>
+  );
+}
+
+/** One figure of the star chart behind the page: stars, and the lines between them. */
+const SKY_STARS: [x: number, y: number, r: number][] = [
+  [318, 58, 13],
+  [262, 112, 9],
+  [292, 196, 15],
+  [206, 232, 8],
+  [138, 196, 11],
+  [96, 282, 7],
+  [214, 330, 10],
+];
+const SKY_LINE = toPath(SKY_STARS.map(([x, y]): Point => [x, y]));
+const SKY_DUST: Point[] = [
+  [360, 150],
+  [176, 74],
+  [240, 270],
+  [60, 220],
+  [150, 360],
+  [340, 290],
+  [110, 120],
+  [300, 380],
+];
+
+/** The star chart: a constellation, the circles of the celestial sphere, dust. */
+function StarChart({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <circle cx={230} cy={200} r={178} strokeWidth={1.4} />
+      <circle cx={230} cy={200} r={150} strokeWidth={0.9} strokeDasharray="3 7" />
+      <path d="M52 200 A178 70 0 0 0 408 200" strokeWidth={1} />
+      <path d={SKY_LINE} strokeWidth={1.6} />
+      {SKY_STARS.map(([x, y, r]) => (
+        <path key={`${x}-${y}`} d={sparkle(x, y, r)} fill="currentColor" stroke="none" />
+      ))}
+      {SKY_DUST.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={2.2} fill="currentColor" stroke="none" />
+      ))}
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
 /* The three slots                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -673,6 +825,7 @@ export function UniverseMark({
   if (universe === "onepiece") return <DevilFruitMark className={className} />;
   if (universe === "towerofgod") return <BaangMark className={className} />;
   if (universe === "pokemon") return <PokeBallMark className={className} />;
+  if (universe === "genshin") return <VisionMark className={className} />;
   return (
     <span
       aria-hidden
@@ -770,6 +923,13 @@ export function UniverseBackdrop({
       </div>
     );
   }
+  if (universe === "genshin") {
+    return (
+      <div className={layer} aria-hidden>
+        <StarChart className="universe-backdrop__sky" />
+      </div>
+    );
+  }
   return null;
 }
 
@@ -800,6 +960,8 @@ export function UniverseSeal({
       <ShinsuFrame charged={won} />
     ) : universe === "pokemon" ? (
       <PokeBallFrame caught={won} />
+    ) : universe === "genshin" ? (
+      <ConstellationFrame lit={won} />
     ) : (
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
         <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
@@ -810,7 +972,8 @@ export function UniverseSeal({
     universe === "naruto" ||
     universe === "onepiece" ||
     universe === "towerofgod" ||
-    universe === "pokemon";
+    universe === "pokemon" ||
+    universe === "genshin";
   return (
     <div
       className={cn(
@@ -886,6 +1049,16 @@ export function UniverseMotif({
       <PokeBallOutline
         className={cn(
           "absolute -right-[16%] -bottom-[46%] h-[150%] w-auto rotate-[-18deg]",
+          className,
+        )}
+      />
+    );
+  }
+  if (universe === "genshin") {
+    return (
+      <StarChart
+        className={cn(
+          "absolute -top-[30%] -right-[12%] h-[160%] w-auto",
           className,
         )}
       />

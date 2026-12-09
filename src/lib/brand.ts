@@ -5,7 +5,7 @@
  * and whatever favicon is already showing.
  */
 
-const BRANDED = new Set(["naruto", "onepiece", "towerofgod", "pokemon"]);
+const BRANDED = new Set(["naruto", "onepiece", "towerofgod", "pokemon", "genshin"]);
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 

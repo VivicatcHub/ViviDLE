@@ -9,6 +9,7 @@ wikis and AniList, then asks, change by change, what to apply.
 | `sync_onepiece.py`    | One Piece    | [One Piece Wiki](https://onepiece.fandom.com) + [FR](https://onepiece.fandom.com/fr)                   |
 | `sync_towerofgod.py`  | Tower of God | [Tower of God Wiki](https://towerofgod.fandom.com) + [FR](https://towerofgod-univers.fandom.com/fr)    |
 | `sync_pokemon.py`     | Pokémon      | [PokéAPI](https://pokeapi.co) (no wiki, no AniList: see [below](#pokémon))                             |
+| `sync_genshin.py`     | Genshin Impact | [Genshin Impact Wiki](https://genshin-impact.fandom.com) + [FR](https://genshin-impact.fandom.com/fr), [Project Amber](https://gi.yatta.moe) (EN + FR) |
 
 ```bash
 cd scripts/data
@@ -60,7 +61,8 @@ change (plus « ✎ Autre… » to type your own value), buttons for a whole cha
 filters by field and by name. Each section is sent with « Valider la section » and the next one is
 computed; « Arrêter ici » is the terminal's `q`.
 
-`--yes` applies everything except remembered refusals. `--reset-decisions` forgets them. A refusal
+`--yes` applies everything except remembered refusals, without a question: the non-interactive
+"accept all" (what built the Genshin Impact roster from an empty `characters.json` with `--all --yes`). `--reset-decisions` forgets them. A refusal
 is for that exact value: if the wiki later says something else, the question comes back.
 
 **Another value** (`m`, « ✎ Autre… » in the browser): yes, but with what you write. A list is typed one
@@ -94,7 +96,8 @@ remembered as refused (unless you typed that same value), so the next run does n
   and number of language editions (1 each), as percentile ranks; the N best are Easy (`--easy`, by
   default 84 Naruto, 75 One Piece, 57 Tower of God). These weights put 84 % of the hand-made levels of
   December 2026 back at their level. When Hard outnumbers Easy more than twice, the run suggests a third
-  level (the game does not have one yet).
+  level (the game does not have one yet). An Easy-only universe (`"difficulty": {"levels": [1]}` in
+  its config, Genshin Impact) rates everyone Easy.
 
 Each script's opening comment says where each of its fields comes from.
 
