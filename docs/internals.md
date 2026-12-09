@@ -14,8 +14,14 @@ by id, so two games of one kind never share state.
   and the backstage page all write it there. A new way of writing one (a name in the other
   language, say) is one entry in `CLUE_STYLES`, picked with the game's `clue`; its `accepts()` says
   which other characters the clue cannot tell from the answer.
+- A clue style can also narrow its game's pool (`eligible()`: the `translation` clue skips names
+  that read the same in every language; it must not depend on the player's language) and restrict
+  the search box to the displayed name (`nameOnly`). `gameRoster()` and the tour's demo cast follow
+  `eligible()`; `ValueGame` passes `nameOnly` to `CharacterSearch`.
 - A picture is drawn by `PictureStage` and `PictureLayer` (`src/components/Picture.tsx`) with
-  `pictureStyle()` from `src/lib/picture.ts`, the same in the game, the tour and the backstage.
+  `pictureStyle()` from `src/lib/picture.ts`, the same in the game, the tour and the backstage. A
+  zoom with `anchor: "opaque"` reads the picture's alpha through a 48 px canvas once per picture
+  (`useZoomAnchor()`), moves the anchor with `opaqueAnchor()`, and stays hidden until it has.
 - A game without a universe name falls back on the app's words for its kind and effect
   (`games.<words>` in the catalogues: `classic`, `value`, `hidden`, `zoomed`, `silhouette`,
   `picture`).
@@ -241,10 +247,10 @@ without its full version a tap away: a Vivre Card tile opens the card, a game ta
 
 Every character carries a `difficulty`, and each level is played as its own game:
 
-| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God |
-| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ |
-| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           |
-| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          |
+| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God | Pokémon            |
+| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ | ------------------ |
+| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           | 151 (Generation I) |
+| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          | 874, + Easy's 151  |
 
 A difficulty is a **roster**, not a scoring rule: it decides which characters the answer is drawn
 from _and_ which ones the search box accepts. Each level keeps its own progress, distribution and
@@ -291,6 +297,12 @@ The app's own words are TypeScript catalogues in `src/i18n/locales/`:
 A universe's words (column labels and values) are JSON next to its data; see
 [Translating a universe](datasets.md#translating-a-universe).
 
+A universe whose characters change names with the language (Pokémon) lists them under `names`:
+`DatasetProvider` loads the roster through `localizeNames()` (`src/lib/names.ts`), which puts the
+player's language's name in `nameKey`, so every screen shows it without knowing; the search box
+indexes every language's name (`allNames()`), cached per character. See
+[Localised names](datasets.md#localised-names).
+
 ## Tests
 
 ```bash
@@ -314,3 +326,4 @@ itself):
 | `test/updates.test.ts`   | Who sees the update notes and when, the character diff, the shipped notes                                                              |
 | `test/games.test.ts`     | Game config defaults and errors, two games of a kind, picture effects, Easy-only and `hardIncludesEasy` (on `test/fixtures/engine.ts`) |
 | `test/universes.test.ts` | Picker address, visits and "New", a card's progress, where a pick leads                                                                |
+| `test/names.test.ts`     | Localised names, search in every language and `nameOnly`, the `translation` clue and its pool, the `opaque` zoom anchor                |

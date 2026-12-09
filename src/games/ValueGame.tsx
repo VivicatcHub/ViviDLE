@@ -13,7 +13,7 @@ import { useDataset } from "@/data/DatasetProvider";
 import { useDailyGame, usePuzzleDay } from "@/hooks/useDailyGame";
 import { gameDescription, gameShareHeader, gameTitle } from "@/i18n/labels";
 import { valueAttributeKey } from "@/lib/answers";
-import { clueAccepts, writeClue } from "@/lib/clues";
+import { clueAccepts, clueStyle, writeClue } from "@/lib/clues";
 import type { GameDef } from "@/lib/games";
 import { pickHints } from "@/lib/hints";
 import type { Character, Difficulty } from "@/lib/types";
@@ -61,6 +61,7 @@ export function ValueGame({
 
   const clue = writeClue({
     answer: game.answer,
+    config,
     attribute,
     game: def,
     localize: localizeValue,
@@ -124,6 +125,7 @@ export function ValueGame({
             characters={game.pool}
             config={config}
             onGuess={game.guess}
+            nameOnly={clueStyle(def).nameOnly}
           />
           {game.guesses.length > 0 && (
             <Button

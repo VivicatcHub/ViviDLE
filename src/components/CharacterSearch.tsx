@@ -24,6 +24,8 @@ interface CharacterSearchProps {
   onGuess: (character: Character) => void;
   disabled?: boolean;
   placeholder?: string;
+  /** Match the displayed name only (see `SearchOptions`). */
+  nameOnly?: boolean;
 }
 
 export function CharacterSearch({
@@ -32,6 +34,7 @@ export function CharacterSearch({
   onGuess,
   disabled,
   placeholder,
+  nameOnly = false,
 }: CharacterSearchProps) {
   const { t } = useTranslation();
   const datasetId = useDatasetId();
@@ -45,8 +48,8 @@ export function CharacterSearch({
   const [room, setRoom] = React.useState<number | null>(null);
 
   const suggestions = React.useMemo(
-    () => searchCharacters(characters, config, query),
-    [characters, config, query],
+    () => searchCharacters(characters, config, query, 8, { nameOnly }),
+    [characters, config, query, nameOnly],
   );
 
   React.useEffect(() => setHighlighted(0), [query]);
@@ -120,7 +123,8 @@ export function CharacterSearch({
     } else if (event.key === "Enter") {
       event.preventDefault();
       submit(
-        suggestions[highlighted] ?? findCharacter(characters, config, query),
+        suggestions[highlighted] ??
+          findCharacter(characters, config, query, { nameOnly }),
       );
     } else if (event.key === "Escape") {
       setOpen(false);

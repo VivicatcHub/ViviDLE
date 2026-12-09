@@ -119,13 +119,13 @@ describe("games: two of a kind", () => {
   it("writes each value game's clue its own way", () => {
     const answer = characters[0];
     const attributes = Object.fromEntries(config.attributes.map((a) => [a.key, a]));
-    const quote = writeClue({ answer, attribute: attributes.quote, game: gameDef(config, "value"), language: "en" });
+    const quote = writeClue({ answer, config, attribute: attributes.quote, game: gameDef(config, "value"), language: "en" });
     assert.deepEqual(quote, { text: "Line number 1", label: "Quote", quoted: true });
     // `clue: "quote"` quotes a field that isn't called `quote`.
-    const technique = writeClue({ answer, attribute: attributes.technique, game: gameDef(config, "technique"), language: "en" });
+    const technique = writeClue({ answer, config, attribute: attributes.technique, game: gameDef(config, "technique"), language: "en" });
     assert.deepEqual(technique, { text: "Technique 1", label: "Technique", quoted: true });
     const elementGame = { ...gameDef(config, "value"), settings: { kind: "value" as const, attributes: ["element"] } };
-    assert.equal(writeClue({ answer, attribute: attributes.element, game: elementGame, language: "en" }).quoted, false);
+    assert.equal(writeClue({ answer, config, attribute: attributes.element, game: elementGame, language: "en" }).quoted, false);
     // A twin with the same value is a right answer too.
     const twin = characters.find((c) => c.id !== answer.id && c.element === answer.element)!;
     assert.ok(clueAccepts(elementGame, twin, answer, attributes.element));

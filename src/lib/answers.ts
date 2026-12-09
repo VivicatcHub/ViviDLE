@@ -17,6 +17,7 @@
 
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // these modules directly — it resolves ESM specifiers verbatim.
+import { clueStyle } from "./clues.ts";
 import { hasValue } from "./compare.ts";
 import { dailyIndex, dailyPick, dayNumberFromISO } from "./daily.ts";
 import { levelRoster, universeLevels } from "./difficulty.ts";
@@ -98,7 +99,8 @@ export function gameRoster(
   difficulty: Difficulty,
   day: number,
 ): Character[] {
-  const { kind } = gameDef(config, game);
+  const def = gameDef(config, game);
+  const { kind } = def;
   const key =
     kind === "classic"
       ? null
@@ -106,9 +108,16 @@ export function gameRoster(
         ? valueAttributeKey(config, characters, game, difficulty, day)
         : gameImageKey(config, game);
   if (key === undefined) return [];
-  return remember(characters, `roster:${poolKey(config, difficulty)}:${key ?? "*"}`, () => {
+  // A clue that can't be about everyone (a name that reads the same in every
+  // language) narrows its own game's roster.
+  const eligible = kind === "value" ? clueStyle(def).eligible : undefined;
+  const scope = eligible ? `:${game}` : "";
+  return remember(characters, `roster:${poolKey(config, difficulty)}:${key ?? "*"}${scope}`, () => {
     const roster = pool(config, characters, difficulty);
-    return key === null ? roster : roster.filter((character) => hasValue(character[key]));
+    return roster.filter(
+      (character) =>
+        (key === null || hasValue(character[key])) && (!eligible || eligible(character, config)),
+    );
   });
 }
 

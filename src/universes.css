@@ -217,6 +217,75 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Pokémon — the Poké Ball.
+ * A plum night under a fuchsia accent (#d831b9 in index.json, hue 336°,
+ * clear of Tower of God's crimson and of the feedback colours); the Poké
+ * Ball behind the page; the house sans at its heaviest, a touch wide, for the
+ * chunky lettering of the games' titles.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="pokemon"],
+[data-skin="pokemon"] {
+  --display-face: "Archivo Variable", "Segoe UI", sans-serif;
+
+  --background: oklch(0.968 0.011 338);
+  --foreground: oklch(0.21 0.045 330);
+  --card: oklch(0.995 0.004 338);
+  --card-foreground: oklch(0.21 0.045 330);
+  --popover: oklch(0.997 0.003 338);
+  --popover-foreground: oklch(0.21 0.045 330);
+  --secondary: oklch(0.93 0.02 338);
+  --secondary-foreground: oklch(0.27 0.05 330);
+  --muted: oklch(0.935 0.017 338);
+  --muted-foreground: oklch(0.47 0.045 332);
+  --accent: oklch(0.915 0.028 338);
+  --accent-foreground: oklch(0.23 0.05 330);
+  --border: oklch(0.86 0.028 338);
+  --input: oklch(0.832 0.032 338);
+
+  --shell-foreground: oklch(0.2 0.06 330);
+  --primary-foreground: var(--shell-foreground);
+  --motif: oklch(0.4 0.12 336 / 0.07);
+}
+
+:root.dark[data-universe="pokemon"],
+.dark [data-skin="pokemon"] {
+  --background: oklch(0.165 0.032 332);
+  --foreground: oklch(0.956 0.011 338);
+  --card: oklch(0.205 0.04 332);
+  --card-foreground: oklch(0.956 0.011 338);
+  --popover: oklch(0.225 0.043 332);
+  --popover-foreground: oklch(0.956 0.011 338);
+  --secondary: oklch(0.255 0.045 332);
+  --secondary-foreground: oklch(0.956 0.011 338);
+  --muted: oklch(0.255 0.045 332);
+  --muted-foreground: oklch(0.74 0.04 338);
+  --accent: oklch(0.292 0.055 332);
+  --accent-foreground: oklch(0.956 0.011 338);
+  --border: oklch(0.83 0.07 338 / 15%);
+  --input: oklch(0.83 0.07 338 / 20%);
+
+  --primary-foreground: var(--shell-foreground);
+  --motif: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+:root[data-universe="pokemon"] .font-display,
+[data-skin="pokemon"] .font-display {
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: -0.005em;
+}
+
+:root[data-universe="pokemon"] body {
+  /* A spotlight from the lower left, where the ball rests. */
+  background-image: radial-gradient(
+    56rem 40rem at -4% 104%,
+    color-mix(in oklab, var(--primary) 12%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
  * The motif layer behind the page (UniverseBackdrop).
  * ------------------------------------------------------------------------- */
 
@@ -289,6 +358,17 @@
   height: 100%;
   width: auto;
   aspect-ratio: 120 / 600;
+}
+
+/* Pokémon: one great Poké Ball, half off the bottom-left corner, tilted. */
+.universe-backdrop__ball {
+  position: absolute;
+  bottom: calc(-0.34 * var(--ball-size));
+  left: calc(-0.3 * var(--ball-size));
+  --ball-size: min(80vmin, 46rem);
+  width: var(--ball-size);
+  height: var(--ball-size);
+  transform: rotate(-18deg);
 }
 
 /* One Piece: curls composed along both outer margins, densest near the

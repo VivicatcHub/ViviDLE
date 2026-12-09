@@ -93,7 +93,16 @@ export interface GameConfig extends GameNaming {
   levels?: number;
   /** Image: see {@link ImageFit}. Defaults to `cover`. */
   fit?: ImageFit;
+  /**
+   * Image, `zoom`: where the zoom starts. `fixed` (default) is one of six
+   * points of the square; `opaque` moves it onto the drawing itself, for
+   * artwork on a transparent background (see `opaqueAnchor()` in `picture.ts`).
+   */
+  anchor?: ZoomAnchorMode;
 }
+
+/** See {@link GameConfig.anchor}. */
+export type ZoomAnchorMode = "fixed" | "opaque";
 
 /**
  * The levels a universe plays. Without it: Easy and Hard, each its own roster.
@@ -116,6 +125,14 @@ export interface DatasetConfig {
   name: string;
   nameKey: string;
   imageKey: string;
+  /**
+   * Localised character names: language → the character field holding the
+   * name in it (`{ "en": "nameEn", "fr": "nameFr" }`). A character without
+   * that field is called by its `nameKey` in that language too. On load, the
+   * player's language's name becomes the `nameKey` everyone reads, and the
+   * search box accepts every language's. See `localizeNames()`.
+   */
+  names?: Record<string, string>;
   locales?: string[];
   attributes: AttributeDef[];
   /** The mini games, in tab order. See {@link GameConfig}. */

@@ -1,7 +1,7 @@
 # Datasets
 
 A universe is three JSON files in `public/data/<id>/`, plus one line in `public/data/index.json`.
-Nothing else in the app knows about Naruto, One Piece or Tower of God (bar the optional skin and logo:
+Nothing else in the app knows about Naruto, One Piece, Tower of God or Pokémon (bar the optional skin and logo:
 see [A colour per universe](#a-colour-per-universe)).
 
 - [Adding your own universe](#adding-your-own-universe)
@@ -54,6 +54,7 @@ if it drifts from the roster, so update it along with the characters.
   "nameKey": "name", // character field holding the display name
   "imageKey": "image", // character field holding the portrait URL
   "locales": ["fr"], // languages with a file in i18n/
+  // "names": { "en": "nameEn", "fr": "nameFr" }, // optional: see Localised names
   "attributes": [
     { "key": "village", "label": "Village", "type": "text" },
     { "key": "affiliations", "label": "Affiliations", "type": "list" },
@@ -127,11 +128,12 @@ played it. Any number of games works (all universes have four), several of one k
 | `tour`                          | all     | the welcome tour's sentence under the game's demo; defaults to the app's own for its kind      |
 | `attributes`                    | classic | the grid's columns                                                                             |
 | `attributes`                    | value   | the fields the clue is drawn from, one per day (each value game on its own seed)               |
-| `clue`                          | value   | how the clue is written: `attribute` (default) or `quote`; see `src/lib/clues.ts`              |
+| `clue`                          | value   | how the clue is written: `attribute` (default), `quote` or `translation`; see below            |
 | `effect`                        | image   | `blur` (default), `zoom`, `silhouette` or `none`                                               |
 | `imageKey`                      | image   | the character field holding the picture; defaults to the portrait                              |
 | `levels`                        | image   | misses it takes to reveal the picture; 6 by default                                            |
 | `fit`                           | image   | `cover` (default: cropped, kept to the top) or `contain` (whole, centred, with a margin)       |
+| `anchor`                        | zoom    | `fixed` (default: one of six points of the square) or `opaque` (moved onto the drawing)        |
 
 The four ids every universe started with need none of it: `classic` and `value` are their own
 kinds, `hidden` is a `blur` picture at the slug `blurred` and `zoomed` a `zoom` one. Any other id
@@ -144,7 +146,27 @@ must say its `kind`. The picture effects:
 | `silhouette` | drawn solid black                   | a step lighter, the picture itself at last | artwork on a transparent background, with `contain` |
 | `none`       | the picture as it is                | nothing: only the hints change             | a picture hard enough by itself                     |
 
-A silhouette stands on a pale spotlight in both themes, so the black shape always reads. Two value
+A silhouette stands on a pale spotlight in both themes, so the black shape always reads. A zoom on
+artwork with a transparent background takes `"anchor": "opaque"`: the picture is read through a
+canvas (its host must send CORS headers, as PokéAPI's sprites do) and the day's anchor moves to the
+nearest point whose first close-up is at least 70 % drawing, so the player never starts on empty
+background. Without CORS the anchor stays where it was.
+
+The clue styles (`src/lib/clues.ts`):
+
+| `clue`        | The card shows                                                     | A right answer                     |
+| ------------- | ------------------------------------------------------------------ | ---------------------------------- |
+| `attribute`   | the day's field, translated (quoted if the field is `quote`)       | anyone with the same value         |
+| `quote`       | the same, always in quotation marks                                | anyone with the same value         |
+| `translation` | the answer's name in another of the universe's [`names`](#localised-names) languages, labelled with that language (its English name on the French site, its French name on the English one) | the answer only |
+
+`translation` needs `names`, and `attributes` naming any filled field (the name column does). It
+only ever asks about characters whose names differ between languages beyond accents and case
+(Pikachu is Pikachu everywhere), the same pool whatever the player's language, and its search box
+takes the player's language's name only: no other language, no alias, or typing the clue back would
+win.
+
+Two value
 games, three picture games (a silhouette among them) and an Easy-only universe look like this:
 
 ```jsonc
@@ -231,8 +253,9 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
   are keyed there too.
 - Only list entries that actually differ. Proper nouns (Konohagakure, Akatsuki, East Blue) stay
   out, and the tests reject an entry that translates a value to itself.
-- Character **names** are never translated: they are what the search box indexes. French names
-  (Itachi Uchiwa, Baggy, Kobby…) are added as `aliases` instead.
+- Character **names** are not translated through `values`: they are what the search box indexes.
+  French spellings (Itachi Uchiwa, Baggy, Kobby…) are added as `aliases`, unless the universe
+  [localises its names](#localised-names).
 
 `games` is hand-written, keyed by game id like the config (`label`, `description`, `tour`): the
 data scripts that regenerate `fr.json` carry it over untouched.
@@ -245,8 +268,39 @@ data scripts that regenerate `fr.json` carry it over untouched.
 The other games keep the app's generic names, by kind and effect (_Personnage_, _Valeur_, _Flou_,
 _Zoom_, _Silhouette_, _Image_).
 
+Pokémon names its four games itself: _Pokémon_, _Silhouette_, _Zoom_ and _Langue inversée_
+(_Reverse language_ in English).
+
 A universe opts in with `"locales": ["fr"]`. A missing or broken file costs the translation, not the
 game: the universe falls back to its canonical text.
+
+### Localised names
+
+Where characters really change names with the language (Bulbasaur is Bulbizarre in French), the
+config lists the field holding each language's name:
+
+```jsonc
+"nameKey": "name", // the canonical name, English here
+"names": { "en": "nameEn", "fr": "nameFr" },
+```
+
+```json
+{ "id": 1, "name": "Bulbasaur", "nameFr": "Bulbizarre" },
+{ "id": 25, "name": "Pikachu" }
+```
+
+- A character without one of those fields is called by its `nameKey` in that language too, so the
+  data only spells out the names that differ (`nameEn` is in no character: it is always `name`).
+- On load (`localizeNames()` in `src/lib/names.ts`), the player's language's name becomes the
+  `nameKey`: the grid, the search box, the result card, the Vivre Card, the share text, the tour and
+  the backstage page all show it, with no change of their own. A language missing from `names`
+  keeps the canonical name.
+- The search box accepts every language's name, plus the `aliases`: an English player typing
+  "Bulbizarre" still finds Bulbasaur.
+- Ids, storage keys and daily answers never depend on a name: switching language renames the
+  characters, it never changes the day's answer.
+- A `names` field can't be the `nameKey` itself (it is overwritten on load). `npm test` checks that,
+  and that names are unique in every language.
 
 ## A colour per universe
 
@@ -272,7 +326,13 @@ logos from `brand/<id>.png`.
 
 ## Portraits
 
-Both universes point `image` at the wikis' own infobox art: the official MediaWiki thumbnail URL
+Pokémon points `image` at the official artwork PokéAPI lists for each species' default form
+(`sprites.other["official-artwork"].front_default`), hot-linked from the
+[PokeAPI/sprites](https://github.com/PokeAPI/sprites) repository on `raw.githubusercontent.com`. It
+serves any referer, or none, and sends `Access-Control-Allow-Origin: *`, which the zoom game's
+`opaque` anchor needs. The pictures are 475 px PNGs of 100–200 kB, loaded lazily.
+
+The wiki universes point `image` at the wikis' own infobox art: the official MediaWiki thumbnail URL
 (`…/scale-to-width-down/600` for Narutopedia, `/400` for the One Piece Wiki), **hot-linked** rather
 than copied.
 
@@ -307,13 +367,13 @@ hair; any `.png`/`.jpg` you drop in that folder is left alone.
 
 ## Data accuracy
 
-Every field comes from the Fandom wikis (English for the facts, French for the French words), not
-from memory. `scripts/data/sync_<universe>.py` reads them again, shows what changed and applies
+Every field comes from the Fandom wikis (English for the facts, French for the French words), or
+from PokéAPI for Pokémon, not from memory. `scripts/data/sync_<universe>.py` reads them again, shows what changed and applies
 what you accept: see [`scripts/data/README.md`](../scripts/data/README.md). The opening comment of
 each script lists where each of its fields comes from.
 
 Difficulty is a fame score (AniList favourites, wiki backlinks, article length, language editions):
-the best-known characters are Easy, the rest Hard.
+the best-known characters are Easy, the rest Hard. Pokémon goes by generation instead.
 
 ### Naruto: [Narutopedia](https://naruto.fandom.com)
 
@@ -358,3 +418,30 @@ A few values are genuinely unknown in canon and are stored as `—` or left out.
 - `quote` is an English quote that does not say the speaker's own name, with the French wiki's
   quote at the same chapter (or a French translation kept from before).
 - Portraits are the wiki's page images: webtoon panels, so some carry speech bubbles.
+
+### Pokémon: [PokéAPI](https://pokeapi.co)
+
+The 1025 species of the National Pokédex (to Scarlet & Violet), each in its default form only: no
+regional form, Mega Evolution or Gigantamax. The id is the National Pokédex number.
+
+| Field                | Source                                                                                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------- |
+| name, nameFr         | `pokemon-species` names in English and French; `nameFr` only where it differs                            |
+| image                | the default `pokemon`'s official artwork                                                                 |
+| type1, type2         | the default form's types in slot order; `None` for a single type                                         |
+| generation           | the species' generation, in PokéAPI's English ("Generation I"…), French from PokéAPI ("1re Génération")  |
+| stage                | depth in the `evolution-chain`: Base, Stage 1, Stage 2, or Doesn't evolve for a chain of one             |
+| color                | the Pokédex colour (`pokemon-color`), French from PokéAPI                                                |
+| height, weight       | the default form's, from decimetres and hectograms to m and kg                                           |
+| category             | the species' flags: Legendary, Mythical, Baby, else Regular (French words of the French games)           |
+| captureRate          | the species' capture rate, 3 to 255 (higher is easier); with `category`, what the Surprise column draws  |
+| difficulty           | Generation I is Easy; Generations II to IX are Hard, which also draws from Easy (`hardIncludesEasy`)     |
+| type icons           | `public/data/pokemon/assets/types/`: PokéAPI's Scarlet & Violet `symbol_icon` of each type               |
+
+- **Babies count as a stage.** The stage follows the evolution chain as the games record it, babies
+  included: Pichu is the Base, so Pikachu is Stage 1 and Raichu Stage 2. A branch keeps its depth
+  (every Eeveelution is Stage 1). A Pokémon whose chain holds only itself "Doesn't evolve".
+- Type, colour and generation words are PokéAPI's own French names. The stages and `None` follow the
+  French trading card game (De base, Niveau 1, Niveau 2, N'évolue pas, Aucun).
+- A species PokéAPI adds after n° 1025 is reported, not added: raise `SPECIES_COUNT` in the script
+  once you have decided to.

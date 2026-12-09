@@ -50,7 +50,13 @@ export function formatValue(
     const number =
       attribute.format === "compact" && typeof value === "number"
         ? compactNumber(value, attribute.locale)
-        : String(value);
+        : typeof value === "number" && !Number.isInteger(value)
+          ? // A decimal in the player's language: 0.7 m, 0,7 m.
+            new Intl.NumberFormat(attribute.locale ?? "en", {
+              maximumFractionDigits: 2,
+              useGrouping: false,
+            }).format(value)
+          : String(value);
     return attribute.unit ? `${number} ${attribute.unit}` : number;
   }
   return localize(String(value));

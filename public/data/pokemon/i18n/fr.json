@@ -1,0 +1,78 @@
+{
+  "attributes": {
+    "image": "Illustration",
+    "name": "Nom",
+    "generation": "Génération",
+    "stage": "Stade d'évolution",
+    "color": "Couleur Pokédex",
+    "height": "Taille",
+    "weight": "Poids",
+    "category": "Catégorie",
+    "captureRate": "Taux de capture"
+  },
+  "games": {
+    "classic": {
+      "label": "Pokémon",
+      "description": "Devine le Pokémon du jour : chaque essai montre ce qu'il a en commun avec lui."
+    },
+    "silhouette": {
+      "label": "Silhouette",
+      "description": "Quel est ce Pokémon ? Chaque erreur éclaircit un peu l'ombre.",
+      "tour": "Une forme noire : chaque erreur l'éclaircit, jusqu'à laisser voir l'illustration."
+    },
+    "zoomed": {
+      "description": "Un gros plan sur l'illustration : chaque erreur recule la caméra.",
+      "tour": "Tout près de l'illustration : chaque erreur recule la caméra."
+    },
+    "reverse": {
+      "label": "Langue inversée",
+      "description": "Quel Pokémon porte ce nom anglais ?",
+      "tour": "Son nom anglais sert d'indice : trouve-le en français. Seuls les noms français comptent ici."
+    }
+  },
+  "values": {
+    "Baby": "Bébé",
+    "Base": "De base",
+    "Black": "Noir",
+    "Blue": "Bleu",
+    "Brown": "Brun",
+    "Bug": "Insecte",
+    "Dark": "Ténèbres",
+    "Doesn't evolve": "N'évolue pas",
+    "Electric": "Électrik",
+    "Fairy": "Fée",
+    "Fighting": "Combat",
+    "Fire": "Feu",
+    "Flying": "Vol",
+    "Generation I": "1re Génération",
+    "Generation II": "2e Génération",
+    "Generation III": "3e Génération",
+    "Generation IV": "4e Génération",
+    "Generation IX": "9e Génération",
+    "Generation V": "5e Génération",
+    "Generation VI": "6e Génération",
+    "Generation VII": "7e Génération",
+    "Generation VIII": "8e Génération",
+    "Ghost": "Spectre",
+    "Grass": "Plante",
+    "Gray": "Gris",
+    "Green": "Vert",
+    "Ground": "Sol",
+    "Ice": "Glace",
+    "Legendary": "Légendaire",
+    "Mythical": "Fabuleux",
+    "None": "Aucun",
+    "Pink": "Rose",
+    "Psychic": "Psy",
+    "Purple": "Violet",
+    "Red": "Rouge",
+    "Regular": "Ordinaire",
+    "Rock": "Roche",
+    "Stage 1": "Niveau 1",
+    "Stage 2": "Niveau 2",
+    "Steel": "Acier",
+    "Water": "Eau",
+    "White": "Blanc",
+    "Yellow": "Jaune"
+  }
+}

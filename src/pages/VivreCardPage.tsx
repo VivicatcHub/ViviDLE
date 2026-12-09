@@ -261,7 +261,10 @@ function VivreCardBrowser() {
               <span className="text-muted-foreground w-24 shrink-0 text-xs leading-tight font-medium tracking-wide uppercase">
                 {attributeMap[key].label}
               </span>
-              {filterOptions[key].length > MAX_FILTER_CHIPS ? (
+              {/* Logos stay chips however many there are: they are small,
+                  and a list would lose them. */}
+              {filterOptions[key].length > MAX_FILTER_CHIPS &&
+              attributeMap[key].type !== "symbols" ? (
                 <div className="relative">
                   <select
                     value={filters[key] ?? ""}
