@@ -5,12 +5,40 @@ import { Eye, Lock } from "lucide-react";
 import { SymbolList } from "@/components/SymbolList";
 import { useDataset } from "@/data/DatasetProvider";
 import type { Hint } from "@/lib/hints";
-import { cn } from "@/lib/utils";
+import { assetUrl, cn } from "@/lib/utils";
 
 interface HintPanelProps {
   hints: Hint[];
   /** Wrong guesses so far — what unlocks each hint. */
   wrong: number;
+}
+
+/**
+ * A picture field as a hint (an attack's icon): drawn small on a dark tile in
+ * either theme, since game icons are often white line art.
+ */
+export function HintPicture({
+  hint,
+  className,
+}: {
+  hint: Hint;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex size-11 items-center justify-center rounded-lg bg-neutral-900 p-1 ring-1 ring-white/10",
+        className,
+      )}
+    >
+      <img
+        src={assetUrl(String(hint.raw))}
+        alt={hint.attribute.label}
+        draggable={false}
+        className="size-full object-contain"
+      />
+    </span>
+  );
 }
 
 /**
@@ -56,7 +84,9 @@ export function HintPanel({ hints, wrong }: HintPanelProps) {
                 {hint.attribute.label}
               </span>
               {revealed ? (
-                hint.attribute.type === "symbols" ? (
+                hint.attribute.type === "image" ? (
+                  <HintPicture hint={hint} />
+                ) : hint.attribute.type === "symbols" ? (
                   <SymbolList
                     value={hint.raw}
                     attribute={hint.attribute}

@@ -15,6 +15,7 @@ import {
 import { CharacterAvatar } from "@/components/CharacterAvatar";
 import { DifficultyDots } from "@/components/DifficultyDots";
 import { GameIcon } from "@/components/GameIcon";
+import { HintPicture } from "@/components/HintPanel";
 import { PictureLayer, PictureStage } from "@/components/Picture";
 import { SymbolList } from "@/components/SymbolList";
 import { clueText } from "@/components/ValueClue";
@@ -622,7 +623,9 @@ function GameHints({
       : kind === "classic"
         ? (settings.attributes ?? [])
         : [];
-  const hints = pickHints(character, config, game, attributeMap, exclude, localizeValue);
+  // A hint built on the clue ("{clue}Icon") follows the first field this character fills.
+  const clue = kind === "value" ? exclude[0] : undefined;
+  const hints = pickHints(character, config, game, attributeMap, exclude, localizeValue, clue);
   // On Hard, the Surprise column compares one more field on each guessed row.
   const day = usePuzzleDay();
   const surprise = kind === "classic" ? surpriseAttribute(config, character, day) : undefined;
@@ -643,7 +646,9 @@ function GameHints({
               </span>
               <span>
                 <span className="text-muted-foreground">{hint.attribute.label} : </span>
-                {hint.attribute.type === "symbols" ? (
+                {hint.attribute.type === "image" ? (
+                  <HintPicture hint={hint} className="size-8 align-middle" />
+                ) : hint.attribute.type === "symbols" ? (
                   <SymbolList
                     value={hint.raw}
                     attribute={hint.attribute}

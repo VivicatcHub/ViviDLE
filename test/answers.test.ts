@@ -4,7 +4,7 @@ import { describe, it } from "node:test";
 
 import { dailyAnswers, DISTINCT_FROM, gameRoster } from "../src/lib/answers.ts";
 import { dailyIndex } from "../src/lib/daily.ts";
-import { DIFFICULTIES } from "../src/lib/difficulty.ts";
+import { DIFFICULTIES, universeLevels } from "../src/lib/difficulty.ts";
 import { gameIds } from "../src/lib/games.ts";
 import type { Character, DatasetConfig } from "../src/lib/types.ts";
 
@@ -18,7 +18,8 @@ for (const { id } of index.datasets) {
   // The app sorts the roster by id; the deal indexes into that order.
   const characters = read<Character[]>(`${id}/characters.json`).sort((a, b) => a.id - b.id);
 
-  for (const { level, slug } of DIFFICULTIES) {
+  // Only the levels the universe plays: an Easy-only one has no Hard deal to check.
+  for (const { level, slug } of DIFFICULTIES.filter(({ level }) => universeLevels(config).includes(level))) {
     describe(`${id} · ${slug}`, () => {
       it("never gives two games the same character on one day", () => {
         for (let day = DISTINCT_FROM; day < DISTINCT_FROM + DAYS; day += 1) {

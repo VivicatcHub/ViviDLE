@@ -18,6 +18,12 @@
       "name": "Tower of God",
       "color": "#e01a4f",
       "counts": { "easy": 57, "hard": 123 }
+    },
+    {
+      "id": "genshin",
+      "name": "Genshin Impact",
+      "color": "#3b5bdb",
+      "counts": { "easy": 124, "hard": 0 }
     }
   ]
 }

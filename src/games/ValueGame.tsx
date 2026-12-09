@@ -76,6 +76,7 @@ export function ValueGame({
         attributeMap,
         attribute ? [attribute.key] : [],
         localizeValue,
+        attribute?.key,
       ),
     [game.answer, config, def.id, attributeMap, attribute, localizeValue],
   );

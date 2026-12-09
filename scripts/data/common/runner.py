@@ -774,6 +774,9 @@ class State:
 
     # -- difficulty
     def difficulty_groups(self, easy_count):
+        # An Easy-only universe (config.json "difficulty": {"levels": [1]}) rates everyone Easy.
+        if (self.game.config.get("difficulty") or {}).get("levels") == [1]:
+            easy_count = len(self.characters)
         ranked, fixed = {}, []
         for c in self.characters:
             rec = self.record_of(c)

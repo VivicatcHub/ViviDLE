@@ -4,6 +4,7 @@ import { describe, it } from "node:test";
 
 import { charactersAt, universeLevels } from "../src/lib/difficulty.ts";
 import { gameConfigErrors } from "../src/lib/games.ts";
+import { CLUE_PLACEHOLDER, resolveHintKey } from "../src/lib/hints.ts";
 import { normalize } from "../src/lib/search.ts";
 import { parseHex } from "../src/lib/theme.ts";
 import { isReservedSegment, PICKER_SEGMENT } from "../src/lib/universes.ts";
@@ -85,7 +86,14 @@ for (const { id } of index.datasets) {
         ...Object.values(config.games).flatMap((game) => game.attributes ?? []),
         ...Object.values(config.games).flatMap((game) => (game.imageKey ? [game.imageKey] : [])),
         ...(config.hints ?? []),
-        ...Object.values(config.games).flatMap((game) => game.hints ?? []),
+        // A key built on the clue ("{clue}Icon") must exist for every field the game draws its clue from.
+        ...Object.values(config.games).flatMap((game) =>
+          (game.hints ?? []).flatMap((key) =>
+            key.includes(CLUE_PLACEHOLDER)
+              ? (game.attributes ?? []).map((clue) => resolveHintKey(key, clue) as string)
+              : [key],
+          ),
+        ),
         ...(config.vivreCard?.highlight ?? []),
         ...(config.vivreCard?.filters ?? []),
       ];

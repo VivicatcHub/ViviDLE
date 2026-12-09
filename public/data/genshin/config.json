@@ -1,0 +1,220 @@
+{
+  "id": "genshin",
+  "name": "Genshin Impact",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    {
+      "key": "element",
+      "label": "Element",
+      "type": "symbols",
+      "icon": "✨",
+      "symbols": {
+        "Anemo": "/data/genshin/assets/element-anemo.png",
+        "Cryo": "/data/genshin/assets/element-cryo.png",
+        "Dendro": "/data/genshin/assets/element-dendro.png",
+        "Electro": "/data/genshin/assets/element-electro.png",
+        "Geo": "/data/genshin/assets/element-geo.png",
+        "Hydro": "/data/genshin/assets/element-hydro.png",
+        "Pyro": "/data/genshin/assets/element-pyro.png"
+      }
+    },
+    {
+      "key": "weapon",
+      "label": "Weapon",
+      "type": "symbols",
+      "icon": "⚔️",
+      "symbols": {
+        "Bow": "/data/genshin/assets/weapon-bow.png",
+        "Catalyst": "/data/genshin/assets/weapon-catalyst.png",
+        "Claymore": "/data/genshin/assets/weapon-claymore.png",
+        "Polearm": "/data/genshin/assets/weapon-polearm.png",
+        "Sword": "/data/genshin/assets/weapon-sword.png"
+      }
+    },
+    {
+      "key": "region",
+      "label": "Region",
+      "type": "symbols",
+      "icon": "🗺️",
+      "symbols": {
+        "Fontaine": "/data/genshin/assets/region-fontaine.png",
+        "Inazuma": "/data/genshin/assets/region-inazuma.png",
+        "Liyue": "/data/genshin/assets/region-liyue.png",
+        "Mondstadt": "/data/genshin/assets/region-mondstadt.png",
+        "Natlan": "/data/genshin/assets/region-natlan.png",
+        "Nod-Krai": "/data/genshin/assets/region-nod-krai.png",
+        "Snezhnaya": "/data/genshin/assets/region-snezhnaya.png",
+        "Sumeru": "/data/genshin/assets/region-sumeru.png",
+        "Unknown": "/data/genshin/assets/region-unknown.png"
+      }
+    },
+    {
+      "key": "rarity",
+      "label": "Rarity",
+      "type": "ordinal",
+      "icon": "⭐",
+      "order": ["4★", "5★"]
+    },
+    { "key": "body", "label": "Body type", "type": "text", "icon": "🧍" },
+    {
+      "key": "version",
+      "timeline": true,
+      "label": "Release version",
+      "type": "ordinal",
+      "icon": "📅",
+      "order": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "3.0",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "4.0",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8",
+        "Luna I",
+        "Luna II",
+        "Luna III",
+        "Luna IV",
+        "Luna V",
+        "Luna VI",
+        "Luna VII",
+        "Luna VIII",
+        "7.0",
+        "7.1",
+        "7.2"
+      ]
+    },
+    {
+      "key": "ascension",
+      "label": "Ascension stat",
+      "type": "text",
+      "icon": "📈"
+    },
+    { "key": "title", "label": "Title", "type": "text", "icon": "🏷️" },
+    {
+      "key": "skill",
+      "label": "Elemental Skill",
+      "type": "text",
+      "icon": "🌀"
+    },
+    {
+      "key": "burst",
+      "label": "Elemental Burst",
+      "type": "text",
+      "icon": "💥"
+    },
+    { "key": "splash", "label": "Wish art", "type": "image", "icon": "🖼️" },
+    {
+      "key": "constellation",
+      "label": "Constellation",
+      "type": "image",
+      "icon": "✨"
+    },
+    {
+      "key": "skillIcon",
+      "label": "Skill icon",
+      "type": "image",
+      "icon": "🌀"
+    },
+    {
+      "key": "burstIcon",
+      "label": "Burst icon",
+      "type": "image",
+      "icon": "💥"
+    }
+  ],
+  "games": {
+    "classic": {
+      "label": "Character",
+      "description": "Green: exact. Yellow: partial. Arrows: higher or lower.",
+      "tour": "Name any playable character: element, weapon, region, rarity, body type, version and ascension stat each say how close you are. An arrow points to a newer or older version, a rarer or commoner star.",
+      "hints": ["title", "skill"],
+      "attributes": [
+        "image",
+        "name",
+        "element",
+        "weapon",
+        "region",
+        "rarity",
+        "body",
+        "version",
+        "ascension"
+      ]
+    },
+    "hidden": {
+      "label": "Blurred",
+      "description": "Whose wish art is this? Each miss sharpens it.",
+      "tour": "A character's wish art, blurred. Every wrong guess makes it a little sharper.",
+      "imageKey": "splash",
+      "fit": "contain",
+      "hints": ["weapon", "region", "title"],
+      "levels": 6
+    },
+    "constellation": {
+      "kind": "image",
+      "effect": "none",
+      "fit": "contain",
+      "imageKey": "constellation",
+      "icon": "star",
+      "label": "Constellation",
+      "description": "Whose constellation is this?",
+      "tour": "A constellation's star chart, nameless, in full from the start. Hints come after a few misses.",
+      "hints": ["element", "region", "weapon"]
+    },
+    "attack": {
+      "kind": "value",
+      "icon": "swords",
+      "label": "Attack",
+      "description": "Whose Elemental Skill or Burst is this?",
+      "tour": "The name of an Elemental Skill or Burst: whose is it? Later on, a hint shows its icon.",
+      "hints": ["weapon", "region", "{clue}Icon"],
+      "attributes": ["skill", "burst"]
+    }
+  },
+  "difficulty": { "levels": [1] },
+  "hints": ["rarity", "version", "body"],
+  "vivreCard": {
+    "subtitle": "region",
+    "highlight": ["element", "weapon", "region", "rarity", "version"],
+    "filters": ["element", "weapon", "region", "rarity"]
+  }
+}

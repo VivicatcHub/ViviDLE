@@ -217,6 +217,81 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Genshin Impact — the night sky of Teyvat.
+ * Every neutral tinted from the indigo of a constellation screen; a band of
+ * night with the logo's cream-and-gold ink; the house sans in small caps, the
+ * way the wordmark sets its letters. The accent (#3b5bdb in index.json) sits
+ * at hue 268°.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="genshin"],
+[data-skin="genshin"] {
+  --display-face: "Archivo Variable", "Segoe UI", sans-serif;
+
+  --background: oklch(0.967 0.011 272);
+  --foreground: oklch(0.22 0.05 274);
+  --card: oklch(0.994 0.004 272);
+  --card-foreground: oklch(0.22 0.05 274);
+  --popover: oklch(0.996 0.003 272);
+  --popover-foreground: oklch(0.22 0.05 274);
+  --secondary: oklch(0.929 0.02 272);
+  --secondary-foreground: oklch(0.28 0.05 274);
+  --muted: oklch(0.933 0.018 272);
+  --muted-foreground: oklch(0.47 0.045 274);
+  --accent: oklch(0.913 0.028 272);
+  --accent-foreground: oklch(0.24 0.05 274);
+  --border: oklch(0.858 0.028 272);
+  --input: oklch(0.83 0.032 272);
+
+  /* The band: night over Teyvat, the wordmark's cream-gold ink. */
+  --shell: oklch(0.3 0.1 274);
+  --shell-foreground: oklch(0.93 0.055 88);
+  --motif: oklch(0.38 0.1 272 / 0.08);
+}
+
+:root.dark[data-universe="genshin"],
+.dark [data-skin="genshin"] {
+  --background: oklch(0.165 0.035 274);
+  --foreground: oklch(0.955 0.012 272);
+  --card: oklch(0.205 0.042 274);
+  --card-foreground: oklch(0.955 0.012 272);
+  --popover: oklch(0.225 0.045 274);
+  --popover-foreground: oklch(0.955 0.012 272);
+  --secondary: oklch(0.255 0.045 274);
+  --secondary-foreground: oklch(0.955 0.012 272);
+  --muted: oklch(0.255 0.045 274);
+  --muted-foreground: oklch(0.74 0.04 272);
+  --accent: oklch(0.29 0.055 274);
+  --accent-foreground: oklch(0.955 0.012 272);
+  --border: oklch(0.82 0.07 272 / 15%);
+  --input: oklch(0.82 0.07 272 / 20%);
+
+  --shell: oklch(0.27 0.085 274);
+  --motif: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+/* A night band: native controls in it go dark too. */
+:root[data-universe="genshin"] .shell {
+  color-scheme: dark;
+}
+
+:root[data-universe="genshin"] .font-display,
+[data-skin="genshin"] .font-display {
+  font-variant-caps: small-caps;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+:root[data-universe="genshin"] body {
+  /* Starlight gathering at the top of the sky. */
+  background-image: radial-gradient(
+    64rem 36rem at 50% -12%,
+    color-mix(in oklab, var(--primary) 13%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
  * The motif layer behind the page (UniverseBackdrop).
  * ------------------------------------------------------------------------- */
 
@@ -289,6 +364,16 @@
   height: 100%;
   width: auto;
   aspect-ratio: 120 / 600;
+}
+
+/* Genshin Impact: a constellation chart across the top-right of the sky. */
+.universe-backdrop__sky {
+  position: absolute;
+  top: calc(-0.08 * var(--sky-size));
+  right: calc(-0.12 * var(--sky-size));
+  --sky-size: min(84vmin, 50rem);
+  width: var(--sky-size);
+  height: var(--sky-size);
 }
 
 /* One Piece: curls composed along both outer margins, densest near the
