@@ -128,11 +128,12 @@ function Cell({
           localize={localize}
           className={cn(
             "justify-center gap-0.5",
-            count === 1 && "size-full flex-nowrap",
+            // Out of the flow, so the picture never stretches the row.
+            count === 1 && "absolute inset-2 flex-nowrap sm:inset-2.5",
           )}
           iconClassName={
             count === 1
-              ? "size-full p-0.5"
+              ? "size-full min-h-0 min-w-0"
               : count === 2
                 ? "size-6 sm:size-8"
                 : "size-5"
