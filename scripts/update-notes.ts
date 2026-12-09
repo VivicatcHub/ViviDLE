@@ -108,7 +108,11 @@ for (const { id: universe, name } of index.datasets) {
   const old = gitShow(base, path);
   const before = old ? (JSON.parse(old) as { id: number }[]) : [];
 
-  const changes = diffCharacters(before, after, { nameKey: config.nameKey, imageKey: config.imageKey });
+  // A universe new since the base: its whole roster is the news, not a list of
+  // a thousand "joined" characters; the gameplay notes announce it.
+  const changes = old
+    ? diffCharacters(before, after, { nameKey: config.nameKey, imageKey: config.imageKey })
+    : { added: [], removed: [], changed: [] };
   const note = keepText ? previous?.characters?.[universe]?.note : undefined;
   if (note) changes.note = note;
   characters[universe] = changes;
@@ -116,6 +120,7 @@ for (const { id: universe, name } of index.datasets) {
   const fields = new Map<string, number>();
   for (const { fields: list } of changes.changed) for (const { key } of list) fields.set(key, (fields.get(key) ?? 0) + 1);
   console.log(
+    (old ? "" : "(new universe) ") +
     `${name}: +${changes.added.length} added, −${changes.removed.length} removed, ${changes.changed.length} changed` +
       (fields.size ? ` (${[...fields].map(([key, count]) => `${key} ×${count}`).join(", ")})` : ""),
   );

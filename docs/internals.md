@@ -114,7 +114,8 @@ Preparing an update:
    the update after today (`--id` to choose), and writes the `characters` part. A new id drops the
    previous gameplay notes (unless edited since the last commit) and deletes
    `public/data/updates/<old id>/`. Run again under the same id, it keeps its start commit, the
-   gameplay and the notes, and only recomputes the characters.
+   gameplay and the notes, and only recomputes the characters. A universe that did not exist at
+   the start commit lists no characters: announce it in the gameplay notes instead.
 2. Write the gameplay notes in French and English — only what players see, nothing dev-only — and
    a `note` per universe if the changes need a word. Pictures go in `public/data/updates/<id>/`,
    taken in dark mode, one per universe: `"image": { "naruto": "…", "onepiece": "…" }` (a
