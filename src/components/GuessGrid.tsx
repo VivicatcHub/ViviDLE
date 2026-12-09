@@ -13,7 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useDataset } from "@/data/DatasetProvider";
-import { formatValue, type CellResult } from "@/lib/compare";
+import { formatValue, toList, type CellResult } from "@/lib/compare";
 import {
   explainCell,
   summarizeColumn,
@@ -117,14 +117,26 @@ function Cell({
   };
 
   if (attribute.type === "symbols") {
+    // A lone logo (a weapon, a region, one type) fills the cell; several
+    // share it, smaller as they get more.
+    const count = toList(character[attribute.key]).length;
     return (
       <Element {...common} title={label} className={classes}>
         <SymbolList
           value={character[attribute.key]}
           attribute={attribute}
           localize={localize}
-          className="justify-center gap-0.5"
-          iconClassName="size-5"
+          className={cn(
+            "justify-center gap-0.5",
+            count === 1 && "size-full flex-nowrap",
+          )}
+          iconClassName={
+            count === 1
+              ? "size-full p-0.5"
+              : count === 2
+                ? "size-6 sm:size-8"
+                : "size-5"
+          }
         />
       </Element>
     );
