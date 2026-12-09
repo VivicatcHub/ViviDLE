@@ -111,17 +111,12 @@ export function isFirstVisit(
   return !ids.some((id) => hasVisited(id, storage));
 }
 
-/**
- * The universes to badge "New": those never opened, but only for someone who
- * has opened another one. A first-time visitor has been nowhere, and a badge
- * on every card says nothing.
- */
+/** The universes to badge "New": every one this player has never opened. */
 export function newUniverses(
   ids: readonly string[],
   storage: Store = localStorage,
 ): Set<string> {
-  const unseen = ids.filter((id) => !hasVisited(id, storage));
-  return new Set(unseen.length < ids.length ? unseen : []);
+  return new Set(ids.filter((id) => !hasVisited(id, storage)));
 }
 
 /* ------------------------------------------------------------------------ */

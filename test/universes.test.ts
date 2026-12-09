@@ -64,8 +64,8 @@ describe("visits", () => {
     const store = storage();
     assert.ok(isFirstVisit(IDS, store));
     assert.ok(!hasVisited("naruto", store));
-    // Everything is new to them, so nothing is badged.
-    assert.deepEqual([...newUniverses(IDS, store)], []);
+    // Everything is new to them, and every card says so.
+    assert.deepEqual([...newUniverses(IDS, store)], [...IDS]);
   });
 
   it("records each universe opened, once", () => {

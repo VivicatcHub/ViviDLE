@@ -65,9 +65,8 @@ against `index.json` by `test/datasets.test.ts`), along with the old universe-le
   [datasets](datasets.md#adding-your-own-universe)).
 - **New.** Opening a universe adds it to `vividle:visited`. The last universe played, or anything
   stored under `vividle:<dataset>:` (progress, stats, found characters, the tour), counts as a visit
-  too, so players from before the picker see no badges. A universe never visited wears "New", but
-  only for someone who has visited another one: on a first visit everything is new, and a badge on
-  every card would say nothing. `newUniverses()`.
+  too, so players from before the picker see no badges. A universe never visited wears "New", on a
+  first visit too (every card then). `newUniverses()`.
 - Each card is scoped to its universe with `data-skin` (see
   [A colour per universe](datasets.md#a-colour-per-universe)); the accent is a per-card stylesheet
   from `scopedThemeStylesheet()`.
