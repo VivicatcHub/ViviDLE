@@ -218,8 +218,8 @@
 
 /* ---------------------------------------------------------------------------
  * Pokémon — the Poké Ball.
- * A plum night under a fuchsia accent (#d831b9 in index.json, hue 336°,
- * clear of Tower of God's crimson and of the feedback colours); the Poké
+ * A violet night under a violet accent (#9333ea in index.json, hue 302°,
+ * clear of the feedback colours); the Poké
  * Ball behind the page; the house sans at its heaviest, a touch wide, for the
  * chunky lettering of the games' titles.
  * ------------------------------------------------------------------------- */
@@ -228,42 +228,42 @@
 [data-skin="pokemon"] {
   --display-face: "Archivo Variable", "Segoe UI", sans-serif;
 
-  --background: oklch(0.968 0.011 338);
-  --foreground: oklch(0.21 0.045 330);
-  --card: oklch(0.995 0.004 338);
-  --card-foreground: oklch(0.21 0.045 330);
-  --popover: oklch(0.997 0.003 338);
-  --popover-foreground: oklch(0.21 0.045 330);
-  --secondary: oklch(0.93 0.02 338);
-  --secondary-foreground: oklch(0.27 0.05 330);
-  --muted: oklch(0.935 0.017 338);
-  --muted-foreground: oklch(0.47 0.045 332);
-  --accent: oklch(0.915 0.028 338);
-  --accent-foreground: oklch(0.23 0.05 330);
-  --border: oklch(0.86 0.028 338);
-  --input: oklch(0.832 0.032 338);
+  --background: oklch(0.968 0.011 305);
+  --foreground: oklch(0.21 0.045 300);
+  --card: oklch(0.995 0.004 305);
+  --card-foreground: oklch(0.21 0.045 300);
+  --popover: oklch(0.997 0.003 305);
+  --popover-foreground: oklch(0.21 0.045 300);
+  --secondary: oklch(0.93 0.02 305);
+  --secondary-foreground: oklch(0.27 0.05 300);
+  --muted: oklch(0.935 0.017 305);
+  --muted-foreground: oklch(0.47 0.045 300);
+  --accent: oklch(0.915 0.028 305);
+  --accent-foreground: oklch(0.23 0.05 300);
+  --border: oklch(0.86 0.028 305);
+  --input: oklch(0.832 0.032 305);
 
-  --shell-foreground: oklch(0.2 0.06 330);
+  --shell-foreground: oklch(0.2 0.06 300);
   --primary-foreground: var(--shell-foreground);
-  --motif: oklch(0.4 0.12 336 / 0.07);
+  --motif: oklch(0.4 0.12 302 / 0.07);
 }
 
 :root.dark[data-universe="pokemon"],
 .dark [data-skin="pokemon"] {
-  --background: oklch(0.165 0.032 332);
-  --foreground: oklch(0.956 0.011 338);
-  --card: oklch(0.205 0.04 332);
-  --card-foreground: oklch(0.956 0.011 338);
-  --popover: oklch(0.225 0.043 332);
-  --popover-foreground: oklch(0.956 0.011 338);
-  --secondary: oklch(0.255 0.045 332);
-  --secondary-foreground: oklch(0.956 0.011 338);
-  --muted: oklch(0.255 0.045 332);
-  --muted-foreground: oklch(0.74 0.04 338);
-  --accent: oklch(0.292 0.055 332);
-  --accent-foreground: oklch(0.956 0.011 338);
-  --border: oklch(0.83 0.07 338 / 15%);
-  --input: oklch(0.83 0.07 338 / 20%);
+  --background: oklch(0.165 0.032 300);
+  --foreground: oklch(0.956 0.011 305);
+  --card: oklch(0.205 0.04 300);
+  --card-foreground: oklch(0.956 0.011 305);
+  --popover: oklch(0.225 0.043 300);
+  --popover-foreground: oklch(0.956 0.011 305);
+  --secondary: oklch(0.255 0.045 300);
+  --secondary-foreground: oklch(0.956 0.011 305);
+  --muted: oklch(0.255 0.045 300);
+  --muted-foreground: oklch(0.74 0.04 305);
+  --accent: oklch(0.292 0.055 300);
+  --accent-foreground: oklch(0.956 0.011 305);
+  --border: oklch(0.83 0.07 305 / 15%);
+  --input: oklch(0.83 0.07 305 / 20%);
 
   --primary-foreground: var(--shell-foreground);
   --motif: color-mix(in oklab, var(--primary) 8%, transparent);
@@ -362,8 +362,8 @@
 
 /* ---------------------------------------------------------------------------
  * Demon Slayer — wisteria and Nichirin steel.
- * Neutrals tinted with the wisteria demons can't stand (hue 302, the accent
- * #9333ea in index.json); a night of the same violet in dark; the house sans
+ * Neutrals tinted with Nezuko's pink (hue 336, the accent #d831b9 in
+ * index.json); a night of the same pink in dark; the house sans
  * drawn narrow and heavy like a blade for display.
  * ------------------------------------------------------------------------- */
 
@@ -371,44 +371,44 @@
 [data-skin="demonslayer"] {
   --display-face: "Archivo Variable", "Segoe UI", sans-serif;
 
-  --background: oklch(0.968 0.011 305);
-  --foreground: oklch(0.21 0.04 300);
-  --card: oklch(0.994 0.004 305);
-  --card-foreground: oklch(0.21 0.04 300);
-  --popover: oklch(0.996 0.003 305);
-  --popover-foreground: oklch(0.21 0.04 300);
-  --secondary: oklch(0.93 0.02 305);
-  --secondary-foreground: oklch(0.27 0.045 300);
-  --muted: oklch(0.934 0.018 305);
-  --muted-foreground: oklch(0.47 0.045 300);
-  --accent: oklch(0.913 0.028 305);
-  --accent-foreground: oklch(0.23 0.045 300);
-  --border: oklch(0.86 0.028 305);
-  --input: oklch(0.83 0.032 305);
+  --background: oklch(0.968 0.011 338);
+  --foreground: oklch(0.21 0.04 332);
+  --card: oklch(0.994 0.004 338);
+  --card-foreground: oklch(0.21 0.04 332);
+  --popover: oklch(0.996 0.003 338);
+  --popover-foreground: oklch(0.21 0.04 332);
+  --secondary: oklch(0.93 0.02 338);
+  --secondary-foreground: oklch(0.27 0.045 332);
+  --muted: oklch(0.934 0.018 338);
+  --muted-foreground: oklch(0.47 0.045 332);
+  --accent: oklch(0.913 0.028 338);
+  --accent-foreground: oklch(0.23 0.045 332);
+  --border: oklch(0.86 0.028 338);
+  --input: oklch(0.83 0.032 338);
 
-  --shell-foreground: oklch(0.2 0.05 300);
-  --primary-foreground: oklch(0.99 0.005 305);
-  --motif: oklch(0.4 0.12 302 / 0.07);
+  --shell-foreground: oklch(0.2 0.05 332);
+  --primary-foreground: oklch(0.99 0.005 338);
+  --motif: oklch(0.4 0.12 336 / 0.07);
 }
 
 :root.dark[data-universe="demonslayer"],
 .dark [data-skin="demonslayer"] {
-  --background: oklch(0.16 0.03 300);
-  --foreground: oklch(0.955 0.012 305);
-  --card: oklch(0.2 0.038 300);
-  --card-foreground: oklch(0.955 0.012 305);
-  --popover: oklch(0.22 0.04 300);
-  --popover-foreground: oklch(0.955 0.012 305);
-  --secondary: oklch(0.252 0.042 300);
-  --secondary-foreground: oklch(0.955 0.012 305);
-  --muted: oklch(0.252 0.042 300);
-  --muted-foreground: oklch(0.74 0.04 305);
-  --accent: oklch(0.29 0.052 300);
-  --accent-foreground: oklch(0.955 0.012 305);
-  --border: oklch(0.82 0.07 305 / 15%);
-  --input: oklch(0.82 0.07 305 / 20%);
+  --background: oklch(0.16 0.03 332);
+  --foreground: oklch(0.955 0.012 338);
+  --card: oklch(0.2 0.038 332);
+  --card-foreground: oklch(0.955 0.012 338);
+  --popover: oklch(0.22 0.04 332);
+  --popover-foreground: oklch(0.955 0.012 338);
+  --secondary: oklch(0.252 0.042 332);
+  --secondary-foreground: oklch(0.955 0.012 338);
+  --muted: oklch(0.252 0.042 332);
+  --muted-foreground: oklch(0.74 0.04 338);
+  --accent: oklch(0.29 0.052 332);
+  --accent-foreground: oklch(0.955 0.012 338);
+  --border: oklch(0.82 0.07 338 / 15%);
+  --input: oklch(0.82 0.07 338 / 20%);
 
-  --primary-foreground: oklch(0.16 0.03 300);
+  --primary-foreground: oklch(0.16 0.03 332);
   --motif: color-mix(in oklab, var(--primary) 8%, transparent);
 }
 

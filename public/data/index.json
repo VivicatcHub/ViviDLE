@@ -22,7 +22,7 @@
     {
       "id": "pokemon",
       "name": "Pokémon",
-      "color": "#d831b9",
+      "color": "#9333ea",
       "counts": { "easy": 151, "hard": 874 }
     },
     {
@@ -34,7 +34,7 @@
     {
       "id": "demonslayer",
       "name": "Demon Slayer",
-      "color": "#9333ea",
+      "color": "#d831b9",
       "counts": { "easy": 55, "hard": 83 }
     }
   ]
