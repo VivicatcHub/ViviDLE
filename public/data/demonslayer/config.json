@@ -1,0 +1,163 @@
+{
+  "id": "demonslayer",
+  "name": "Demon Slayer",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
+    { "key": "race", "label": "Race", "type": "text", "icon": "👹" },
+    {
+      "key": "affiliation",
+      "label": "Affiliation",
+      "type": "list",
+      "icon": "🤝"
+    },
+    {
+      "key": "rank",
+      "label": "Rank",
+      "type": "ordinal",
+      "icon": "⭐",
+      "order": [
+        "None",
+        "Kakushi",
+        "Swordsmith",
+        "Demon Slayer",
+        "Tsuguko",
+        "Hashira",
+        "Oyakata",
+        "Demon",
+        "Lower Rank Six",
+        "Lower Rank Five",
+        "Lower Rank Four",
+        "Lower Rank Three",
+        "Lower Rank Two",
+        "Lower Rank One",
+        "Upper Rank Six",
+        "Upper Rank Five",
+        "Upper Rank Four",
+        "Upper Rank Three",
+        "Upper Rank Two",
+        "Upper Rank One",
+        "Demon King"
+      ],
+      "ladders": [
+        ["Demon Slayer", "Tsuguko", "Hashira", "Oyakata"],
+        [
+          "Demon",
+          "Lower Rank Six",
+          "Lower Rank Five",
+          "Lower Rank Four",
+          "Lower Rank Three",
+          "Lower Rank Two",
+          "Lower Rank One",
+          "Upper Rank Six",
+          "Upper Rank Five",
+          "Upper Rank Four",
+          "Upper Rank Three",
+          "Upper Rank Two",
+          "Upper Rank One",
+          "Demon King"
+        ]
+      ]
+    },
+    {
+      "key": "combatStyle",
+      "label": "Combat style",
+      "type": "list",
+      "icon": "⚔️"
+    },
+    { "key": "status", "label": "Status", "type": "text", "icon": "💓" },
+    {
+      "key": "debutArc",
+      "timeline": true,
+      "label": "Debut arc",
+      "type": "ordinal",
+      "icon": "📖",
+      "order": [
+        "Final Selection Arc",
+        "Kidnapper's Bog Arc",
+        "Asakusa Arc",
+        "Tsuzumi Mansion Arc",
+        "Mount Natagumo Arc",
+        "Rehabilitation Training Arc",
+        "Mugen Train Arc",
+        "Entertainment District Arc",
+        "Swordsmith Village Arc",
+        "Hashira Training Arc",
+        "Infinity Castle Arc",
+        "Sunrise Countdown Arc"
+      ]
+    },
+    {
+      "key": "height",
+      "label": "Height",
+      "type": "number",
+      "icon": "📏",
+      "unit": "cm"
+    },
+    { "key": "hairColor", "label": "Hair", "type": "text", "icon": "💇" },
+    { "key": "eyeColor", "label": "Eyes", "type": "text", "icon": "👁️" },
+    {
+      "key": "technique",
+      "label": "Technique",
+      "type": "text",
+      "icon": "🗡️"
+    },
+    { "key": "quote", "label": "Quote", "type": "text", "icon": "💬" }
+  ],
+  "games": {
+    "classic": {
+      "tour": "Guess a character: each column turns green, orange or red, and the rank and debut arc point you up or down.",
+      "attributes": [
+        "image",
+        "name",
+        "gender",
+        "race",
+        "affiliation",
+        "rank",
+        "combatStyle",
+        "status",
+        "debutArc"
+      ]
+    },
+    "value": {
+      "label": "Quote",
+      "description": "Who said it?",
+      "tour": "A line from the manga: find who said it.",
+      "hints": ["debutArc", "affiliation", "rank"],
+      "attributes": ["quote"]
+    },
+    "technique": {
+      "kind": "value",
+      "label": "Technique",
+      "description": "Who uses this technique?",
+      "tour": "A breathing form or a Blood Demon Art: name the one who uses it.",
+      "icon": "swords",
+      "hints": ["debutArc", "rank", "combatStyle"],
+      "attributes": ["technique"]
+    },
+    "zoomed": {
+      "tour": "The camera starts on a detail and pulls back with every miss.",
+      "hints": ["gender", "affiliation", "hairColor"],
+      "levels": 6
+    }
+  },
+  "hints": ["status", "hairColor", "eyeColor", "height"],
+  "difficulty": { "hardIncludesEasy": true },
+  "vivreCard": {
+    "subtitle": "affiliation",
+    "highlight": ["race", "affiliation", "rank", "debutArc"],
+    "filters": [
+      "gender",
+      "race",
+      "affiliation",
+      "rank",
+      "combatStyle",
+      "status",
+      "debutArc"
+    ]
+  }
+}

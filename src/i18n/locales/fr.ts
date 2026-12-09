@@ -381,6 +381,8 @@ export const fr: Catalogue = {
     correct: "C'est juste : le personnage mystère a exactement ça.",
     correctEmpty: "C'est juste : le personnage mystère n'en a pas non plus.",
     not: "Ce n'est pas « {{value}} ».",
+    otherLadder:
+      "Ce n'est pas « {{value}} », ni rien sur la même échelle : les flèches ne comparent que les valeurs d'une même échelle.",
     hasValue: "Le personnage mystère, lui, en a un : ce champ n'est pas vide chez lui.",
     noValue: "Le personnage mystère n'en a pas.",
     numberMore: "C'est plus que {{value}}.",

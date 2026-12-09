@@ -206,7 +206,9 @@ A tap on a Classic cell (not the photo or the name) opens a pop-up that puts its
 for that cell only (`explainCell()` in `src/lib/explain.ts`):
 
 - green: right (or both empty);
-- red: "it isn't X", "none of X, Y" for a list, "it's more / less than X" with an arrow;
+- red: "it isn't X", "none of X, Y" for a list, "it's more / less than X" with an arrow, "it isn't
+  X, nor anything on the same ladder" for an ordinal with [`ladders`](datasets.md#ladders) whose
+  answer is off the guess's ladder (no arrow there);
 - orange: every answer still possible, the exact subsets first, then those with more
   (Fire, Wind → Fire · Wind · Fire + … · Wind + … · Fire + Wind + …), up to three guessed values;
   beyond, one sentence: "at least one of these, not exactly all of them".
@@ -215,11 +217,11 @@ The Surprise cell is explained with the field it drew, titled "Surprise" so the 
 
 On Hard, the pop-up also adds up the whole column ("From all your rows", `summarizeColumn()`): the
 answer if another row found it, every value the red cells rule out, the tightest bounds the arrows
-give (with the ordinal steps left, up to 8), and the answers all the orange cells still allow
+give (with the ordinal steps left, up to 8, counted on the answer's ladder), and the answers all the orange cells still allow
 together (listed up to 13, else what is sure, maybe and out). An orange cell then shows only this,
 not its own list of choices. A Surprise cell only adds up the rows that drew the same field.
 
-A field flagged `"timeline": true` (the debut arc in all three universes) opens a timeline instead:
+A field flagged `"timeline": true` (the debut arc in every universe) opens a timeline instead:
 latest at the top, the closest guess later than the answer, a dot if at least one arc lies between,
 `???` (the arc itself once a guess found it), a dot, the closest guess earlier. A side no guess
 bounds shows "…". `timeline()` in the same file.
@@ -247,10 +249,10 @@ without its full version a tap away: a Vivre Card tile opens the card, a game ta
 
 Every character carries a `difficulty`, and each level is played as its own game:
 
-| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God | Pokémon            |
-| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ | ------------------ |
-| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           | 151 (Generation I) |
-| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          | 874, + Easy's 151  |
+| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God | Demon Slayer     | Pokémon            | Genshin Impact   |
+| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ | ---------------- | ------------------ | ---------------- |
+| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           | 55               | 151 (Generation I) | 124 (only level) |
+| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          | 83 (+ Easy's 55) | 874, + Easy's 151  | —                |
 
 A difficulty is a **roster**, not a scoring rule: it decides which characters the answer is drawn
 from _and_ which ones the search box accepts. Each level keeps its own progress, distribution and

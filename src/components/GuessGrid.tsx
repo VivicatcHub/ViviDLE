@@ -486,6 +486,10 @@ function ExplanationView({
       );
     case "not":
       return <p className={text}>{t("explain.not", { value: display })}</p>;
+    case "otherLadder":
+      return (
+        <p className={text}>{t("explain.otherLadder", { value: display })}</p>
+      );
     case "hasValue":
       return <p className={text}>{t("explain.hasValue")}</p>;
     case "noValue":

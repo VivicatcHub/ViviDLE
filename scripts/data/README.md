@@ -10,6 +10,7 @@ wikis and AniList, then asks, change by change, what to apply.
 | `sync_towerofgod.py`  | Tower of God | [Tower of God Wiki](https://towerofgod.fandom.com) + [FR](https://towerofgod-univers.fandom.com/fr)    |
 | `sync_pokemon.py`     | Pokémon      | [PokéAPI](https://pokeapi.co) (no wiki, no AniList: see [below](#pokémon))                             |
 | `sync_genshin.py`     | Genshin Impact | [Genshin Impact Wiki](https://genshin-impact.fandom.com) + [FR](https://genshin-impact.fandom.com/fr), [Project Amber](https://gi.yatta.moe) (EN + FR) |
+| `sync_demonslayer.py` | Demon Slayer | [Kimetsu Wiki](https://kimetsu-no-yaiba.fandom.com) + [FR](https://kimetsu-no-yaiba.fandom.com/fr)      |
 
 ```bash
 cd scripts/data
@@ -94,7 +95,7 @@ remembered as refused (unless you typed that same value), so the next run does n
   `dictionaries/<universe>.fr.json`, a rule of the universe's script.
 - **Difficulty from fame.** A score from AniList favourites (weight 3), wiki backlinks, article length
   and number of language editions (1 each), as percentile ranks; the N best are Easy (`--easy`, by
-  default 84 Naruto, 75 One Piece, 57 Tower of God). These weights put 84 % of the hand-made levels of
+  default 84 Naruto, 75 One Piece, 57 Tower of God, 55 Demon Slayer). These weights put 84 % of the hand-made levels of
   December 2026 back at their level. When Hard outnumbers Easy more than twice, the run suggests a third
   level (the game does not have one yet). An Easy-only universe (`"difficulty": {"levels": [1]}` in
   its config, Genshin Impact) rates everyone Easy.

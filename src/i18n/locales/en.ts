@@ -403,6 +403,8 @@ export const en = {
     correct: "Right: the mystery character has exactly this.",
     correctEmpty: "Right: the mystery character has none either.",
     not: "It isn't “{{value}}”.",
+    otherLadder:
+      "It isn't “{{value}}”, nor anything on the same ladder: arrows only compare values of one ladder.",
     hasValue: "The mystery character does have one: this field isn't empty for them.",
     noValue: "The mystery character has none.",
     numberMore: "It's more than {{value}}.",

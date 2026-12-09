@@ -13,6 +13,13 @@ export interface AttributeDef {
   label: string;
   type: AttributeType;
   order?: string[];
+  /**
+   * An `ordinal` whose `order` holds several scales that don't compare with
+   * each other (Demon Slayer's ranks: the Corps' and the demons'). Each ladder
+   * lists its values bottom to top; an arrow only joins two values of one
+   * ladder. A value of `order` on no ladder stands alone: equal or not.
+   */
+  ladders?: string[][];
   unit?: string;
   /** `compact` writes big numbers short: 3,000,000,000 → "3B" / "3 Md". */
   format?: "compact";

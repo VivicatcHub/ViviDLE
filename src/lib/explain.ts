@@ -7,7 +7,7 @@
 
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // them as they are.
-import { hasValue, toList, type CellResult } from "./compare.ts";
+import { hasValue, ladderOf, toList, type CellResult } from "./compare.ts";
 import type { AttributeDef, AttributeValue } from "./types";
 
 /** Guessed values up to which the orange cell lists every possible answer. */
@@ -27,6 +27,8 @@ export type Explanation =
   | { kind: "noneOf"; values: string[] }
   /** Red single value. */
   | { kind: "not"; value: string }
+  /** Red ordinal with `ladders`: not this value, nor anything on its ladder. */
+  | { kind: "otherLadder"; value: string }
   /** Red, the guess had nothing: the answer has something. */
   | { kind: "hasValue" }
   /** Red, the guess had something: the answer has nothing. */
@@ -86,6 +88,7 @@ export function explainCell(
     };
   }
   if (!hasValue(guess)) return { kind: "hasValue" };
+  if (result.otherLadder) return { kind: "otherLadder", value: String(guess) };
   // A wrong list that held something: either the answer has none of them, or
   // it has nothing at all — "none of these" is true both ways.
   if (isList) return { kind: "noneOf", values };
@@ -198,7 +201,10 @@ export function summarizeColumn(
 
   if (attribute.type === "number" || attribute.type === "ordinal") {
     const ordinal = attribute.type === "ordinal";
-    const order = attribute.order ?? [];
+    // An arrow only joins two values of one ladder, so every bound sits on
+    // the answer's ladder (the whole `order` for an ordinal without ladders).
+    const bound = cells.find((c) => c.result.hint)?.value;
+    const order = (ordinal && bound != null ? ladderOf(attribute, bound) : null) ?? attribute.order ?? [];
     const rank = (value: AttributeValue) =>
       ordinal ? order.indexOf(String(value)) : Number(value);
     let above: AttributeValue = null; // the answer is above this

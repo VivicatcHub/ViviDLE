@@ -30,6 +30,12 @@
       "name": "Genshin Impact",
       "color": "#3b5bdb",
       "counts": { "easy": 124, "hard": 0 }
+    },
+    {
+      "id": "demonslayer",
+      "name": "Demon Slayer",
+      "color": "#9333ea",
+      "counts": { "easy": 55, "hard": 83 }
     }
   ]
 }

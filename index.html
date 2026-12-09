@@ -33,6 +33,8 @@
       .boot-splash[data-universe="onepiece"] { background: #00111d; }
       .boot-splash[data-universe="towerofgod"] { background: #0f090a; }
       .boot-splash[data-universe="pokemon"] { background: #160914; }
+      .boot-splash[data-universe="demonslayer"] { background: #0f0a18; }
+      .boot-splash[data-universe="genshin"] { background: #0a0d1d; }
       .boot-splash img {
         width: min(40vw, 180px);
         height: auto;
@@ -71,7 +73,7 @@
       (function () {
         var base = "%BASE_URL%".replace(/\/$/, "");
         var id = location.pathname.slice(base.length).split("/")[1];
-        if (["naruto", "onepiece", "towerofgod", "pokemon"].indexOf(id) < 0) return;
+        if (["naruto", "onepiece", "towerofgod", "pokemon", "demonslayer", "genshin"].indexOf(id) < 0) return;
         var dir = base + "/brand/" + id + "/";
         var set = function (el, attr, file) { if (el) el.setAttribute(attr, dir + file); };
         set(document.getElementById("brand-ico"), "href", "favicon.ico");

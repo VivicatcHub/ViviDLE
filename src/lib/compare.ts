@@ -7,6 +7,11 @@ export interface CellResult {
   state: CellState;
   /** Set on numeric/ordinal fields: which way the answer sits from the guess. */
   hint: CellHint;
+  /**
+   * An ordinal with `ladders`: the guess sits on a ladder and the answer
+   * doesn't (another ladder, or a value standing alone), hence no arrow.
+   */
+  otherLadder?: boolean;
   /** Pretty, always-a-string rendering of the guessed value. */
   display: string;
 }
@@ -70,9 +75,17 @@ export function compactNumber(value: number, locale = "en"): string {
   }).format(value);
 }
 
-function ordinalIndex(value: AttributeValue, attribute: AttributeDef): number {
-  const order = attribute.order ?? [];
-  return order.indexOf(String(value));
+/**
+ * The scale an ordinal value is compared on: its ladder when the attribute has
+ * `ladders`, else the whole `order`; `null` for a value on none of them.
+ */
+export function ladderOf(
+  attribute: AttributeDef,
+  value: AttributeValue,
+): string[] | null {
+  const text = String(value);
+  const scales = attribute.ladders ?? [attribute.order ?? []];
+  return scales.find((ladder) => ladder.includes(text)) ?? null;
 }
 
 function sameSet(a: string[], b: string[]): boolean {
@@ -107,21 +120,33 @@ export function compareAttribute(
   }
 
   if (attribute.type === "number" || attribute.type === "ordinal") {
-    const g =
-      attribute.type === "number"
-        ? Number(guessValue)
-        : ordinalIndex(guessValue, attribute);
-    const a =
-      attribute.type === "number"
-        ? Number(answerValue)
-        : ordinalIndex(answerValue, attribute);
+    const ordinal = attribute.type === "ordinal";
+    // Two ordinal values compare on the ladder they share; on different
+    // ladders (or none) they are just equal or not.
+    const guessLadder = ordinal ? ladderOf(attribute, guessValue) : null;
+    const answerLadder = ordinal ? ladderOf(attribute, answerValue) : null;
+    const shared = guessLadder !== null && guessLadder === answerLadder;
+    const g = ordinal
+      ? shared
+        ? guessLadder.indexOf(String(guessValue))
+        : -1
+      : Number(guessValue);
+    const a = ordinal
+      ? shared
+        ? guessLadder.indexOf(String(answerValue))
+        : -1
+      : Number(answerValue);
     const comparable =
       Number.isFinite(g) && Number.isFinite(a) && g >= 0 && a >= 0;
     if (!comparable) {
       // One side is unknown/out of domain: fall back to plain equality.
       const state: CellState =
         String(guessValue) === String(answerValue) ? "correct" : "wrong";
-      return { state, hint: undefined, display };
+      const otherLadder =
+        !!attribute.ladders && state === "wrong" && guessLadder !== null;
+      return otherLadder
+        ? { state, hint: undefined, display, otherLadder }
+        : { state, hint: undefined, display };
     }
     if (g === a) return { state: "correct", hint: undefined, display };
     return { state: "wrong", hint: a > g ? "higher" : "lower", display };

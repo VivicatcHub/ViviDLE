@@ -64,6 +64,7 @@ if it drifts from the roster, so update it along with the characters.
       "label": "Rank",
       "type": "ordinal",
       "order": ["Genin", "Chūnin", "Jōnin", "Kage"],
+      // "ladders": [["Genin", "Chūnin"], ["Jōnin", "Kage"]], // optional: see Ladders below
     },
     {
       "key": "debutArc",
@@ -112,6 +113,18 @@ Attribute types decide how a guess is scored:
 | `image`   | never coloured, just shows the portrait |                                       |                                             |
 
 `value` picks one of its `attributes` per day, so the clue rotates too.
+
+### Ladders
+
+An `ordinal` can split its `order` into `ladders`: rank scales that don't compare with each other.
+Two values on the same ladder get an arrow; anything else (another ladder, or a value on none) is
+just green or red, and the red cell's pop-up says the answer is neither this value nor anything on
+its ladder. The Hard column pop-up counts its steps on the answer's ladder only. `order` still lists
+every value (it sorts the Vivre Card filters), and each ladder must follow it.
+
+Demon Slayer's `rank` is the one user: the Corps (Demon Slayer → Tsuguko → Hashira → Oyakata) and
+the demons (Demon → Lower Rank Six … One → Upper Rank Six … One → Demon King), with None, Kakushi
+and Swordsmith on no ladder. A Hashira is not "below" a Lower Rank, so no arrow claims it is.
 
 ### Mini games
 
@@ -266,10 +279,12 @@ are JSON, in `public/data/<id>/i18n/<lang>.json`:
 `games` is hand-written, keyed by game id like the config (`label`, `description`, `tour`): the
 data scripts that regenerate `fr.json` carry it over untouched.
 
-| Game    | Naruto   | One Piece | Tower of God |
-| ------- | -------- | --------- | ------------ |
-| Value   | Citation | Fruit     | Citation     |
-| Blurred | Jutsu    | _Flou_    | _Flou_       |
+| Game    | Naruto   | One Piece | Tower of God | Demon Slayer |
+| ------- | -------- | --------- | ------------ | ------------ |
+| Value   | Citation | Fruit     | Citation     | Citation     |
+| Blurred | Jutsu    | _Flou_    | _Flou_       | —            |
+
+Demon Slayer adds a second value game, `technique` (_Technique_), and plays Zoom instead of Blurred.
 
 Genshin Impact names all four of its games: _Personnage_, _Flou_, _Constellation_ and _Attaque_.
 
@@ -355,6 +370,8 @@ than copied.
   `CharacterAvatar`, `center top` in the image games).
 - Naruto's Blurred game reads `signature-jutsu` instead: the infobox image of one emblematic jutsu per
   character (80 of them), so only those characters can be its answer.
+- Demon Slayer uses the infobox's "Anime" picture (`/400`), else its only one (manga art for the
+  characters the anime has not reached).
 - `assetUrl()` in `src/lib/utils.ts` leaves absolute URLs alone and puts local paths under
   `BASE_URL`, so both kinds work from a sub-path deploy.
 
@@ -485,3 +502,20 @@ regional form, Mega Evolution or Gigantamax. The id is the National Pokédex num
   French trading card game (De base, Niveau 1, Niveau 2, N'évolue pas, Aucun).
 - A species PokéAPI adds after n° 1025 is reported, not added: raise `SPECIES_COUNT` in the script
   once you have decided to.
+
+### Demon Slayer: [Kimetsu no Yaiba Wiki](https://kimetsu-no-yaiba.fandom.com) and its [French edition](https://kimetsu-no-yaiba.fandom.com/fr)
+
+Named characters of the main manga with a picture: anime-only characters, the spin-offs, the light
+novels and Kimetsu Academy are left out. Fame (AniList entries 87216 and 101922) splits them into
+Easy and Hard, and Hard also deals Easy's characters (`hardIncludesEasy`): Hard alone would only
+have two characters with a technique.
+
+- The two wikis barely link to each other, so French pages are found by their kanji (the infobox's
+  `kanji` / `japonais`, or the bold title's ruby text).
+- French values: the French page of the value's page, the French infoboxes (gender, race, status),
+  the French arc pages (by chapter range), then `scripts/data/dictionaries/demonslayer.fr.json` for
+  ranks and colours.
+- The French wiki has few quotes: six come from it, the other 64 French quotes are translations
+  written for the game, kept in the dictionary.
+- Rank names follow the English wiki ("Upper Rank Three"); French is the French wiki's
+  "Troisième Lune Supérieure".
