@@ -18,6 +18,12 @@
       "name": "Tower of God",
       "color": "#e01a4f",
       "counts": { "easy": 57, "hard": 123 }
+    },
+    {
+      "id": "demonslayer",
+      "name": "Demon Slayer",
+      "color": "#9333ea",
+      "counts": { "easy": 55, "hard": 83 }
     }
   ]
 }

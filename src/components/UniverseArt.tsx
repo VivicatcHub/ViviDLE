@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
  * behind the page and an emblem around the answer in the result panel — and
  * fills them from its own power system: Naruto with a fūinjutsu seal, One
  * Piece with a devil fruit and the black coat of armament Haki, Tower of God
- * with shinsu — a baang and its orbits — and the Tower itself. A universe
+ * with shinsu — a baang and its orbits — and the Tower itself, Demon Slayer
+ * with a Nichirin blade, wisteria and Tanjiro's haori checker. A universe
  * with no art here falls back to plain defaults, so adding one stays
  * data-only.
  */
@@ -540,6 +541,149 @@ function TowerShaft({ className }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Demon Slayer — Nichirin steel, wisteria and the haori checker            */
+/* ------------------------------------------------------------------------ */
+
+/** A circle as a path, so a whole cluster of them is one `<path>`. */
+const dot = (x: number, y: number, r: number) =>
+  `M${fmt(x - r)} ${fmt(y)}a${fmt(r)} ${fmt(r)} 0 1 0 ${fmt(2 * r)} 0a${fmt(r)} ${fmt(r)} 0 1 0 ${fmt(-2 * r)} 0`;
+
+/** Wisteria racemes under the branch: [x, length, sway]. */
+const RACEMES: [number, number, number][] = [
+  [28, 300, 1],
+  [76, 430, -1],
+  [128, 250, 1],
+  [176, 520, -1],
+  [226, 340, 1],
+  [272, 460, -1],
+];
+
+/** Each raceme: a stem, then blossoms shrinking towards the tip, left and right in turn. */
+const WISTERIA = (() => {
+  const stems: string[] = [];
+  const petals: string[] = [];
+  for (const [x0, length, sway] of RACEMES) {
+    const levels = Math.floor(length / 17);
+    const at = (t: number): Point => [x0 + sway * Math.sin(t * Math.PI) * 10, 16 + t * length];
+    stems.push(toPath(Array.from({ length: 11 }, (_, i) => at((i / 10) * 0.96))));
+    for (let i = 1; i <= levels; i += 1) {
+      const t = i / levels;
+      const [x, y] = at(t);
+      const r = 2.2 + 8 * (1 - 0.75 * t);
+      const side = i % 2 ? -1 : 1;
+      petals.push(dot(x + side * r * 0.85, y, r));
+    }
+  }
+  return {
+    branch: "M-10 18 C60 4 120 30 190 14 S290 6 310 22",
+    stems: stems.join(" "),
+    petals: petals.join(" "),
+  };
+})();
+
+/** Wisteria hanging from its branch: what keeps demons away. */
+function WisteriaFall({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 300 600"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      className={className}
+      aria-hidden
+    >
+      <path d={WISTERIA.branch} strokeWidth={3} />
+      <path d={WISTERIA.stems} strokeWidth={1.2} />
+      <path d={WISTERIA.petals} fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** The cord wrapped round the hilt: a lattice of diamonds. */
+const HILT_WRAP = Array.from({ length: 11 }, (_, i) => {
+  const y = 642 + i * 20;
+  return `M32 ${y} L48 ${y + 10} M48 ${y} L32 ${y + 10}`;
+}).join(" ");
+
+/** A Nichirin katana standing point up: blade and its temper line, guard, wrapped hilt. */
+function NichirinBlade({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 80 900"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      className={className}
+      aria-hidden
+    >
+      <path d="M33 600 L33 92 Q33 42 38 16 Q47 48 47 96 L47 600 Z" strokeWidth={2.2} />
+      <path d="M43 592 Q41 400 44 104" strokeWidth={1.2} />
+      <rect x={31} y={600} width={18} height={18} rx={2} strokeWidth={2} />
+      <ellipse cx={40} cy={626} rx={28} ry={7} strokeWidth={2.6} />
+      <rect x={32} y={634} width={16} height={226} rx={4} strokeWidth={2} />
+      <path d={HILT_WRAP} strokeWidth={1.2} />
+      <rect x={30} y={860} width={20} height={12} rx={4} strokeWidth={2} />
+    </svg>
+  );
+}
+
+/** The header mark: a Nichirin sword across, guard and hilt. */
+function NichirinMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" fill="currentColor" className={className} aria-hidden>
+      <g transform="rotate(40 100 100)">
+        <path d="M91 128 L91 34 Q91 16 100 4 Q109 20 109 36 L109 128 Z" />
+        <ellipse cx={100} cy={137} rx={32} ry={10} />
+        <rect x={91} y={150} width={18} height={46} rx={5} />
+      </g>
+    </svg>
+  );
+}
+
+/** One cell of the checker ring: the slice of the annulus r0..r1 between a0 and a1°. */
+function ringCell(r0: number, r1: number, a0: number, a1: number): string {
+  const p = (r: number, a: number) => `${fmt(CX + r * Math.cos(rad(a)))} ${fmt(CY + r * Math.sin(rad(a)))}`;
+  return `M${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)} Z`;
+}
+
+/** Tanjiro's haori checker, two rows round the answer, every other cell filled. */
+const CHECKER_CELLS = 28;
+const CHECKER = Array.from({ length: CHECKER_CELLS * 2 }, (_, index) => {
+  const [cell, row] = [index % CHECKER_CELLS, Math.floor(index / CHECKER_CELLS)];
+  if ((cell + row) % 2) return "";
+  const step = 360 / CHECKER_CELLS;
+  return ringCell(row ? 64 : 58, row ? 70 : 64, cell * step - 90, (cell + 1) * step - 90);
+})
+  .filter(Boolean)
+  .join(" ");
+
+/** A blade's sweep round the frame, as a path a stroke can draw. */
+function sweep(r: number, from: number, to: number): string {
+  const p = (a: number) => `${fmt(CX + r * Math.cos(rad(a)))} ${fmt(CY + r * Math.sin(rad(a)))}`;
+  return `M${p(from)} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${p(to)}`;
+}
+
+/**
+ * Won, a blade sweeps round the answer and the haori checker fills in around
+ * the portrait. Lost, the frame stays, still and muted.
+ */
+function HaoriFrame({ cut }: { cut: boolean }) {
+  const draw = cut ? "seal-draw" : undefined;
+  const fill = cut ? "seal-fill" : undefined;
+  const delay = (ms: number) => (cut ? { animationDelay: `${ms}ms` } : undefined);
+  return (
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="absolute inset-0 size-full" aria-hidden>
+      <circle cx={CX} cy={CY} r={58} strokeWidth={1.5} pathLength={1} className={draw} />
+      <circle cx={CX} cy={CY} r={70} strokeWidth={1.5} pathLength={1} className={draw} style={delay(80)} />
+      <path d={CHECKER} fill="currentColor" stroke="none" className={fill} style={delay(420)} />
+      <path d={sweep(84, 150, 330)} strokeWidth={3.5} strokeLinecap="round" pathLength={1} className={draw} style={delay(160)} />
+      <path d={sweep(90, 340, 420)} strokeWidth={2} strokeLinecap="round" pathLength={1} className={draw} style={delay(300)} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
 /* The three slots                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -554,6 +698,7 @@ export function UniverseMark({
   if (universe === "naruto") return <NarutoMark className={className} />;
   if (universe === "onepiece") return <DevilFruitMark className={className} />;
   if (universe === "towerofgod") return <BaangMark className={className} />;
+  if (universe === "demonslayer") return <NichirinMark className={className} />;
   return (
     <span
       aria-hidden
@@ -644,6 +789,14 @@ export function UniverseBackdrop({
       </div>
     );
   }
+  if (universe === "demonslayer") {
+    return (
+      <div className={layer} aria-hidden>
+        <WisteriaFall className="universe-backdrop__wisteria" />
+        <NichirinBlade className="universe-backdrop__blade" />
+      </div>
+    );
+  }
   return null;
 }
 
@@ -672,6 +825,8 @@ export function UniverseSeal({
       <DevilFruitFrame coated={won} />
     ) : universe === "towerofgod" ? (
       <ShinsuFrame charged={won} />
+    ) : universe === "demonslayer" ? (
+      <HaoriFrame cut={won} />
     ) : (
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
         <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
@@ -681,7 +836,8 @@ export function UniverseSeal({
   const skinned =
     universe === "naruto" ||
     universe === "onepiece" ||
-    universe === "towerofgod";
+    universe === "towerofgod" ||
+    universe === "demonslayer";
   return (
     <div
       className={cn(
@@ -749,6 +905,13 @@ export function UniverseMotif({
           "absolute right-[9%] -bottom-[6%] h-[150%] w-auto",
           className,
         )}
+      />
+    );
+  }
+  if (universe === "demonslayer") {
+    return (
+      <WisteriaFall
+        className={cn("absolute -top-[4%] right-[2%] h-[150%] w-auto", className)}
       />
     );
   }

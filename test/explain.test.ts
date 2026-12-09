@@ -9,6 +9,16 @@ const natures: AttributeDef = { key: "natures", label: "Natures", type: "list" }
 const age: AttributeDef = { key: "age", label: "Age", type: "number" };
 const rank: AttributeDef = { key: "rank", label: "Rank", type: "ordinal", order: ["Genin", "Chūnin", "Jōnin"] };
 const gender: AttributeDef = { key: "gender", label: "Gender", type: "text" };
+const ranks: AttributeDef = {
+  key: "rank",
+  label: "Rank",
+  type: "ordinal",
+  order: ["None", "Private", "Sergeant", "Captain", "Demon", "Baron", "Lord"],
+  ladders: [
+    ["Private", "Sergeant", "Captain"],
+    ["Demon", "Baron", "Lord"],
+  ],
+};
 const arcs: AttributeDef = { key: "arc", label: "Arc", type: "ordinal", timeline: true, order: ["A", "B", "C", "D", "E", "F"] };
 
 const person = (fields: Partial<Character>): Character => ({ id: 0, ...fields }) as Character;
@@ -55,6 +65,12 @@ describe("cell pop-up", () => {
 
   it("says not this on a red text", () => {
     assert.deepEqual(explain(gender, { gender: "Male" }, { gender: "Female" }), { kind: "not", value: "Male" });
+  });
+
+  it("says another ladder when an ordinal with ladders has no arrow", () => {
+    assert.deepEqual(explain(ranks, { rank: "Captain" }, { rank: "Lord" }), { kind: "otherLadder", value: "Captain" });
+    assert.deepEqual(explain(ranks, { rank: "None" }, { rank: "Lord" }), { kind: "not", value: "None" });
+    assert.deepEqual(explain(ranks, { rank: "Demon" }, { rank: "Lord" }), { kind: "more", value: "Demon", ordinal: true });
   });
 });
 
@@ -127,6 +143,17 @@ describe("hard column pop-up", () => {
       below: "Jōnin",
       ordinal: true,
       steps: ["Genin", "Chūnin"],
+    });
+  });
+
+  it("counts the steps on the answer's ladder only", () => {
+    const lord = { rank: "Lord" };
+    assert.deepEqual(summarizeColumn(ranks, cells(ranks, lord, [{ rank: "Captain" }, { rank: "Demon" }])), {
+      kind: "between",
+      above: "Demon",
+      below: null,
+      ordinal: true,
+      steps: ["Baron", "Lord"],
     });
   });
 

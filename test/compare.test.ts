@@ -46,6 +46,35 @@ describe("compareAttribute", () => {
     assert.equal(compareAttribute(char({ rank: "Kage" }), answer, ordinal).hint, "lower");
   });
 
+  it("ordinal with ladders: arrows within a ladder only", () => {
+    const laddered: AttributeDef = {
+      key: "rank",
+      label: "Rank",
+      type: "ordinal",
+      order: ["None", "Private", "Captain", "Demon", "Lord"],
+      ladders: [
+        ["Private", "Captain"],
+        ["Demon", "Lord"],
+      ],
+    };
+    const lord = char({ rank: "Lord" });
+    // Same ladder: an arrow, and the step count stays on the ladder.
+    assert.equal(compareAttribute(char({ rank: "Demon" }), lord, laddered).hint, "higher");
+    assert.equal(compareAttribute(char({ rank: "Captain" }), char({ rank: "Private" }), laddered).hint, "lower");
+    // Captain sits before Demon in `order`, but they share no ladder: no arrow.
+    const across = compareAttribute(char({ rank: "Captain" }), lord, laddered);
+    assert.equal(across.state, "wrong");
+    assert.equal(across.hint, undefined);
+    assert.equal(across.otherLadder, true);
+    // A stand-alone guess: plain red, no ladder to speak of.
+    const alone = compareAttribute(char({ rank: "None" }), lord, laddered);
+    assert.equal(alone.hint, undefined);
+    assert.equal(alone.otherLadder, undefined);
+    assert.equal(compareAttribute(char({ rank: "Lord" }), lord, laddered).state, "correct");
+    // Without ladders, nothing changes.
+    assert.equal(compareAttribute(char({ rank: "Genin" }), char({ rank: "Kage" }), ordinal).otherLadder, undefined);
+  });
+
   it("ordinal/number: an unknown side falls back to equality, without arrow", () => {
     const result = compareAttribute(char({ rank: "Unknown" }), char({ rank: "Kage" }), ordinal);
     assert.equal(result.state, "wrong");

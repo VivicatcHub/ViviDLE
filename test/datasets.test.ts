@@ -104,6 +104,25 @@ for (const { id } of index.datasets) {
       }
     });
 
+    it("draws its `ladders` from `order`, each value on one ladder at most, in `order`'s sequence", () => {
+      for (const attribute of config.attributes) {
+        if (!attribute.ladders) continue;
+        assert.equal(attribute.type, "ordinal", `${attribute.key}: ladders need an ordinal`);
+        const order = attribute.order ?? [];
+        const seen = new Set<string>();
+        for (const ladder of attribute.ladders) {
+          assert.ok(ladder.length >= 2, `${attribute.key}: a ladder of one value has no arrow to give`);
+          for (const value of ladder) {
+            assert.ok(order.includes(value), `${attribute.key}: ${value} is not in order`);
+            assert.ok(!seen.has(value), `${attribute.key}: ${value} is on two ladders`);
+            seen.add(value);
+          }
+          const positions = ladder.map((value) => order.indexOf(value));
+          assert.deepEqual(positions, [...positions].sort((a, b) => a - b), `${attribute.key}: ${ladder}`);
+        }
+      }
+    });
+
     for (const lang of config.locales ?? []) {
       it(`ships an ${lang} translation that never maps a value to itself`, () => {
         const i18n = read<{ attributes?: Record<string, string>; values?: Record<string, string> }>(`${id}/i18n/${lang}.json`);

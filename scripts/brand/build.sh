@@ -10,7 +10,7 @@ cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-declare -A FILL=([naruto]="#0d0d1f" [onepiece]="#00111d" [towerofgod]="#0f090a")
+declare -A FILL=([naruto]="#0d0d1f" [onepiece]="#00111d" [towerofgod]="#0f090a" [demonslayer]="#0f0a18")
 
 for universe in "${!FILL[@]}"; do
   # A logo that already has transparency is used as is; flood-filling it

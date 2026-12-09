@@ -217,6 +217,74 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Demon Slayer — wisteria and Nichirin steel.
+ * Neutrals tinted with the wisteria demons can't stand (hue 302, the accent
+ * #9333ea in index.json); a night of the same violet in dark; the house sans
+ * drawn narrow and heavy like a blade for display.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="demonslayer"],
+[data-skin="demonslayer"] {
+  --display-face: "Archivo Variable", "Segoe UI", sans-serif;
+
+  --background: oklch(0.968 0.011 305);
+  --foreground: oklch(0.21 0.04 300);
+  --card: oklch(0.994 0.004 305);
+  --card-foreground: oklch(0.21 0.04 300);
+  --popover: oklch(0.996 0.003 305);
+  --popover-foreground: oklch(0.21 0.04 300);
+  --secondary: oklch(0.93 0.02 305);
+  --secondary-foreground: oklch(0.27 0.045 300);
+  --muted: oklch(0.934 0.018 305);
+  --muted-foreground: oklch(0.47 0.045 300);
+  --accent: oklch(0.913 0.028 305);
+  --accent-foreground: oklch(0.23 0.045 300);
+  --border: oklch(0.86 0.028 305);
+  --input: oklch(0.83 0.032 305);
+
+  --shell-foreground: oklch(0.2 0.05 300);
+  --primary-foreground: oklch(0.99 0.005 305);
+  --motif: oklch(0.4 0.12 302 / 0.07);
+}
+
+:root.dark[data-universe="demonslayer"],
+.dark [data-skin="demonslayer"] {
+  --background: oklch(0.16 0.03 300);
+  --foreground: oklch(0.955 0.012 305);
+  --card: oklch(0.2 0.038 300);
+  --card-foreground: oklch(0.955 0.012 305);
+  --popover: oklch(0.22 0.04 300);
+  --popover-foreground: oklch(0.955 0.012 305);
+  --secondary: oklch(0.252 0.042 300);
+  --secondary-foreground: oklch(0.955 0.012 305);
+  --muted: oklch(0.252 0.042 300);
+  --muted-foreground: oklch(0.74 0.04 305);
+  --accent: oklch(0.29 0.052 300);
+  --accent-foreground: oklch(0.955 0.012 305);
+  --border: oklch(0.82 0.07 305 / 15%);
+  --input: oklch(0.82 0.07 305 / 20%);
+
+  --primary-foreground: oklch(0.16 0.03 300);
+  --motif: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+:root[data-universe="demonslayer"] .font-display,
+[data-skin="demonslayer"] .font-display {
+  font-stretch: 75%;
+  font-weight: 850;
+  letter-spacing: 0.005em;
+}
+
+:root[data-universe="demonslayer"] body {
+  /* Wisteria light hanging from the top of the page. */
+  background-image: radial-gradient(
+    56rem 30rem at 70% -8%,
+    color-mix(in oklab, var(--primary) 12%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
  * The motif layer behind the page (UniverseBackdrop).
  * ------------------------------------------------------------------------- */
 
@@ -289,6 +357,36 @@
   height: 100%;
   width: auto;
   aspect-ratio: 120 / 600;
+}
+
+/* Demon Slayer: wisteria hanging from the top right, a Nichirin blade standing
+   along the left edge. */
+.universe-backdrop__wisteria {
+  position: absolute;
+  top: 0;
+  right: max(-3rem, calc(50vw - 40rem));
+  height: min(92vh, 56rem);
+  width: auto;
+  aspect-ratio: 300 / 600;
+}
+
+@media (max-width: 40rem) {
+  /* On a phone the margins vanish: a shorter fall, pushed half off the edge. */
+  .universe-backdrop__wisteria {
+    height: 58vh;
+    right: -22vw;
+  }
+}
+
+.universe-backdrop__blade {
+  position: absolute;
+  bottom: -2vh;
+  left: max(-1rem, calc(50vw - 38rem));
+  height: 96vh;
+  width: auto;
+  aspect-ratio: 80 / 900;
+  transform: rotate(-7deg);
+  transform-origin: bottom center;
 }
 
 /* One Piece: curls composed along both outer margins, densest near the
