@@ -1,0 +1,163 @@
+{
+  "id": "pokemon",
+  "name": "Pokémon",
+  "nameKey": "name",
+  "imageKey": "image",
+  "names": { "en": "nameEn", "fr": "nameFr" },
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Artwork", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    {
+      "key": "type1",
+      "label": "Type 1",
+      "type": "symbols",
+      "icon": "🔥",
+      "symbols": {
+        "Normal": "/data/pokemon/assets/types/normal.png",
+        "Fighting": "/data/pokemon/assets/types/fighting.png",
+        "Flying": "/data/pokemon/assets/types/flying.png",
+        "Poison": "/data/pokemon/assets/types/poison.png",
+        "Ground": "/data/pokemon/assets/types/ground.png",
+        "Rock": "/data/pokemon/assets/types/rock.png",
+        "Bug": "/data/pokemon/assets/types/bug.png",
+        "Ghost": "/data/pokemon/assets/types/ghost.png",
+        "Steel": "/data/pokemon/assets/types/steel.png",
+        "Fire": "/data/pokemon/assets/types/fire.png",
+        "Water": "/data/pokemon/assets/types/water.png",
+        "Grass": "/data/pokemon/assets/types/grass.png",
+        "Electric": "/data/pokemon/assets/types/electric.png",
+        "Psychic": "/data/pokemon/assets/types/psychic.png",
+        "Ice": "/data/pokemon/assets/types/ice.png",
+        "Dragon": "/data/pokemon/assets/types/dragon.png",
+        "Dark": "/data/pokemon/assets/types/dark.png",
+        "Fairy": "/data/pokemon/assets/types/fairy.png"
+      }
+    },
+    {
+      "key": "type2",
+      "label": "Type 2",
+      "type": "symbols",
+      "icon": "💧",
+      "symbols": {
+        "Normal": "/data/pokemon/assets/types/normal.png",
+        "Fighting": "/data/pokemon/assets/types/fighting.png",
+        "Flying": "/data/pokemon/assets/types/flying.png",
+        "Poison": "/data/pokemon/assets/types/poison.png",
+        "Ground": "/data/pokemon/assets/types/ground.png",
+        "Rock": "/data/pokemon/assets/types/rock.png",
+        "Bug": "/data/pokemon/assets/types/bug.png",
+        "Ghost": "/data/pokemon/assets/types/ghost.png",
+        "Steel": "/data/pokemon/assets/types/steel.png",
+        "Fire": "/data/pokemon/assets/types/fire.png",
+        "Water": "/data/pokemon/assets/types/water.png",
+        "Grass": "/data/pokemon/assets/types/grass.png",
+        "Electric": "/data/pokemon/assets/types/electric.png",
+        "Psychic": "/data/pokemon/assets/types/psychic.png",
+        "Ice": "/data/pokemon/assets/types/ice.png",
+        "Dragon": "/data/pokemon/assets/types/dragon.png",
+        "Dark": "/data/pokemon/assets/types/dark.png",
+        "Fairy": "/data/pokemon/assets/types/fairy.png"
+      }
+    },
+    {
+      "key": "generation",
+      "label": "Generation",
+      "type": "ordinal",
+      "icon": "🧭",
+      "order": [
+        "Generation I",
+        "Generation II",
+        "Generation III",
+        "Generation IV",
+        "Generation V",
+        "Generation VI",
+        "Generation VII",
+        "Generation VIII",
+        "Generation IX"
+      ]
+    },
+    {
+      "key": "stage",
+      "label": "Evolution stage",
+      "type": "text",
+      "icon": "🧬"
+    },
+    { "key": "color", "label": "Pokédex colour", "type": "text", "icon": "🎨" },
+    {
+      "key": "height",
+      "label": "Height",
+      "type": "number",
+      "unit": "m",
+      "icon": "📏"
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "number",
+      "unit": "kg",
+      "icon": "⚖️"
+    },
+    { "key": "category", "label": "Category", "type": "text", "icon": "👑" },
+    {
+      "key": "captureRate",
+      "label": "Capture rate",
+      "type": "number",
+      "icon": "🎯"
+    }
+  ],
+  "games": {
+    "classic": {
+      "label": "Pokémon",
+      "description": "Guess today's Pokémon: every guess shows what it shares with it.",
+      "attributes": [
+        "image",
+        "name",
+        "type1",
+        "type2",
+        "generation",
+        "stage",
+        "color",
+        "height",
+        "weight"
+      ]
+    },
+    "silhouette": {
+      "kind": "image",
+      "effect": "silhouette",
+      "fit": "contain",
+      "icon": "contrast",
+      "label": "Silhouette",
+      "description": "Who's that Pokémon? Each miss lifts the shadow a little.",
+      "tour": "A black shape: each miss lightens it until the artwork shows through.",
+      "hints": ["stage", "color", "type1"],
+      "levels": 6
+    },
+    "zoomed": {
+      "fit": "contain",
+      "anchor": "opaque",
+      "description": "A close-up of the artwork: each miss pulls the camera back.",
+      "tour": "Right up close on the artwork: each miss pulls the camera back.",
+      "hints": ["stage", "weight", "type1"],
+      "levels": 6
+    },
+    "reverse": {
+      "kind": "value",
+      "slug": "reverse",
+      "icon": "languages",
+      "label": "Reverse language",
+      "description": "Which Pokémon goes by this French name?",
+      "tour": "Its French name is the clue: name it in English. Only English names count here.",
+      "clue": "translation",
+      "attributes": ["name"],
+      "hints": ["stage", "color", "type1"]
+    }
+  },
+  "difficulty": { "hardIncludesEasy": true },
+  "hints": ["category", "generation", "height", "weight"],
+  "vivreCard": {
+    "subtitle": "generation",
+    "highlight": ["type1", "type2", "generation", "stage"],
+    "filters": ["generation", "type1", "type2", "color", "stage", "category"]
+  }
+}

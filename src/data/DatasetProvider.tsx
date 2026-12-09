@@ -14,6 +14,7 @@ import type {
   Dataset,
   DatasetConfig,
 } from "@/lib/types";
+import { localizeNames } from "@/lib/names";
 import { loadPreferredDataset, savePreferredDataset } from "@/lib/storage";
 import { markVisited } from "@/lib/universes";
 
@@ -156,6 +157,8 @@ export function DatasetProvider({
           : null;
         if (cancelled) return;
         const sorted = [...characters].sort((a, b) => a.id - b.id);
+        // Bulbizarre in French, Bulbasaur in English, for a universe with `names`.
+        const named = localizeNames(sorted, config, language);
         const localized = localizeConfig(config, messages, language);
         setState({
           id,
@@ -163,7 +166,7 @@ export function DatasetProvider({
           status: "ready",
           dataset: {
             config: localized,
-            characters: sorted,
+            characters: named,
             attributeMap: indexAttributes(localized.attributes),
             localizeValue: valueLocalizer(messages),
           },

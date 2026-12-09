@@ -5,6 +5,7 @@
 
 // Runtime imports inside lib/ carry their extension so `node --test` can load
 // them as they are.
+import { clueStyle } from "./clues.ts";
 import { compareCharacter, hasValue } from "./compare.ts";
 import { levelRoster, universeLevels } from "./difficulty.ts";
 import { gameList, type GameDef } from "./games.ts";
@@ -106,7 +107,9 @@ export function pickDemoCast(
 
   const valueGames = games.filter((game) => game.kind === "value");
   const clueKey = (c: Character, game: GameDef) =>
-    (game.settings.attributes ?? []).find((key) => hasValue(c[key]));
+    clueStyle(game).eligible?.(c, config) === false
+      ? undefined
+      : (game.settings.attributes ?? []).find((key) => hasValue(c[key]));
   const answer =
     pool.find(
       (c) =>

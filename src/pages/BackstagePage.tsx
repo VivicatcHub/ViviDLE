@@ -476,6 +476,7 @@ function ValueClues({
             const entries = toList(character[key]);
             const clue = writeClue({
               answer: character,
+              config,
               attribute,
               game,
               localize: localizeValue,

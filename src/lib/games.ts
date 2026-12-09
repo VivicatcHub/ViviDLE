@@ -21,6 +21,7 @@ import type {
   GameKind,
   ImageEffect,
   ImageFit,
+  ZoomAnchorMode,
 } from "./types";
 
 /**
@@ -41,6 +42,8 @@ export interface GameDef {
   fit: ImageFit;
   /** Misses it takes to reveal the picture (picture games). */
   levels: number;
+  /** Where a zoom starts: a fixed point, or moved onto the drawing. */
+  anchor: ZoomAnchorMode;
   /** A lucide icon name, kebab case; see `GameIcon`. */
   icon: string;
   words: GameWords;
@@ -64,6 +67,7 @@ export const IMAGE_EFFECTS: readonly ImageEffect[] = [
   "none",
 ];
 export const IMAGE_FITS: readonly ImageFit[] = ["cover", "contain"];
+export const ZOOM_ANCHOR_MODES: readonly ZoomAnchorMode[] = ["fixed", "opaque"];
 
 /** Misses it takes to reveal a picture when the game doesn't say. */
 export const DEFAULT_LEVELS = 6;
@@ -105,6 +109,7 @@ function define(id: GameId, given: GameConfig): GameDef {
     effect,
     fit: settings.fit ?? "cover",
     levels: settings.levels ?? DEFAULT_LEVELS,
+    anchor: settings.anchor ?? "fixed",
     icon: settings.icon ?? DEFAULT_ICONS[words],
     words,
     settings: given,
@@ -140,6 +145,12 @@ export function gameConfigErrors(
         errors.push(`${id}: only a value game has a "clue"`);
       else if (!(settings.clue in CLUE_STYLES))
         errors.push(`${id}: unknown clue "${settings.clue}"`);
+    }
+    if (settings.anchor !== undefined) {
+      if (settings.kind !== "image" || (settings.effect ?? "blur") !== "zoom")
+        errors.push(`${id}: only a zoom game has an "anchor"`);
+      else if (!ZOOM_ANCHOR_MODES.includes(settings.anchor))
+        errors.push(`${id}: unknown anchor "${settings.anchor}"`);
     }
     if (settings.fit !== undefined && !IMAGE_FITS.includes(settings.fit))
       errors.push(`${id}: unknown fit "${settings.fit}"`);

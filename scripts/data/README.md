@@ -8,6 +8,7 @@ wikis and AniList, then asks, change by change, what to apply.
 | `sync_naruto.py`      | Naruto       | [Narutopedia](https://naruto.fandom.com) + [FR](https://naruto.fandom.com/fr)                          |
 | `sync_onepiece.py`    | One Piece    | [One Piece Wiki](https://onepiece.fandom.com) + [FR](https://onepiece.fandom.com/fr)                   |
 | `sync_towerofgod.py`  | Tower of God | [Tower of God Wiki](https://towerofgod.fandom.com) + [FR](https://towerofgod-univers.fandom.com/fr)    |
+| `sync_pokemon.py`     | Pokémon      | [PokéAPI](https://pokeapi.co) (no wiki, no AniList: see [below](#pokémon))                             |
 
 ```bash
 cd scripts/data
@@ -107,6 +108,25 @@ Each script's opening comment says where each of its fields comes from.
 | `dictionaries/<universe>.fr.json`| yes       | fallback English → French values                        |
 | `snapshots/<universe>.json`      | no        | the last run's findings                                 |
 | `.cache/`                        | no        | wiki answers kept by `--cache`                          |
+
+## Pokémon
+
+`sync_pokemon.py` reads PokéAPI instead of the wikis, on the same review (`--web`, `--yes`,
+`--dry-run`, `--reset-decisions`, `--cache`, refusals in `decisions/pokemon.json`, snapshot in
+`snapshots/pokemon.json`). What differs:
+
+- The roster is every species up to n° 1025, so there is no `--all`: a species missing from the game
+  is proposed as one change (its whole sheet shown), one PokéAPI no longer lists for removal.
+  `--limit N` reads only the first N species, to try the script.
+- Difficulty follows the generation (Generation I Easy, the rest Hard), not fame.
+- It also downloads a missing type icon into `public/data/pokemon/assets/types/`, and keeps
+  `counts` in `index.json` in step with the roster.
+- About 2,600 requests (species, default forms, evolution chains, types, colours, generations), one
+  every 0.2 s (`--delay`): about 15 minutes the first time. Use `--cache` while working on it.
+
+```bash
+python sync_pokemon.py --cache --yes      # rebuild everything, no question
+```
 
 ## Helpers
 

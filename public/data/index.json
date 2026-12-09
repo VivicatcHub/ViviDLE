@@ -18,6 +18,12 @@
       "name": "Tower of God",
       "color": "#e01a4f",
       "counts": { "easy": 57, "hard": 123 }
+    },
+    {
+      "id": "pokemon",
+      "name": "Pokémon",
+      "color": "#d831b9",
+      "counts": { "easy": 151, "hard": 874 }
     }
   ]
 }

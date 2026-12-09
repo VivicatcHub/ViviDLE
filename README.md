@@ -12,7 +12,8 @@ by JSON. There is no backend: drop a `config.json` and a `characters.json` into 
 and you have a new game.
 
 Ships with **170 Naruto**, **167 One Piece** and **180 Tower of God** characters, checked against
-the English and French Fandom wikis. In French by default, English one tap away.
+the English and French Fandom wikis, and the **1025 Pokémon** of the National Pokédex from
+[PokéAPI](https://pokeapi.co), with their French names. In French by default, English one tap away.
 
 | Naruto                                                        | One Piece                                                          | Tower of God                                                             |
 | ------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
@@ -94,7 +95,7 @@ Vite and rewrites app routes to `index.html`.
 | ---------------------------------------------- | -------------------------------------------------------- |
 | [docs/datasets.md](docs/datasets.md)           | Data format, translations, colours, portraits, sources   |
 | [docs/internals.md](docs/internals.md)         | Daily puzzle, difficulty ladder, languages, tests        |
-| [scripts/data/](scripts/data/README.md)        | The Python pipeline that rebuilds the data from the wikis |
+| [scripts/data/](scripts/data/README.md)        | The Python pipeline that rebuilds the data from the wikis and PokéAPI |
 | [DESIGN.md](DESIGN.md)                         | Design system                                            |
 | [CONTRIBUTING.md](CONTRIBUTING.md)             | How to contribute                                        |
 
@@ -103,6 +104,6 @@ Vite and rewrites app routes to `index.html`.
 Made by **Vivicaty** ([@VivicatcHub](https://github.com/VivicatcHub)).
 
 Code and data under the [Vivicaty license](LICENSE.md): free to reuse, including commercially, as
-long as you credit "Vivicaty". Naruto, One Piece and Tower of God belong to their respective owners.
+long as you credit "Vivicaty". Naruto, One Piece, Tower of God and Pokémon belong to their respective owners.
 
 [ports]: docs/datasets.md#portraits

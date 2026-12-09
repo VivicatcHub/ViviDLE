@@ -18,11 +18,15 @@ import {
   type ValueLocalizer,
 } from "./compare.ts";
 import type { GameDef } from "./games.ts";
-import type { AttributeDef, Character } from "./types";
+import { nameIn, nameLanguages } from "./names.ts";
+import { normalize } from "./search.ts";
+import type { AttributeDef, Character, DatasetConfig } from "./types";
 
 export interface ClueInput {
   /** The character the clue is about. */
   answer: Character;
+  /** The universe, as loaded (localised). */
+  config: Pick<DatasetConfig, "nameKey" | "names">;
   /** The day's field; `undefined` when the game has none to draw. */
   attribute: AttributeDef | undefined;
   game: GameDef;
@@ -52,6 +56,20 @@ export interface ClueStyle {
     answer: Character,
     attribute: AttributeDef | undefined,
   ): boolean;
+  /**
+   * Whether the clue can be about `character` at all; the game never asks
+   * about the others. It must not depend on the player's language: everyone
+   * plays the same answer. By default, anyone with the day's field.
+   */
+  eligible?(
+    character: Character,
+    config: Pick<DatasetConfig, "nameKey" | "names">,
+  ): boolean;
+  /**
+   * The search box accepts the displayed name only: no other language's
+   * name, no alias. For a clue that is itself another name of the answer.
+   */
+  nameOnly?: boolean;
 }
 
 const sameValue = (
@@ -74,6 +92,66 @@ const attributeStyle: ClueStyle = {
   accepts: sameValue,
 };
 
+/** "French", "Anglais": a language's name, in the player's language. */
+export function languageName(code: string, inLanguage: string): string {
+  try {
+    const name = new Intl.DisplayNames([inLanguage], { type: "language" }).of(
+      code,
+    );
+    if (name && name !== code)
+      return name.charAt(0).toLocaleUpperCase(inLanguage) + name.slice(1);
+  } catch {
+    // An unknown code or an engine without the data: the code will do.
+  }
+  return code.toUpperCase();
+}
+
+/**
+ * The language the `translation` clue writes `answer`'s name in: the first
+ * of the universe's other languages that calls it something else, else the
+ * first other one.
+ */
+export function clueLanguage(
+  answer: Character,
+  config: Pick<DatasetConfig, "nameKey" | "names">,
+  language: string,
+): string | undefined {
+  const own = normalize(nameIn(answer, config, language));
+  const others = nameLanguages(config).filter((other) => other !== language);
+  return (
+    others.find((other) => normalize(nameIn(answer, config, other)) !== own) ??
+    others[0]
+  );
+}
+
+/**
+ * The answer's name in another of the universe's languages (`names` in the
+ * config): its English name on the French site, its French name on the
+ * English one. Only characters whose names differ beyond accents and case
+ * can be asked (Pikachu is Pikachu in both), and the search box takes the
+ * player's language's name only, or typing the clue back would win.
+ */
+const translationStyle: ClueStyle = {
+  write: ({ answer, config, language }) => {
+    const other = clueLanguage(answer, config, language);
+    return {
+      text: other
+        ? nameIn(answer, config, other)
+        : String(answer[config.nameKey] ?? answer.id),
+      label: other ? languageName(other, language) : undefined,
+      quoted: false,
+    };
+  },
+  accepts: (guess, answer) => guess.id === answer.id,
+  eligible: (character, config) =>
+    new Set(
+      nameLanguages(config).map((language) =>
+        normalize(nameIn(character, config, language)),
+      ),
+    ).size > 1,
+  nameOnly: true,
+};
+
 export const CLUE_STYLES: Record<string, ClueStyle> = {
   attribute: attributeStyle,
   /** The same, always in quotation marks, whatever the field is called. */
@@ -81,6 +159,7 @@ export const CLUE_STYLES: Record<string, ClueStyle> = {
     write: (input) => ({ ...attributeStyle.write(input), quoted: true }),
     accepts: sameValue,
   },
+  translation: translationStyle,
 };
 
 /** The style a value game uses: its `clue`, else `attribute`. */

@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
  * behind the page and an emblem around the answer in the result panel — and
  * fills them from its own power system: Naruto with a fūinjutsu seal, One
  * Piece with a devil fruit and the black coat of armament Haki, Tower of God
- * with shinsu — a baang and its orbits — and the Tower itself. A universe
+ * with shinsu — a baang and its orbits — and the Tower itself, Pokémon with
+ * the Poké Ball. A universe
  * with no art here falls back to plain defaults, so adding one stays
  * data-only.
  */
@@ -540,6 +541,123 @@ function TowerShaft({ className }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Pokémon — the Poké Ball                                                  */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * A Poké Ball in outline around (cx, cy): the shell, the seam across it with
+ * a gap for the button, and the button's two rings. `r` is the shell's radius.
+ */
+function pokeBallPaths(cx: number, cy: number, r: number) {
+  const button = r * 0.3;
+  return {
+    seam: `M${fmt(cx - r)} ${fmt(cy)} L${fmt(cx - button)} ${fmt(cy)} M${fmt(cx + button)} ${fmt(cy)} L${fmt(cx + r)} ${fmt(cy)}`,
+    button,
+    core: r * 0.16,
+  };
+}
+
+/** The header mark: a Poké Ball, its top half filled. */
+function PokeBallMark({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <path d="M14 100 A86 86 0 0 1 186 100 L134 100 A34 34 0 0 0 66 100 Z" fill="currentColor" stroke="none" />
+      <circle cx={100} cy={100} r={86} strokeWidth={14} />
+      <path d="M14 100 L66 100 M134 100 L186 100" strokeWidth={14} />
+      <circle cx={100} cy={100} r={22} strokeWidth={14} />
+    </svg>
+  );
+}
+
+const BALL = pokeBallPaths(100, 100, 94);
+
+/** The Poké Ball at hairline weight: the watermark behind the page. */
+function PokeBallOutline({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className={className}
+      aria-hidden
+    >
+      <circle cx={100} cy={100} r={94} strokeWidth={2} />
+      <circle cx={100} cy={100} r={86} strokeWidth={1} />
+      <path d={BALL.seam} strokeWidth={2} />
+      <path d="M8 92 L70 92 M130 92 L192 92" strokeWidth={1} />
+      <circle cx={100} cy={100} r={fmt(BALL.button)} strokeWidth={2} />
+      <circle cx={100} cy={100} r={fmt(BALL.core)} strokeWidth={1.5} />
+    </svg>
+  );
+}
+
+/**
+ * The catch: the ball's shell closes over the answer from both sides, the
+ * seam snaps across, the button lands, and three wobble stars settle on top —
+ * "Gotcha!". Lost, the ball stays open, muted.
+ */
+function PokeBallFrame({ caught }: { caught: boolean }) {
+  const draw = caught ? "seal-draw" : undefined;
+  const mark = caught ? "seal-mark" : undefined;
+  const delay = (ms: number) =>
+    caught ? { animationDelay: `${ms}ms` } : undefined;
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <path
+        d={`M${CX - 94} ${CY} A94 94 0 0 1 ${CX + 94} ${CY} Z`}
+        fill="currentColor"
+        fillOpacity={0.14}
+        stroke="none"
+      />
+      <circle cx={CX} cy={CY} r={53} strokeWidth={3.5} pathLength={1} className={draw} />
+      <path
+        d={`M${CX - 94} ${CY} A94 94 0 0 1 ${CX + 94} ${CY}`}
+        strokeWidth={3.5}
+        pathLength={1}
+        className={draw}
+        style={delay(120)}
+      />
+      <path
+        d={`M${CX + 94} ${CY} A94 94 0 0 1 ${CX - 94} ${CY}`}
+        strokeWidth={2}
+        pathLength={1}
+        className={draw}
+        style={delay(240)}
+      />
+      <path d={`M${CX - 94} ${CY} L${CX - 60} ${CY} M${CX + 60} ${CY} L${CX + 94} ${CY}`} strokeWidth={4} className={mark} style={delay(420)} />
+      {[-1, 0, 1].map((step) => (
+        <path
+          key={step}
+          d={star(CX + step * 22, 14 + Math.abs(step) * 6, step ? 5 : 7)}
+          fill="currentColor"
+          stroke="none"
+          className={mark}
+          style={delay(620 + (step + 1) * 110)}
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** A four-pointed sparkle centred on (cx, cy). */
+function star(cx: number, cy: number, r: number): string {
+  const k = r * 0.28;
+  return `M${fmt(cx)} ${fmt(cy - r)} L${fmt(cx + k)} ${fmt(cy - k)} L${fmt(cx + r)} ${fmt(cy)} L${fmt(cx + k)} ${fmt(cy + k)} L${fmt(cx)} ${fmt(cy + r)} L${fmt(cx - k)} ${fmt(cy + k)} L${fmt(cx - r)} ${fmt(cy)} L${fmt(cx - k)} ${fmt(cy - k)} Z`;
+}
+
+/* ------------------------------------------------------------------------ */
 /* The three slots                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -554,6 +672,7 @@ export function UniverseMark({
   if (universe === "naruto") return <NarutoMark className={className} />;
   if (universe === "onepiece") return <DevilFruitMark className={className} />;
   if (universe === "towerofgod") return <BaangMark className={className} />;
+  if (universe === "pokemon") return <PokeBallMark className={className} />;
   return (
     <span
       aria-hidden
@@ -644,6 +763,13 @@ export function UniverseBackdrop({
       </div>
     );
   }
+  if (universe === "pokemon") {
+    return (
+      <div className={layer} aria-hidden>
+        <PokeBallOutline className="universe-backdrop__ball" />
+      </div>
+    );
+  }
   return null;
 }
 
@@ -672,6 +798,8 @@ export function UniverseSeal({
       <DevilFruitFrame coated={won} />
     ) : universe === "towerofgod" ? (
       <ShinsuFrame charged={won} />
+    ) : universe === "pokemon" ? (
+      <PokeBallFrame caught={won} />
     ) : (
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
         <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
@@ -681,7 +809,8 @@ export function UniverseSeal({
   const skinned =
     universe === "naruto" ||
     universe === "onepiece" ||
-    universe === "towerofgod";
+    universe === "towerofgod" ||
+    universe === "pokemon";
   return (
     <div
       className={cn(
@@ -747,6 +876,16 @@ export function UniverseMotif({
       <TowerShaft
         className={cn(
           "absolute right-[9%] -bottom-[6%] h-[150%] w-auto",
+          className,
+        )}
+      />
+    );
+  }
+  if (universe === "pokemon") {
+    return (
+      <PokeBallOutline
+        className={cn(
+          "absolute -right-[16%] -bottom-[46%] h-[150%] w-auto rotate-[-18deg]",
           className,
         )}
       />

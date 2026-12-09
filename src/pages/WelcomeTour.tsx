@@ -669,6 +669,7 @@ function ValueDemo({
   const written = attribute
     ? writeClue({
         answer: cast.answer,
+        config,
         attribute,
         game,
         localize: localizeValue,
