@@ -6,6 +6,7 @@ import { RosterInsights } from "@/components/RosterInsights";
 import { Button } from "@/components/ui/button";
 import { VivreCardGate } from "@/components/VivreCardGate";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
+import { cardWords } from "@/i18n/labels";
 
 /**
  * What the puzzles draw from — the cast's own numbers, not the player's. It
@@ -29,7 +30,7 @@ function RosterStats() {
       <Button asChild variant="ghost" size="sm" className="self-start">
         <Link to={`/${datasetId}/vivre-card`}>
           <ArrowLeft className="size-4" />
-          {t("vivreCard.back")}
+          {t("vivreCard.back", cardWords(t, dataset.config))}
         </Link>
       </Button>
 

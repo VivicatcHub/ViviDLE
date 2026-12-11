@@ -156,6 +156,8 @@
   "difficulty": { "hardIncludesEasy": true },
   "hints": ["category", "generation", "height", "weight"],
   "vivreCard": {
+    "name": "Pokédex",
+    "gender": "masculine",
     "subtitle": "generation",
     "highlight": ["type1", "type2", "generation", "stage"],
     "filters": ["generation", "type1", "type2", "color", "stage", "category"]

@@ -10,9 +10,14 @@ cd "$(dirname "$0")/../.."
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-declare -A FILL=([naruto]="#0d0d1f" [onepiece]="#00111d" [towerofgod]="#0f090a" [pokemon]="#0f0a18" [genshin]="#0a0d1d" [demonslayer]="#160914")
+declare -A FILL=([naruto]="#0d0d1f" [onepiece]="#00111d" [towerofgod]="#0f090a" [pokemon]="#0f0a18" [genshin]="#0a0d1d" [demonslayer]="#160914" [jujutsukaisen]="#030e14" [bleach]="#0b0b09")
 
 for universe in "${!FILL[@]}"; do
+  # A universe with no logo yet keeps the plain mark (src/lib/brand.ts).
+  if [[ ! -f "brand/$universe.png" ]]; then
+    echo "brand/$universe.png missing: skipped"
+    continue
+  fi
   # A logo that already has transparency is used as is; flood-filling it
   # would flatten its glow onto black.
   if python3 -c 'import sys; from PIL import Image; im = Image.open(sys.argv[1]); sys.exit(0 if im.mode == "RGBA" and im.getchannel("A").getextrema()[0] < 255 else 1)' "brand/$universe.png"; then

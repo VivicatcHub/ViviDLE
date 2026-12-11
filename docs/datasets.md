@@ -94,6 +94,8 @@ if it drifts from the roster, so update it along with the characters.
     "emblem": "headband", // "headband" (default) or "flag"
   },
   "vivreCard": {
+    "name": "Bingo Book", // what the universe calls its file on every character
+    "gender": "masculine", // the name's gender, for French agreement ("le Bingo Book")
     "subtitle": "village", // the one field on each card's second line
     "highlight": ["village", "rank"], // shown under the answer on the result card
     "filters": ["village", "rank"], // offered as filter chips
@@ -290,6 +292,14 @@ Genshin Impact names all four of its games: _Personnage_, _Flou_, _Constellation
 
 The other games keep the app's generic names, by kind and effect (_Personnage_, _Valeur_, _Flou_,
 _Zoom_, _Silhouette_, _Image_).
+
+Jujutsu Kaisen names its blurred game _Jujutsu_ (it blurs a technique, not a portrait), and both
+Jujutsu Kaisen and Bleach add a value game `technique` (_Technique_) and play Zoom.
+
+The file on every character can be renamed too: `"vivreCard": {"name": "Grande Bibliothèque
+spirituelle", "gender": "feminine"}` in `fr.json` (Genshin Impact, Demon Slayer, Jujutsu Kaisen and
+Bleach do). The other universes keep their config's name, Pokédex and Bingo Book being the same in
+French.
 
 Pokémon names its four games itself: _Pokémon_, _Silhouette_, _Zoom_ and _Langue inversée_
 (_Reverse language_ in English).
@@ -519,3 +529,64 @@ have two characters with a technique.
   written for the game, kept in the dictionary.
 - Rank names follow the English wiki ("Upper Rank Three"); French is the French wiki's
   "Troisième Lune Supérieure".
+
+### Jujutsu Kaisen: [Jujutsu Kaisen Wiki](https://jujutsu-kaisen.fandom.com) and its [French edition](https://jujutsu-kaisen.fandom.com/fr)
+
+The named characters of the main manga and of _Jujutsu Kaisen 0_ with a picture; those who only
+appear in _Jujutsu Kaisen Modulo_, the sequel, are left out. Fame (AniList entries 101517 and
+113415) splits them into Easy and Hard, and Hard also deals Easy's characters
+(`hardIncludesEasy`), like Demon Slayer: few Hard characters have a technique of their own.
+
+| Field                      | Source                                                                                                       |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| gender, status, height     | infobox                                                                                                      |
+| race                       | infobox, current entries, folded to Human, Cursed Spirit, Incarnation, Death Painting, Cursed Corpse         |
+| affiliation                | infobox, current entries; the two schools folded to Tokyo / Kyoto Jujutsu High, a person dropped             |
+| grade                      | infobox `class`, the latest; one ladder from Grade 4 to Special Grade, None for the ungraded                 |
+| debutArc                   | manga debut chapter (`0-n` is _Jujutsu Kaisen 0_, the Cursed Child Arc) in the Story Arcs' chapter ranges   |
+| hair, eyes                 | infobox, folded to a base palette, the anime's colour first                                                  |
+| technique, domainExpansion | the technique pages (Innate / Inherited Technique, Domain Expansion) that list the character as their user  |
+| domain                     | Yes / No: whether the character has a Domain Expansion                                                       |
+| techniqueImage             | the anime still (else manga panel) of a technique only this character of the roster uses: domain first      |
+
+- **A technique's users.** A use the page qualifies (Temporarily, Copied, Formerly, via …) does not
+  count: Limitless is Gojo's, not Yuta's. Two characters may share one (Eso and Kechizu's Rot
+  Technique): the Technique game accepts either.
+- **The Jujutsu game** (Blurred) shows `techniqueImage`, so only the characters with one (about 45)
+  can be its answer. Animated GIFs are skipped: the blur needs a still.
+- French values: the French page of the value's English page (techniques, domains, arcs, groups),
+  then `scripts/data/dictionaries/jujutsukaisen.fr.json`. Two by hand in `fr.json`: Malevolent
+  Shrine is _Autel Démoniaque (Territoire)_, so it reads apart from Shrine (_Autel Démoniaque_), and
+  Noritoshi Kamo the ancestor keeps his English name, the French wiki's being his descendant's.
+
+### Bleach: [Bleach Wiki](https://bleach.fandom.com) and its [French edition](https://bleach.fandom.com/fr)
+
+The named characters of the manga with a picture: the categories for anime, film, novel and
+video-game originals and _Burn the Witch_ are left out, and so are the group pages and the pages of
+a Zanpakutō spirit (Zangetsu, Katen Kyōkotsu, Zabimaru…), which carry their wielder's infobox. Fame
+(AniList entries 30012, 269 and 116674) puts the 80 best-known on Easy; Hard is the other 178.
+
+| Field                                        | Source                                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| image                                        | the infobox picture captioned 2001 (the _Thousand-Year Blood War_ anime), else the first                                 |
+| gender, height, weight                       | infobox (kg)                                                                                                              |
+| race                                         | categories: Human, Shinigami, Hollow, Arrancar, Quincy, Fullbringer, Modified Soul; Soul if none, else Unknown         |
+| affiliation                                  | categories, plus Arrancar Army, Xcution, Ichigo's Group and Urahara Shop                                                  |
+| division                                     | infobox division (or previous one), else its single division category, else None                                         |
+| rank                                         | three ladders: the Gotei 13 (Unseated → Captain-Commander), the Arrancars (Número → Espada), the Wandenreich (Soldat → Emperor) |
+| status                                       | Deceased category                                                                                                         |
+| debutArc                                     | manga debut chapter in the arcs' chapter ranges (_Turn Back the Pendulum_ is chapters −108 to −97)                        |
+| shikai, bankai, resurreccion, fullbring      | infobox, placeholders ("None", "Unknown") dropped                                                                         |
+| schrift                                      | the epithet's letter ("A: The Antithesis")                                                                                |
+
+- **One owner per release.** A release name two pages claim (a Zanpakutō handed down, a shared
+  power) stays on the longest page only, so the Technique game always has one answer.
+- Rank checks Royal Guard before Captain, and "Substitute Emperor" (Haschwalth) is not the Emperor.
+- **Weight** is only a hint, but it gives the Surprise column a second hidden field among Hard.
+- Fandom cuts infobox JSON at 64 KiB: the client (`common/wiki.py`) salvages the nodes before the
+  cut instead of losing the page.
+- French values: the French page of the value's page, then `scripts/data/dictionaries/bleach.fr.json`
+  for ranks (Vice-capitaine, Officier de rang), divisions (_1re Division_), races and arcs. Four French
+  names the wiki offers are refused in `decisions/bleach.json` (Hooleer, Keisuke Sorimachi, Rudbornn
+  Chelute, the Soul King keep theirs).
+- The Blurred game blurs the portrait.

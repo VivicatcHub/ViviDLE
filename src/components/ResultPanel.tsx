@@ -14,7 +14,7 @@ import { useDatasetId } from "@/data/DatasetProvider";
 import { useCountdown } from "@/hooks/useCountdown";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
 import type { GameStatus } from "@/hooks/useDailyGame";
-import { difficultyLabel } from "@/i18n/labels";
+import { cardWords, difficultyLabel } from "@/i18n/labels";
 import { formatValue, UNKNOWN } from "@/lib/compare";
 import { hasLevelChoice } from "@/lib/difficulty";
 import { characterName } from "@/lib/search";
@@ -156,7 +156,7 @@ export function ResultPanel({
           {vivreCardOpen && (
             <Button asChild variant="outline">
               <Link to={`/${datasetId}/vivre-card?character=${answer.id}`}>
-                {t("result.vivreCard")}
+                {t("result.vivreCard", cardWords(t, dataset.config))}
               </Link>
             </Button>
           )}

@@ -14,7 +14,12 @@ import type { TFunction } from "i18next";
 
 import { difficultySlug, hasLevelChoice } from "@/lib/difficulty";
 import { gameDef } from "@/lib/games";
-import type { DatasetConfig, Difficulty, GameId } from "@/lib/types";
+import type {
+  CardGender,
+  DatasetConfig,
+  Difficulty,
+  GameId,
+} from "@/lib/types";
 
 export function difficultyLabel(t: TFunction, level: Difficulty): string {
   return t(`difficulty.${difficultySlug(level)}.label`);
@@ -126,4 +131,44 @@ export function gameTour(
 ): string {
   const game = gameDef(config, id);
   return game.settings.tour ?? t(`welcome.${game.words}`);
+}
+
+/**
+ * What a universe calls its file on every character, ready for a sentence:
+ * `card` alone ("Pokédex"), `theCard`, `TheCard` and `toTheCard` with their
+ * articles ("le Pokédex", "à la Vivre Card", "l'Almanach").
+ */
+export type CardWords = {
+  card: string;
+  theCard: string;
+  TheCard: string;
+  toTheCard: string;
+};
+
+/**
+ * The gender the rest of a French sentence agrees with ("verrouillée"): the
+ * i18next `context` of the strings that say more than the name.
+ */
+export function cardGender(
+  config: DatasetConfig | null | undefined,
+): CardGender {
+  // The generic fallback, "le fichier des personnages", is masculine.
+  return config?.vivreCard?.gender ?? "masculine";
+}
+
+/** A name the article elides before: "l'Index", not "le Index". */
+const ELIDES = /^[aeiouyàâäéèêëîïôöùûüœæ]/i;
+
+export function cardWords(
+  t: TFunction,
+  config: DatasetConfig | null | undefined,
+): CardWords {
+  const card = config?.vivreCard?.name ?? t("card.fallback");
+  const article = ELIDES.test(card) ? "elided" : cardGender(config);
+  return {
+    card,
+    theCard: t("card.the", { card, context: article }),
+    TheCard: t("card.The", { card, context: article }),
+    toTheCard: t("card.toThe", { card, context: article }),
+  };
 }

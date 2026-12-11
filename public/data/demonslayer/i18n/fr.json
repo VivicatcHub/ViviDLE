@@ -213,5 +213,9 @@
     "Your sister must never take the life of an innocent person!": "Ta sœur ne doit jamais prendre la vie d'une personne innocente !",
     "Your small hands are so cute, Inosuke. You're so warm, Inosuke. You're everything to me. I'm so happy I can be with you.": "Tes petites mains sont si mignonnes, Inosuke. Tu es si chaud, Inosuke. Tu es tout pour moi. Je suis si heureuse d'être avec toi.",
     "Yushiro & Chachamaru": "Yushiro et Chachamaru"
+  },
+  "vivreCard": {
+    "name": "Registre des pourfendeurs",
+    "gender": "masculine"
   }
 }

@@ -6,7 +6,12 @@ import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
-import { difficultyLabel, gameLabel } from "@/i18n/labels";
+import {
+  cardGender,
+  cardWords,
+  difficultyLabel,
+  gameLabel,
+} from "@/i18n/labels";
 import { isOver } from "@/lib/day";
 import { difficultySlug, hasLevelChoice } from "@/lib/difficulty";
 import { gameList } from "@/lib/games";
@@ -29,6 +34,8 @@ function VivreCardLocked() {
   const { board } = useVivreCardOpen(datasetId);
   const easy = difficultyLabel(t, 1);
   const games = gameList(config);
+  const card = cardWords(t, config);
+  const context = cardGender(config);
 
   return (
     <div className="flex flex-col gap-5">
@@ -38,12 +45,21 @@ function VivreCardLocked() {
         </div>
         <div>
           <h1 className="font-display text-xl leading-tight sm:text-2xl">
-            {t("vivreCard.locked.title")}
+            {t("vivreCard.locked.title", { ...card, context })}
           </h1>
           <p className="text-muted-foreground mt-0.5 max-w-prose text-sm">
             {hasLevelChoice(config)
-              ? t("vivreCard.locked.body", { total: games.length, level: easy })
-              : t("vivreCard.locked.bodySingle", { total: games.length })}
+              ? t("vivreCard.locked.body", {
+                  ...card,
+                  context,
+                  total: games.length,
+                  level: easy,
+                })
+              : t("vivreCard.locked.bodySingle", {
+                  ...card,
+                  context,
+                  total: games.length,
+                })}
           </p>
         </div>
       </header>
@@ -68,11 +84,14 @@ function VivreCardLocked() {
                   </span>
                   <span className="font-medium">{label}</span>
                   <span className="text-muted-foreground ml-auto text-xs">
-                    {done ? t("vivreCard.locked.done") : t("vivreCard.locked.play")}
+                    {done
+                      ? t("vivreCard.locked.done")
+                      : t("vivreCard.locked.play")}
                   </span>
                 </>
               );
-              const row = "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm";
+              const row =
+                "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm";
               return (
                 <li key={entry.id}>
                   {done ? (

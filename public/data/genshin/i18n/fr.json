@@ -433,5 +433,9 @@
     "Yohual's Scratch": "Scratch de Yohual",
     "Yoohoo Art: Fuuin Dash": "École Yoohoo : Course Fuuin",
     "Yoohoo Art: Mujina Flurry": "École Yoohoo : Bourrasque du mujina"
+  },
+  "vivreCard": {
+    "name": "Manuel de l'aventurier",
+    "gender": "masculine"
   }
 }

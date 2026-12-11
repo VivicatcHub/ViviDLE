@@ -1,0 +1,16 @@
+{
+  "name": "ViviDLE · Jujutsu Kaisen",
+  "short_name": "ViviDLE",
+  "description": "Un personnage Jujutsu Kaisen à deviner chaque jour.",
+  "start_url": "../../jujutsukaisen/game/classic",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#030e14",
+  "theme_color": "#030e14",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

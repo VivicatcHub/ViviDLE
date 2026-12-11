@@ -36,6 +36,18 @@
       "name": "Demon Slayer",
       "color": "#d831b9",
       "counts": { "easy": 55, "hard": 83 }
+    },
+    {
+      "id": "jujutsukaisen",
+      "name": "Jujutsu Kaisen",
+      "color": "#009ba3",
+      "counts": { "easy": 50, "hard": 70 }
+    },
+    {
+      "id": "bleach",
+      "name": "Bleach",
+      "color": "#8fa800",
+      "counts": { "easy": 80, "hard": 178 }
     }
   ]
 }

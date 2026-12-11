@@ -9,7 +9,10 @@
  * - `attributes` renames the columns ("Village" → "Village", "Bounty" → "Prime");
  * - `values` renames the contents, keyed by the canonical string;
  * - `games` renames the mini games a universe gives its own name ("Quote" →
- *   "Citation").
+ *   "Citation");
+ * - `vivreCard` renames the file on every character ("Great Spirit Library" →
+ *   "Grande Bibliothèque spirituelle"), with the gender the sentences around
+ *   it agree with.
  *
  * `values` is one flat map rather than one per attribute: a value means the
  * same thing wherever it appears, and Ace's "Fire Fist" is his title in one
@@ -19,6 +22,7 @@
 import type { ValueLocalizer } from "@/lib/compare";
 import type {
   AttributeDef,
+  CardGender,
   DatasetConfig,
   GameId,
   GameNaming,
@@ -31,12 +35,16 @@ export interface DatasetMessages {
   values?: Record<string, string>;
   /** Game id → its name and description in this language. */
   games?: Partial<Record<GameId, GameNaming>>;
+  /** The character file's name in this language. */
+  vivreCard?: { name?: string; gender?: CardGender };
 }
 
 /** What a universe with no language file gets: the canonical text, untouched. */
 export const CANONICAL: ValueLocalizer = (value) => value;
 
-export function valueLocalizer(messages: DatasetMessages | null): ValueLocalizer {
+export function valueLocalizer(
+  messages: DatasetMessages | null,
+): ValueLocalizer {
   const values = messages?.values;
   if (!values) return CANONICAL;
   return (value) => values[value] ?? value;
@@ -57,7 +65,9 @@ export function localizeConfig(
   const attributes: AttributeDef[] = config.attributes.map((attribute) => ({
     ...attribute,
     label: labels[attribute.key] ?? attribute.label,
-    ...(attribute.unit ? { unit: values[attribute.unit] ?? attribute.unit } : {}),
+    ...(attribute.unit
+      ? { unit: values[attribute.unit] ?? attribute.unit }
+      : {}),
     ...(attribute.type === "number" ? { locale: language } : {}),
   }));
 
@@ -69,7 +79,13 @@ export function localizeConfig(
     ]),
   ) as DatasetConfig["games"];
 
-  return { ...config, attributes, games };
+  const card = messages?.vivreCard;
+  const vivreCard =
+    config.vivreCard && card
+      ? { ...config.vivreCard, ...card }
+      : config.vivreCard;
+
+  return { ...config, attributes, games, vivreCard };
 }
 
 /** Where a universe keeps its language files. `null` when it has none for `language`. */

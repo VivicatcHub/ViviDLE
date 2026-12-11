@@ -27,7 +27,7 @@ import { Input } from "@/components/ui/input";
 import { VivreCardGate } from "@/components/VivreCardGate";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { useFoundCharacters } from "@/hooks/useFoundCharacters";
-import { difficultyBlurb, difficultyLabel } from "@/i18n/labels";
+import { cardWords, difficultyBlurb, difficultyLabel } from "@/i18n/labels";
 import { formatValue, hasValue, toList, UNKNOWN } from "@/lib/compare";
 import {
   characterDifficulty,
@@ -162,7 +162,7 @@ function VivreCardBrowser() {
         </div>
         <div>
           <h1 className="font-display text-xl leading-tight sm:text-2xl">
-            {translate("vivreCard.title")}
+            {cardWords(translate, config).card}
           </h1>
           <p className="text-muted-foreground mt-0.5 text-sm">
             {translate("vivreCard.subtitle")}

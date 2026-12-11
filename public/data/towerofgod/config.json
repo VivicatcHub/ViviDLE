@@ -86,6 +86,8 @@
   },
   "hints": ["status", "hairColor", "location", "eyeColor", "age"],
   "vivreCard": {
+    "name": "Pocket",
+    "gender": "masculine",
     "subtitle": "affiliation",
     "highlight": ["family", "affiliation", "position", "debutArc"],
     "filters": ["family", "rank", "position", "gender"]

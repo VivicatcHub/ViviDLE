@@ -49,7 +49,6 @@ export const en = {
 
   nav: {
     main: "Main",
-    vivreCard: "Vivre Card",
     game: "Game",
     stats: "Stats",
     /** The header button that opens the universe picker. */
@@ -183,20 +182,24 @@ export const en = {
     pillLevels: "Easy, then Hard",
     pillDaily: "New at midnight",
     levels:
-      "Each game has two levels: finish Easy to unlock Hard. Clear all {{games}} Easy puzzles to open the Vivre Card, the file on every character.",
+      "Each game has two levels: finish Easy to unlock Hard. Clear all {{games}} Easy puzzles to open {{theCard}}, the file on every character.",
     /** A universe with a single level. */
     levelsSingle:
-      "Clear all {{games}} puzzles of the day to open the Vivre Card, the file on every character.",
+      "Clear all {{games}} puzzles of the day to open {{theCard}}, the file on every character.",
     step: "Step {{current}} of {{total}}",
     goTo: "Go to step {{step}}",
     classic:
       "Name any character: each column tells how close they are to the mystery one. Green is right, yellow partly right, red wrong, and an arrow points higher or lower.",
     value:
       "One clue, one character: find who it belongs to. Hints unlock after a few misses, in every game.",
-    hidden: "The picture starts blurred. Every wrong guess makes it a little sharper.",
-    zoomed: "The picture starts zoomed right in. Every wrong guess pulls the camera back.",
-    silhouette: "The picture starts as a black shadow. Every wrong guess lets a little more light in.",
-    picture: "The whole picture, from the very start: it is hard enough as it is. Hints come after a few misses.",
+    hidden:
+      "The picture starts blurred. Every wrong guess makes it a little sharper.",
+    zoomed:
+      "The picture starts zoomed right in. Every wrong guess pulls the camera back.",
+    silhouette:
+      "The picture starts as a black shadow. Every wrong guess lets a little more light in.",
+    picture:
+      "The whole picture, from the very start: it is hard enough as it is. Hints come after a few misses.",
     mystery: "Mystery character",
     settingsTitle: "Before you play",
     languageTitle: "Your language",
@@ -255,7 +258,7 @@ export const en = {
     streakSingle: "Streak",
     share: "Share result",
     copied: "Copied!",
-    vivreCard: "See the Vivre Card",
+    vivreCard: "See {{theCard}}",
     /** `ViviDLE · Naruto — Classic Easy #20658 4` */
     shareHeader:
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
@@ -269,13 +272,31 @@ export const en = {
     share: "Share my {{total}} games",
     gaveUp: "gave up",
     /** `ViviDLE · Naruto #20658 — Easy 3/4`, the first line of the day's share. */
-    shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+    shareHeader:
+      "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
     /** `ViviDLE · Genshin Impact #20658 — 3/4`, with a single level. */
     shareHeaderSingle: "ViviDLE · {{universe}} #{{day}} — {{won}}/{{total}}",
   },
 
+  /**
+   * The file on every character, under each universe's own name (One Piece's
+   * Vivre Card, the Pokédex): `{{card}}` with its article. French needs the
+   * three forms; English repeats itself to keep the catalogues in step.
+   */
+  card: {
+    fallback: "Character File",
+    the_masculine: "the {{card}}",
+    the_feminine: "the {{card}}",
+    the_elided: "the {{card}}",
+    The_masculine: "The {{card}}",
+    The_feminine: "The {{card}}",
+    The_elided: "The {{card}}",
+    toThe_masculine: "to the {{card}}",
+    toThe_feminine: "to the {{card}}",
+    toThe_elided: "to the {{card}}",
+  },
+
   vivreCard: {
-    title: "Vivre Card",
     subtitle: "Every character in the game.",
     search: "Search {{count}} characters…",
     searchAria: "Search characters",
@@ -287,11 +308,18 @@ export const en = {
     empty: "Nothing matches those filters.",
     aliases: "a.k.a. {{aliases}}",
     rosterStats: "Cast stats",
-    back: "Back to the Vivre Card",
+    back: "Back {{toTheCard}}",
     locked: {
-      title: "The Vivre Card is locked",
-      body: "Finish today's {{total}} {{level}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
-      bodySingle:
+      /** `{{TheCard}} est verrouillé(e)`: French agrees with the card's gender. */
+      title_masculine: "{{TheCard}} is locked",
+      title_feminine: "{{TheCard}} is locked",
+      body_masculine:
+        "Finish today's {{total}} {{level}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
+      body_feminine:
+        "Finish today's {{total}} {{level}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
+      bodySingle_masculine:
+        "Finish today's {{total}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
+      bodySingle_feminine:
         "Finish today's {{total}} games to open it, won or given up: the whole cast in one place would give the answers away. It locks again at midnight.",
       play: "Play",
       done: "Done",
@@ -301,7 +329,8 @@ export const en = {
   backstage: {
     title: "Backstage",
     subtitle_one: "Everything the games know, {{count}} character at a time.",
-    subtitle_other: "Everything the games know about its {{count}} characters, one at a time. ← → to browse.",
+    subtitle_other:
+      "Everything the games know about its {{count}} characters, one at a time. ← → to browse.",
     search: "Name, alias or id…",
     previous: "Previous character",
     next: "Next character",
@@ -405,7 +434,8 @@ export const en = {
     not: "It isn't “{{value}}”.",
     otherLadder:
       "It isn't “{{value}}”, nor anything on the same ladder: arrows only compare values of one ladder.",
-    hasValue: "The mystery character does have one: this field isn't empty for them.",
+    hasValue:
+      "The mystery character does have one: this field isn't empty for them.",
     noValue: "The mystery character has none.",
     numberMore: "It's more than {{value}}.",
     numberLess: "It's less than {{value}}.",
@@ -416,7 +446,8 @@ export const en = {
     oneOf: "At least one value is right, but not all of it. It's one of these:",
     othersNote: "“+ …”: with at least one more value, not in this guess.",
     more: "and at least one more value",
-    someOf: "At least one of these {{count}} values is right, but not exactly all of them:",
+    someOf:
+      "At least one of these {{count}} values is right, but not exactly all of them:",
     allRows: "From all your rows",
     known: "Another row found it, the right answer is:",
     excluded_one: "Ruled out by your guesses:",
@@ -443,7 +474,8 @@ export const en = {
     play: "Play",
     gameplay: "Gameplay",
     gameplayRead_one: "Already read in another universe — see it again",
-    gameplayRead_other: "Already read in another universe — see the {{count}} changes again",
+    gameplayRead_other:
+      "Already read in another universe — see the {{count}} changes again",
     characters: "{{universe}} characters",
     noCharacters: "No character changed in this universe.",
     addedCount_one: "{{count}} new",

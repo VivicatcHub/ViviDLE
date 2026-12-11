@@ -148,6 +148,8 @@
   "hints": ["status", "hairColor", "eyeColor", "height"],
   "difficulty": { "hardIncludesEasy": true },
   "vivreCard": {
+    "name": "Corps Register",
+    "gender": "masculine",
     "subtitle": "affiliation",
     "highlight": ["race", "affiliation", "rank", "debutArc"],
     "filters": [

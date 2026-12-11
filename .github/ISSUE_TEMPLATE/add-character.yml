@@ -6,7 +6,7 @@ body:
     id: universe
     attributes:
       label: Univers / Universe
-      options: [naruto, onepiece, towerofgod]
+      options: [naruto, onepiece, towerofgod, demonslayer, pokemon, genshin, jujutsukaisen, bleach]
     validations:
       required: true
   - type: input

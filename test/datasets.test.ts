@@ -32,6 +32,15 @@ describe("index.json", () => {
     for (const id of ids) assert.ok(!isReservedSegment(id), `"${id}" is a reserved URL segment (src/lib/universes.ts)`);
   });
 
+  it("lists every universe in the GitHub issue forms' universe menus", () => {
+    const ids = index.datasets.map((d) => d.id).sort();
+    for (const form of ["add-character.yml", "data-error.yml"]) {
+      const text = readFileSync(new URL(`../.github/ISSUE_TEMPLATE/${form}`, import.meta.url), "utf8");
+      const options = text.match(/^\s*options: \[([^\]]*)\]/m)?.[1].split(",").map((o) => o.trim()).sort();
+      assert.deepEqual(options, ids, `.github/ISSUE_TEMPLATE/${form}: the universe dropdown`);
+    }
+  });
+
   it("keeps the picker's character counts in step with each characters.json", () => {
     for (const { id, counts } of index.datasets) {
       const characters = read<Character[]>(`${id}/characters.json`);
@@ -59,6 +68,16 @@ for (const { id } of index.datasets) {
       if (subtitle) assert.ok(attributes.has(subtitle), subtitle);
       for (const attribute of config.attributes.filter((a) => a.timeline))
         assert.ok(attribute.type === "ordinal" && attribute.order?.length, `${attribute.key} must be an ordinal with an order`);
+    });
+
+    it("names its file on every character, with the gender French agrees with", () => {
+      const card = config.vivreCard;
+      assert.ok(card?.name?.trim(), `${id}: set vivreCard.name ("Vivre Card", "Pokédex"…)`);
+      assert.ok(card?.gender === "masculine" || card?.gender === "feminine", `${id}: set vivreCard.gender`);
+      for (const lang of config.locales ?? []) {
+        const named = read<{ vivreCard?: { name?: string; gender?: string } }>(`${id}/i18n/${lang}.json`).vivreCard;
+        if (named?.name) assert.ok(named.gender === "masculine" || named.gender === "feminine", `${id}/${lang}: a renamed card needs its gender`);
+      }
     });
 
     it("has unique ids and unique searchable names", () => {

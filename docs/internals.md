@@ -233,6 +233,12 @@ at `/<universe>/vivre-card/stats`, open once **all of today's Easy puzzles are o
 They lock again at midnight. Until then the page lists the games left to play, and the nav tab wears
 a lock. The Stats tab only holds the player's own numbers.
 
+Each universe gives the page its own name (`vivreCard.name`, with its `gender` for French
+agreement, renamed per language in `i18n/<lang>.json`): One Piece's Vivre Card, the Pokédex, the
+Bingo Book, the Great Spirit Library. The nav tab, the page title, the result card's link and the
+locked page all say it through `cardWords()` (`src/i18n/labels.ts`), which adds the article: "le
+Pokédex", "à la Vivre Card", "l'…" before a vowel. The address stays `/<universe>/vivre-card`.
+
 Each card reads the name and its level dots on line one (Hard ones in the universe's colour), and only `vivreCard.subtitle` (the
 affiliation, the crew in One Piece) on line two. The cards come 24 at a time, with a "Show more"
 button; a new search or filter starts again from the first 24.
@@ -249,10 +255,10 @@ without its full version a tap away: a Vivre Card tile opens the card, a game ta
 
 Every character carries a `difficulty`, and each level is played as its own game:
 
-| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God | Demon Slayer     | Pokémon            | Genshin Impact   |
-| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ | ---------------- | ------------------ | ---------------- |
-| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           | 55               | 151 (Generation I) | 124 (only level) |
-| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          | 83 (+ Easy's 55) | 874, + Easy's 151  | —                |
+| Level | In the UI | Who is in it                                | Naruto | One Piece | Tower of God | Demon Slayer     | Pokémon            | Genshin Impact   | Jujutsu Kaisen   | Bleach |
+| ----- | --------- | ------------------------------------------- | ------ | --------- | ------------ | ---------------- | ------------------ | ---------------- | ---------------- | ------ |
+| 1     | Easy      | The names every fan knows by heart          | 85     | 75        | 57           | 55               | 151 (Generation I) | 124 (only level) | 50               | 80     |
+| 2     | Hard      | Deep cuts: not every fan remembers the name | 85     | 92        | 123          | 83 (+ Easy's 55) | 874, + Easy's 151  | —                | 70 (+ Easy's 50) | 178    |
 
 A difficulty is a **roster**, not a scoring rule: it decides which characters the answer is drawn
 from _and_ which ones the search box accepts. Each level keeps its own progress, distribution and

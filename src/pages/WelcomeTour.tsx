@@ -27,6 +27,7 @@ import { useDatasetContext, useDatasetIndex } from "@/data/DatasetProvider";
 import { markCurrentUpdateSeen } from "@/data/updateNotes";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
 import {
+  cardWords,
   countWord,
   gameDescription,
   gameTitle,
@@ -48,7 +49,6 @@ import {
   welcomePath,
   type DemoCast,
 } from "@/lib/welcome";
-
 
 const reducedMotion = () =>
   window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
@@ -331,6 +331,7 @@ function IntroStep({
   const count = gameList(dataset.config).length;
   const games = countWord(t, count);
   const leveled = hasLevelChoice(dataset.config);
+  const card = cardWords(t, dataset.config);
   const pills = [
     t("welcome.pillGames", { count }),
     // "Easy, then Hard" means nothing to a universe with one level.
@@ -372,8 +373,8 @@ function IntroStep({
       </ul>
       <p className="text-muted-foreground max-w-md text-sm text-balance">
         {leveled
-          ? t("welcome.levels", { games })
-          : t("welcome.levelsSingle", { games })}
+          ? t("welcome.levels", { ...card, games })
+          : t("welcome.levelsSingle", { ...card, games })}
       </p>
     </>
   );
@@ -573,7 +574,10 @@ function ClassicDemo({ dataset, cast }: { dataset: Dataset; cast: DemoCast }) {
       >
         <span />
         {columns.map((attribute) => (
-          <span key={attribute.key} className="line-clamp-2 break-words hyphens-auto">
+          <span
+            key={attribute.key}
+            className="line-clamp-2 break-words hyphens-auto"
+          >
             {attribute.label}
           </span>
         ))}
@@ -780,10 +784,7 @@ function PictureDemo({
       className="flex w-full max-w-[15rem] flex-col items-center gap-3"
       aria-hidden
     >
-      <PictureStage
-        game={game}
-        className="w-full rounded-xl border shadow-lg"
-      >
+      <PictureStage game={game} className="w-full rounded-xl border shadow-lg">
         <PictureLayer
           url={assetUrl(source)}
           game={game}

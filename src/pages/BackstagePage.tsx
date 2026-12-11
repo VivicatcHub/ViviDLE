@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDataset, useDatasetId } from "@/data/DatasetProvider";
 import { usePuzzleDay } from "@/hooks/useDailyGame";
-import { difficultyLabel, gameLabel } from "@/i18n/labels";
+import { cardWords, difficultyLabel, gameLabel } from "@/i18n/labels";
 import { dailyAnswers, gameImageKey } from "@/lib/answers";
 import { formatValue, hasValue, toList, UNKNOWN } from "@/lib/compare";
 import { dailyPick, formatDayNumber, isoForDayNumber } from "@/lib/daily";
@@ -258,7 +258,7 @@ function CharacterSheet({
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 self-start text-xs underline-offset-4 hover:underline"
           >
             <IdCard className="size-3.5" />
-            {t("result.vivreCard")}
+            {t("result.vivreCard", cardWords(t, config))}
           </Link>
         </div>
       </section>

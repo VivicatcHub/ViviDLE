@@ -151,6 +151,8 @@
   },
   "hints": ["status", "age", "occupation", "ninja-rank", "species"],
   "vivreCard": {
+    "name": "Bingo Book",
+    "gender": "masculine",
     "subtitle": "affiliations",
     "highlight": ["nature-types", "affiliations", "ninja-rank", "debut-arc"],
     "filters": [

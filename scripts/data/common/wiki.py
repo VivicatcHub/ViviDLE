@@ -175,7 +175,10 @@ def parse_infoboxes(raw):
     try:
         parsed = json.loads(raw)
     except json.JSONDecodeError:
-        parsed = json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", raw))
+        try:
+            parsed = json.loads(re.sub(r'\\(?!["\\/bfnrtu])', r"\\\\", raw))
+        except json.JSONDecodeError:
+            parsed = salvage_infoboxes(raw)
     fields, images = {}, []
 
     def walk(node):
@@ -195,6 +198,19 @@ def parse_infoboxes(raw):
 
     walk(parsed)
     return fields, images
+
+
+def salvage_infoboxes(raw):
+    """The data and image nodes still whole in a page property Fandom cut short (it stores 64 KiB at
+    most: Bleach's longest infoboxes lose their tail)."""
+    decoder, nodes = json.JSONDecoder(), []
+    for m in re.finditer(r'\{"type":"(?:data|image)"', raw):
+        try:
+            node, _ = decoder.raw_decode(raw, m.start())
+        except json.JSONDecodeError:
+            continue
+        nodes.append(node)
+    return nodes
 
 
 # ---- text helpers ------------------------------------------------------------------------------

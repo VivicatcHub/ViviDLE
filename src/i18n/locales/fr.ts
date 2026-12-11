@@ -40,7 +40,6 @@ export const fr: Catalogue = {
 
   nav: {
     main: "Navigation principale",
-    vivreCard: "Vivre Card",
     game: "Jeu",
     stats: "Stats",
     universe: "Changer d'univers (actuel : {{universe}})",
@@ -170,9 +169,9 @@ export const fr: Catalogue = {
     pillLevels: "Facile, puis Difficile",
     pillDaily: "Nouveau à minuit",
     levels:
-      "Chaque jeu a deux niveaux : terminez le Facile pour débloquer le Difficile. Finir les {{games}} énigmes Faciles ouvre la Vivre Card, la fiche de tous les personnages.",
+      "Chaque jeu a deux niveaux : terminez le Facile pour débloquer le Difficile. Finir les {{games}} énigmes Faciles ouvre {{theCard}}, la fiche de tous les personnages.",
     levelsSingle:
-      "Finir les {{games}} énigmes du jour ouvre la Vivre Card, la fiche de tous les personnages.",
+      "Finir les {{games}} énigmes du jour ouvre {{theCard}}, la fiche de tous les personnages.",
     step: "Étape {{current}} sur {{total}}",
     goTo: "Aller à l'étape {{step}}",
     classic:
@@ -180,9 +179,12 @@ export const fr: Catalogue = {
     value:
       "Un indice, un personnage : trouvez à qui il appartient. Des indices se débloquent après quelques erreurs, dans tous les jeux.",
     hidden: "L'image commence floue. Chaque erreur la rend un peu plus nette.",
-    zoomed: "L'image commence très zoomée. Chaque erreur fait reculer la caméra.",
-    silhouette: "L'image commence en ombre noire. Chaque erreur laisse passer un peu plus de lumière.",
-    picture: "Toute l'image, dès le départ : elle est assez difficile comme ça. Des indices arrivent après quelques erreurs.",
+    zoomed:
+      "L'image commence très zoomée. Chaque erreur fait reculer la caméra.",
+    silhouette:
+      "L'image commence en ombre noire. Chaque erreur laisse passer un peu plus de lumière.",
+    picture:
+      "Toute l'image, dès le départ : elle est assez difficile comme ça. Des indices arrivent après quelques erreurs.",
     mystery: "Personnage mystère",
     settingsTitle: "Avant de jouer",
     languageTitle: "Votre langue",
@@ -240,7 +242,7 @@ export const fr: Catalogue = {
     streakSingle: "Série",
     share: "Partager le résultat",
     copied: "Copié !",
-    vivreCard: "Voir la Vivre Card",
+    vivreCard: "Voir {{theCard}}",
     shareHeader:
       "ViviDLE · {{universe}} — {{game}} {{level}} #{{day}} {{score}}",
     shareHeaderSingle: "ViviDLE · {{universe}} — {{game}} #{{day}} {{score}}",
@@ -251,12 +253,25 @@ export const fr: Catalogue = {
     nextLevel: "Jeu suivant : {{game}} · {{level}}",
     share: "Partager mes {{total}} jeux",
     gaveUp: "abandon",
-    shareHeader: "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
+    shareHeader:
+      "ViviDLE · {{universe}} #{{day}} — {{scope}} {{won}}/{{total}}",
     shareHeaderSingle: "ViviDLE · {{universe}} #{{day}} — {{won}}/{{total}}",
   },
 
+  card: {
+    fallback: "Fichier des personnages",
+    the_masculine: "le {{card}}",
+    the_feminine: "la {{card}}",
+    the_elided: "l'{{card}}",
+    The_masculine: "Le {{card}}",
+    The_feminine: "La {{card}}",
+    The_elided: "L'{{card}}",
+    toThe_masculine: "au {{card}}",
+    toThe_feminine: "à la {{card}}",
+    toThe_elided: "à l'{{card}}",
+  },
+
   vivreCard: {
-    title: "Vivre Card",
     subtitle: "Tous les personnages du jeu.",
     search: "Rechercher parmi {{count}} personnages…",
     searchAria: "Rechercher un personnage",
@@ -268,11 +283,17 @@ export const fr: Catalogue = {
     empty: "Aucun personnage ne correspond à ces filtres.",
     aliases: "alias {{aliases}}",
     rosterStats: "Stats du casting",
-    back: "Retour à la Vivre Card",
+    back: "Retour {{toTheCard}}",
     locked: {
-      title: "La Vivre Card est verrouillée",
-      body: "Terminez les {{total}} jeux {{level}} du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
-      bodySingle:
+      title_masculine: "{{TheCard}} est verrouillé",
+      title_feminine: "{{TheCard}} est verrouillée",
+      body_masculine:
+        "Terminez les {{total}} jeux {{level}} du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Il se reverrouille à minuit.",
+      body_feminine:
+        "Terminez les {{total}} jeux {{level}} du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
+      bodySingle_masculine:
+        "Terminez les {{total}} jeux du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Il se reverrouille à minuit.",
+      bodySingle_feminine:
         "Terminez les {{total}} jeux du jour pour l'ouvrir, gagnés ou abandonnés : tout le casting d'un coup donnerait les réponses. Elle se reverrouille à minuit.",
       play: "Jouer",
       done: "Terminé",
@@ -281,8 +302,10 @@ export const fr: Catalogue = {
 
   backstage: {
     title: "Coulisses",
-    subtitle_one: "Tout ce que les jeux savent, {{count}} personnage à la fois.",
-    subtitle_other: "Tout ce que les jeux savent sur ses {{count}} personnages, un par un. ← → pour naviguer.",
+    subtitle_one:
+      "Tout ce que les jeux savent, {{count}} personnage à la fois.",
+    subtitle_other:
+      "Tout ce que les jeux savent sur ses {{count}} personnages, un par un. ← → pour naviguer.",
     search: "Nom, alias ou id…",
     previous: "Personnage précédent",
     next: "Personnage suivant",
@@ -301,7 +324,8 @@ export const fr: Catalogue = {
     unlocksAt_one: "{{count}} erreur",
     unlocksAt_other: "{{count}} erreurs",
     surprise: "Colonne Surprise du jour (Difficile) : {{field}}",
-    appearances: "En réponse, de {{past}} jours en arrière à {{future}} jours en avant",
+    appearances:
+      "En réponse, de {{past}} jours en arrière à {{future}} jours en avant",
     turns_one: "{{count}} passage",
     turns_other: "{{count}} passages",
     nextTurn_one: "prochain demain",
@@ -383,7 +407,8 @@ export const fr: Catalogue = {
     not: "Ce n'est pas « {{value}} ».",
     otherLadder:
       "Ce n'est pas « {{value}} », ni rien sur la même échelle : les flèches ne comparent que les valeurs d'une même échelle.",
-    hasValue: "Le personnage mystère, lui, en a un : ce champ n'est pas vide chez lui.",
+    hasValue:
+      "Le personnage mystère, lui, en a un : ce champ n'est pas vide chez lui.",
     noValue: "Le personnage mystère n'en a pas.",
     numberMore: "C'est plus que {{value}}.",
     numberLess: "C'est moins que {{value}}.",
@@ -391,10 +416,13 @@ export const fr: Catalogue = {
     ordinalLess: "C'est en dessous de « {{value}} ».",
     noneOf_one: "Ce n'est pas celle-ci :",
     noneOf_other: "Ce n'est ni l'une ni l'autre de ces {{count}} valeurs :",
-    oneOf: "Au moins une valeur est bonne, mais pas tout. C'est l'une de ces possibilités :",
-    othersNote: "« + … » : avec au moins une autre valeur, absente de cet essai.",
+    oneOf:
+      "Au moins une valeur est bonne, mais pas tout. C'est l'une de ces possibilités :",
+    othersNote:
+      "« + … » : avec au moins une autre valeur, absente de cet essai.",
     more: "et au moins une autre valeur",
-    someOf: "Au moins une de ces {{count}} valeurs est bonne, mais pas exactement toutes celles-là :",
+    someOf:
+      "Au moins une de ces {{count}} valeurs est bonne, mais pas exactement toutes celles-là :",
     allRows: "D'après toutes vos lignes",
     known: "Une autre ligne l'a trouvé, la bonne réponse est :",
     excluded_one: "Exclu par vos essais :",
@@ -403,7 +431,8 @@ export const fr: Catalogue = {
     steps_one: "Il reste {{count}} possibilité :",
     steps_other: "Il reste {{count}} possibilités :",
     candidates_one: "Une seule possibilité tient avec toutes vos lignes :",
-    candidates_other: "{{count}} possibilités tiennent avec toutes vos lignes :",
+    candidates_other:
+      "{{count}} possibilités tiennent avec toutes vos lignes :",
     sure: "Sûrement dedans :",
     maybe: "Peut-être dedans :",
     timelineHelp: "Vos essais les plus proches de chaque côté de la réponse.",
@@ -421,7 +450,8 @@ export const fr: Catalogue = {
     play: "Jouer",
     gameplay: "Gameplay",
     gameplayRead_one: "Déjà lue dans un autre univers — revoir la nouveauté",
-    gameplayRead_other: "Déjà lues dans un autre univers — revoir les {{count}} nouveautés",
+    gameplayRead_other:
+      "Déjà lues dans un autre univers — revoir les {{count}} nouveautés",
     characters: "Personnages de {{universe}}",
     noCharacters: "Aucun personnage n'a changé dans cet univers.",
     addedCount_one: "{{count}} nouveau",

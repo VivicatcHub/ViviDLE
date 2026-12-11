@@ -1,0 +1,90 @@
+{
+  "attributes": {
+    "image": "Photo",
+    "name": "Nom",
+    "gender": "Genre",
+    "race": "Race",
+    "affiliation": "Affiliation",
+    "division": "Division",
+    "rank": "Rang",
+    "status": "Statut",
+    "debutArc": "Arc d'apparition",
+    "height": "Taille",
+    "weight": "Poids",
+    "shikai": "Shikai",
+    "bankai": "Bankai",
+    "resurreccion": "Resurrección",
+    "schrift": "Schrift",
+    "fullbring": "Fullbring"
+  },
+  "games": {
+    "classic": {
+      "tour": "Devine un personnage : chaque colonne passe au vert, à l'orange ou au rouge, et le rang et l'arc d'apparition t'indiquent s'il faut monter ou descendre."
+    },
+    "technique": {
+      "label": "Technique",
+      "description": "À qui appartient cette libération ou ce pouvoir ?",
+      "tour": "Un shikai, un bankai, une resurrección, un Schrift ou un Fullbring : trouve à qui il appartient."
+    },
+    "zoomed": {
+      "tour": "L'image part d'un détail et se dézoome à chaque erreur."
+    },
+    "hidden": {
+      "tour": "Un portrait flouté : chaque erreur le rend plus net."
+    }
+  },
+  "values": {
+    "10th Division": "10e Division",
+    "11th Division": "11e Division",
+    "12th Division": "12e Division",
+    "13th Division": "13e Division",
+    "1st Division": "1re Division",
+    "2nd Division": "2e Division",
+    "3rd Division": "3e Division",
+    "4th Division": "4e Division",
+    "5th Division": "5e Division",
+    "6th Division": "6e Division",
+    "7th Division": "7e Division",
+    "8th Division": "8e Division",
+    "9th Division": "9e Division",
+    "Agent of the Shinigami Arc": "Arc du Shinigami remplaçant",
+    "Alive": "Vivant",
+    "Arrancar Arc": "Arc des Arrancars",
+    "Arrancar Army": "Armée des Arrancars",
+    "Captain": "Capitaine",
+    "Captain-Commander": "Capitaine-commandant",
+    "Deceased": "Décédé",
+    "Emperor": "Empereur",
+    "Fake Karakura Town Arc": "Arc du faux Karakura",
+    "Female": "Femme",
+    "Hueco Mundo Arc": "Arc Hueco Mundo",
+    "Human": "Humain",
+    "Ichigo's Group": "Groupe d'Ichigo",
+    "Kidō Corps": "Corps de Kidō",
+    "Lieutenant": "Vice-capitaine",
+    "Lost Agent Arc": "Arc du Shinigami remplaçant disparu",
+    "Male": "Homme",
+    "Modified Soul": "Âme modifiée",
+    "Nnoitra Gilga": "Nnoitra Gilger",
+    "None": "Aucune",
+    "Royal Guard": "Garde royale",
+    "Seated Officer": "Officier de rang",
+    "Soul": "Âme",
+    "Soul Society Arc": "Arc Soul Society",
+    "Sternritter": "Stern Ritter",
+    "Suì-Fēng": "Soi Fon",
+    "Thousand-Year Blood War Arc": "Arc de la Guerre sanglante de mille ans",
+    "Tier Harribel": "Tia Harribel",
+    "Turn Back the Pendulum Arc": "Arc du Passé",
+    "Unknown": "Inconnue",
+    "Unseated": "Sans siège",
+    "Urahara Shop": "Boutique Urahara",
+    "Visored": "Vizard",
+    "Wandenreich": "Vandenreich",
+    "Zommari Rureaux": "Zommari Leroux"
+  },
+  "vivreCard": {
+    "name": "Grande Bibliothèque spirituelle",
+    "gender": "feminine"
+  }
+}

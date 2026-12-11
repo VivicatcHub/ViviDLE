@@ -12,7 +12,8 @@ import { cn } from "@/lib/utils";
  * with shinsu — a baang and its orbits — and the Tower itself, Pokémon with
  * the Poké Ball, Genshin Impact with a Vision and the star chart of a
  * constellation, Demon Slayer with a Nichirin blade, wisteria and Tanjiro's
- * haori checker. A universe
+ * haori checker, Jujutsu Kaisen with orbs of cursed energy and a domain's
+ * barrier, Bleach with a crescent slash and hell butterflies. A universe
  * with no art here falls back to plain defaults, so adding one stays
  * data-only.
  */
@@ -954,6 +955,210 @@ function HaoriFrame({ cut }: { cut: boolean }) {
 }
 
 /* ------------------------------------------------------------------------ */
+/* Jujutsu Kaisen — cursed energy and the barrier of a domain                */
+/* ------------------------------------------------------------------------ */
+
+/** A point on the circle of radius r round (cx, cy), at `angle`°. */
+const polar = (cx: number, cy: number, r: number, angle: number): Point => [
+  cx + r * Math.cos(rad(angle)),
+  cy + r * Math.sin(rad(angle)),
+];
+
+/** Short strokes across a ring, from r0 to r1, `count` of them. */
+function ticks(cx: number, cy: number, r0: number, r1: number, count: number, from = -90): string {
+  return Array.from({ length: count }, (_, i) => {
+    const angle = from + (i * 360) / count;
+    return toPath([polar(cx, cy, r0, angle), polar(cx, cy, r1, angle)]);
+  }).join(" ");
+}
+
+/** An almond eye on (cx, cy): its two lids, `w` wide and `h` open. */
+function eyeLids(cx: number, cy: number, w: number, h: number): string {
+  const [l, r] = [fmt(cx - w / 2), fmt(cx + w / 2)];
+  return `M${l} ${fmt(cy)} Q${fmt(cx)} ${fmt(cy - h)} ${r} ${fmt(cy)} Q${fmt(cx)} ${fmt(cy + h)} ${l} ${fmt(cy)} Z`;
+}
+
+/** Talisman strips hanging from the barrier's rim: [angle on the rim, length]. */
+const TALISMANS: [number, number][] = [
+  [104, 74],
+  [122, 52],
+  [140, 66],
+];
+
+/**
+ * A domain's barrier behind the page: the rim and its ticks, the closed
+ * circle inside, an eye open at its centre, paper talismans hanging off.
+ */
+function DomainBarrier({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <circle cx={200} cy={200} r={186} strokeWidth={2.4} />
+      <circle cx={200} cy={200} r={168} strokeWidth={1.2} />
+      <path d={ticks(200, 200, 170, 184, 72)} strokeWidth={1.4} />
+      <circle cx={200} cy={200} r={118} strokeWidth={1} strokeDasharray="2 9" />
+      <path d={eyeLids(200, 200, 150, 62)} strokeWidth={2.6} />
+      <circle cx={200} cy={200} r={26} strokeWidth={2.2} />
+      <circle cx={200} cy={200} r={11} fill="currentColor" stroke="none" />
+      {TALISMANS.map(([angle, length]) => {
+        const [x, y] = polar(200, 200, 186, angle);
+        return (
+          <g key={angle} transform={`translate(${fmt(x)} ${fmt(y)}) rotate(${angle - 90})`}>
+            <rect x={-9} y={0} width={18} height={length} rx={1.5} strokeWidth={1.6} />
+            <path d={`M-4 10 L4 10 M0 16 L0 ${length - 12}`} strokeWidth={1.2} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/** The header mark: two orbs of cursed energy meeting, their overlap solid. */
+function CursedOrbsMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className={className} aria-hidden>
+      <circle cx={72} cy={100} r={56} strokeWidth={14} />
+      <circle cx={128} cy={100} r={56} strokeWidth={14} />
+      <path d="M100 53.1 A56 56 0 0 1 100 146.9 A56 56 0 0 1 100 53.1 Z" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** The ticks of the frame's barrier, between its two rims. */
+const BARRIER_TICKS = ticks(CX, CY, 61, 69, 40);
+
+/**
+ * Won, a domain closes over the answer: its two rims draw, the barrier's
+ * ticks fill in, and two orbs of cursed energy settle on the rim. Lost, the
+ * barrier stands, open and muted.
+ */
+function DomainFrame({ closed }: { closed: boolean }) {
+  const draw = closed ? "seal-draw" : undefined;
+  const mark = closed ? "seal-mark" : undefined;
+  const fill = closed ? "seal-fill" : undefined;
+  const delay = (ms: number) => (closed ? { animationDelay: `${ms}ms` } : undefined);
+  const [red, blue] = [polar(CX, CY, 84, -135), polar(CX, CY, 84, -45)];
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      className="absolute inset-0 size-full"
+      aria-hidden
+    >
+      <circle cx={CX} cy={CY} r={57} strokeWidth={2} pathLength={1} className={draw} />
+      <circle cx={CX} cy={CY} r={73} strokeWidth={2} pathLength={1} className={draw} style={delay(100)} />
+      <path d={BARRIER_TICKS} strokeWidth={1.6} className={fill} style={delay(380)} />
+      <circle cx={CX} cy={CY} r={88} strokeWidth={1} strokeDasharray="1 6" className={fill} style={delay(260)} />
+      <circle cx={fmt(red[0])} cy={fmt(red[1])} r={8} fill="currentColor" stroke="none" className={mark} style={delay(520)} />
+      <circle cx={fmt(blue[0])} cy={fmt(blue[1])} r={8} strokeWidth={2.5} className={mark} style={delay(620)} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
+/* Bleach — a Shinigami's crescent slash and hell butterflies               */
+/* ------------------------------------------------------------------------ */
+
+/**
+ * A crescent slash: the lit edge of a sword's arc, as one closed shape. The
+ * outer arc of radius `r` from `from` to `to`°, the inner one `thick` in at
+ * the middle and meeting it at both tips.
+ */
+function crescent(cx: number, cy: number, r: number, from: number, to: number, thick: number): string {
+  const [ax, ay] = polar(cx, cy, r, from);
+  const [bx, by] = polar(cx, cy, r, to);
+  const mid = (from + to) / 2;
+  const [mx, my] = polar(cx, cy, r - thick, mid);
+  // The inner edge: a quadratic through the middle point, back to the start.
+  const [qx, qy] = [2 * mx - (ax + bx) / 2, 2 * my - (ay + by) / 2];
+  return `M${fmt(ax)} ${fmt(ay)} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${fmt(bx)} ${fmt(by)} Q${fmt(qx)} ${fmt(qy)} ${fmt(ax)} ${fmt(ay)} Z`;
+}
+
+/** A hell butterfly at (x, y), `s` across, turned `turn`°: four wings and a body. */
+function butterfly(x: number, y: number, s: number, turn: number): string {
+  const k = s / 20;
+  const wing = (dx: number) =>
+    `M0 0 C${dx * 4} -14 ${dx * 14} -16 ${dx * 10} -3 C${dx * 9} 0 ${dx * 4} 1 0 0 Z ` +
+    `M0 1 C${dx * 3} 4 ${dx * 9} 10 ${dx * 6} 12 C${dx * 3} 13 ${dx * 1} 6 0 1 Z`;
+  const local = `${wing(1)} ${wing(-1)} M-0.6 -3 L0.6 -3 L0.6 9 L-0.6 9 Z`;
+  // Scale and turn every coordinate of the local drawing.
+  const cos = Math.cos(rad(turn));
+  const sin = Math.sin(rad(turn));
+  return local.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, px: string, py: string) => {
+    const [u, v] = [Number(px) * k, Number(py) * k];
+    return `${fmt(x + u * cos - v * sin)} ${fmt(y + u * sin + v * cos)}`;
+  });
+}
+
+const BUTTERFLIES = [
+  butterfly(250, 120, 46, -18),
+  butterfly(318, 214, 30, 14),
+  butterfly(210, 262, 22, -32),
+  butterfly(344, 86, 18, 22),
+].join(" ");
+
+/** Behind the page: a great crescent slash across the sky, hell butterflies drifting off it. */
+function GetsugaSky({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      stroke="currentColor"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden
+    >
+      <path d={crescent(130, 250, 210, -118, -10, 46)} fill="currentColor" stroke="none" />
+      <path d={crescent(130, 250, 236, -110, -18, 10)} strokeWidth={1.6} />
+      <path d={BUTTERFLIES} fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+/** The header mark: a crescent slash. */
+function CrescentMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 200 200" fill="currentColor" className={className} aria-hidden>
+      <path d={crescent(76, 132, 118, -100, 2, 44)} />
+    </svg>
+  );
+}
+
+/** Diamonds round the frame, like the trim of a captain's haori. */
+const HAORI_TRIM = Array.from({ length: 16 }, (_, i) => {
+  const [x, y] = polar(CX, CY, 66, -90 + i * 22.5);
+  return `M${fmt(x)} ${fmt(y - 4.5)} L${fmt(x + 3.2)} ${fmt(y)} L${fmt(x)} ${fmt(y + 4.5)} L${fmt(x - 3.2)} ${fmt(y)} Z`;
+}).join(" ");
+
+/**
+ * Won, a crescent slash sweeps round the answer, the haori's diamonds fill in
+ * and a hell butterfly alights. Lost, the frame stays, still and muted.
+ */
+function GetsugaFrame({ released }: { released: boolean }) {
+  const draw = released ? "seal-draw" : undefined;
+  const mark = released ? "seal-mark" : undefined;
+  const fill = released ? "seal-fill" : undefined;
+  const delay = (ms: number) => (released ? { animationDelay: `${ms}ms` } : undefined);
+  return (
+    <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="absolute inset-0 size-full" aria-hidden>
+      <circle cx={CX} cy={CY} r={57} strokeWidth={2} pathLength={1} className={draw} />
+      <path d={HAORI_TRIM} fill="currentColor" stroke="none" className={fill} style={delay(360)} />
+      <path d={crescent(CX, CY, 92, 150, 300, 14)} fill="currentColor" stroke="none" className={fill} style={delay(140)} />
+      <path d={butterfly(152, 40, 30, 16)} fill="currentColor" stroke="none" className={mark} style={delay(620)} />
+    </svg>
+  );
+}
+
+/* ------------------------------------------------------------------------ */
 /* The three slots                                                          */
 /* ------------------------------------------------------------------------ */
 
@@ -971,6 +1176,8 @@ export function UniverseMark({
   if (universe === "pokemon") return <PokeBallMark className={className} />;
   if (universe === "genshin") return <VisionMark className={className} />;
   if (universe === "demonslayer") return <NichirinMark className={className} />;
+  if (universe === "jujutsukaisen") return <CursedOrbsMark className={className} />;
+  if (universe === "bleach") return <CrescentMark className={className} />;
   return (
     <span
       aria-hidden
@@ -1083,6 +1290,20 @@ export function UniverseBackdrop({
       </div>
     );
   }
+  if (universe === "jujutsukaisen") {
+    return (
+      <div className={layer} aria-hidden>
+        <DomainBarrier className="universe-backdrop__domain" />
+      </div>
+    );
+  }
+  if (universe === "bleach") {
+    return (
+      <div className={layer} aria-hidden>
+        <GetsugaSky className="universe-backdrop__getsuga" />
+      </div>
+    );
+  }
   return null;
 }
 
@@ -1117,6 +1338,10 @@ export function UniverseSeal({
       <ConstellationFrame lit={won} />
     ) : universe === "demonslayer" ? (
       <HaoriFrame cut={won} />
+    ) : universe === "jujutsukaisen" ? (
+      <DomainFrame closed={won} />
+    ) : universe === "bleach" ? (
+      <GetsugaFrame released={won} />
     ) : (
       <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
         <circle cx={CX} cy={CY} r={60} fill="none" stroke="currentColor" strokeWidth={4} />
@@ -1129,7 +1354,9 @@ export function UniverseSeal({
     universe === "towerofgod" ||
     universe === "pokemon" ||
     universe === "genshin" ||
-    universe === "demonslayer";
+    universe === "demonslayer" ||
+    universe === "jujutsukaisen" ||
+    universe === "bleach";
   return (
     <div
       className={cn(
@@ -1224,6 +1451,20 @@ export function UniverseMotif({
     return (
       <WisteriaFall
         className={cn("absolute -top-[4%] right-[2%] h-[150%] w-auto", className)}
+      />
+    );
+  }
+  if (universe === "jujutsukaisen") {
+    return (
+      <DomainBarrier
+        className={cn("absolute -top-[40%] -right-[16%] h-[170%] w-auto", className)}
+      />
+    );
+  }
+  if (universe === "bleach") {
+    return (
+      <GetsugaSky
+        className={cn("absolute -top-[30%] -right-[10%] h-[160%] w-auto", className)}
       />
     );
   }

@@ -429,6 +429,161 @@
 }
 
 /* ---------------------------------------------------------------------------
+ * Jujutsu Kaisen — cursed energy inside a domain's barrier.
+ * Neutrals tinted with the cyan of cursed energy (hue 200, the accent #009ba3
+ * in index.json); a band of cursed ink with pale letters; the heavy gothic
+ * face, set tight like a chapter title.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="jujutsukaisen"],
+[data-skin="jujutsukaisen"] {
+  --display-face: "Dela Gothic One", "Archivo Variable", sans-serif;
+
+  --background: oklch(0.965 0.009 210);
+  --foreground: oklch(0.2 0.03 230);
+  --card: oklch(0.993 0.004 210);
+  --card-foreground: oklch(0.2 0.03 230);
+  --popover: oklch(0.996 0.003 210);
+  --popover-foreground: oklch(0.2 0.03 230);
+  --secondary: oklch(0.928 0.016 210);
+  --secondary-foreground: oklch(0.26 0.035 230);
+  --muted: oklch(0.932 0.014 210);
+  --muted-foreground: oklch(0.46 0.035 228);
+  --accent: oklch(0.912 0.022 210);
+  --accent-foreground: oklch(0.22 0.035 230);
+  --border: oklch(0.858 0.022 210);
+  --input: oklch(0.83 0.026 210);
+
+  /* The band: cursed ink, pale letters (overrides the generated --shell). */
+  --shell: oklch(0.25 0.045 232);
+  --shell-foreground: oklch(0.95 0.02 200);
+  --primary-foreground: oklch(0.99 0.006 200);
+  --motif: oklch(0.36 0.07 215 / 0.07);
+}
+
+:root.dark[data-universe="jujutsukaisen"],
+.dark [data-skin="jujutsukaisen"] {
+  --background: oklch(0.155 0.022 232);
+  --foreground: oklch(0.955 0.01 210);
+  --card: oklch(0.195 0.028 232);
+  --card-foreground: oklch(0.955 0.01 210);
+  --popover: oklch(0.215 0.03 232);
+  --popover-foreground: oklch(0.955 0.01 210);
+  --secondary: oklch(0.245 0.032 232);
+  --secondary-foreground: oklch(0.955 0.01 210);
+  --muted: oklch(0.245 0.032 232);
+  --muted-foreground: oklch(0.74 0.03 210);
+  --accent: oklch(0.28 0.04 230);
+  --accent-foreground: oklch(0.955 0.01 210);
+  --border: oklch(0.82 0.05 205 / 15%);
+  --input: oklch(0.82 0.05 205 / 20%);
+
+  --shell: oklch(0.22 0.04 232);
+  --primary-foreground: oklch(0.155 0.022 232);
+  --motif: color-mix(in oklab, var(--primary) 9%, transparent);
+}
+
+/* A band of ink: native controls in it go dark too. */
+:root[data-universe="jujutsukaisen"] .shell {
+  color-scheme: dark;
+}
+
+:root[data-universe="jujutsukaisen"] .font-display,
+[data-skin="jujutsukaisen"] .font-display {
+  letter-spacing: -0.01em;
+}
+
+:root[data-universe="jujutsukaisen"] body {
+  /* Cursed energy welling up from the barrier at the bottom right. */
+  background-image: radial-gradient(
+    52rem 36rem at 100% 100%,
+    color-mix(in oklab, var(--primary) 12%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
+ * Bleach — the black robe and the white haori.
+ * Near-neutral greys with a breath of the accent's hue (120, #8fa800 in
+ * index.json, the green of spirit energy); a band of shihakushō black with
+ * white letters in both modes, edged in the white of a captain's haori; the
+ * house sans drawn light and wide, like the title.
+ * ------------------------------------------------------------------------- */
+
+:root[data-universe="bleach"],
+[data-skin="bleach"] {
+  --display-face: "Archivo Variable", "Segoe UI", sans-serif;
+
+  --background: oklch(0.968 0.004 118);
+  --foreground: oklch(0.19 0.008 118);
+  --card: oklch(0.995 0.002 118);
+  --card-foreground: oklch(0.19 0.008 118);
+  --popover: oklch(0.997 0.002 118);
+  --popover-foreground: oklch(0.19 0.008 118);
+  --secondary: oklch(0.93 0.008 118);
+  --secondary-foreground: oklch(0.25 0.01 118);
+  --muted: oklch(0.934 0.007 118);
+  --muted-foreground: oklch(0.46 0.012 118);
+  --accent: oklch(0.915 0.012 118);
+  --accent-foreground: oklch(0.21 0.01 118);
+  --border: oklch(0.86 0.01 118);
+  --input: oklch(0.83 0.012 118);
+
+  /* The band: a Shinigami's black robe, white letters (overrides the generated --shell). */
+  --shell: oklch(0.2 0.006 118);
+  --shell-foreground: oklch(0.97 0.006 118);
+  --primary-foreground: oklch(0.17 0.02 118);
+  --motif: oklch(0.3 0.03 118 / 0.07);
+}
+
+:root.dark[data-universe="bleach"],
+.dark [data-skin="bleach"] {
+  --background: oklch(0.15 0.005 118);
+  --foreground: oklch(0.96 0.004 118);
+  --card: oklch(0.19 0.007 118);
+  --card-foreground: oklch(0.96 0.004 118);
+  --popover: oklch(0.21 0.008 118);
+  --popover-foreground: oklch(0.96 0.004 118);
+  --secondary: oklch(0.245 0.009 118);
+  --secondary-foreground: oklch(0.96 0.004 118);
+  --muted: oklch(0.245 0.009 118);
+  --muted-foreground: oklch(0.74 0.01 118);
+  --accent: oklch(0.28 0.012 118);
+  --accent-foreground: oklch(0.96 0.004 118);
+  --border: oklch(0.85 0.02 118 / 15%);
+  --input: oklch(0.85 0.02 118 / 20%);
+
+  /* In the dark, the robe goes darker than the page, so the band still reads. */
+  --shell: oklch(0.105 0.004 118);
+  --shell-foreground: oklch(0.97 0.006 118);
+  --primary-foreground: oklch(0.15 0.02 118);
+  --motif: color-mix(in oklab, var(--primary) 8%, transparent);
+}
+
+:root[data-universe="bleach"] .shell {
+  color-scheme: dark;
+  /* The haori's white edge under the black robe. */
+  border-bottom: 1px solid oklch(0.97 0.006 118 / 0.55);
+}
+
+:root[data-universe="bleach"] .font-display,
+[data-skin="bleach"] .font-display {
+  font-stretch: 125%;
+  font-weight: 340;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+:root[data-universe="bleach"] body {
+  /* Spirit energy lingering where the slash cut the sky. */
+  background-image: radial-gradient(
+    60rem 34rem at 20% -10%,
+    color-mix(in oklab, var(--primary) 11%, transparent),
+    transparent 70%
+  );
+}
+
+/* ---------------------------------------------------------------------------
  * The motif layer behind the page (UniverseBackdrop).
  * ------------------------------------------------------------------------- */
 
@@ -541,6 +696,26 @@
     height: 58vh;
     right: -22vw;
   }
+}
+
+/* Jujutsu Kaisen: a domain's barrier, half off the bottom-right corner. */
+.universe-backdrop__domain {
+  position: absolute;
+  bottom: calc(-0.3 * var(--domain-size));
+  right: calc(-0.24 * var(--domain-size));
+  --domain-size: min(82vmin, 48rem);
+  width: var(--domain-size);
+  height: var(--domain-size);
+}
+
+/* Bleach: a crescent slash across the top-left, its butterflies drifting. */
+.universe-backdrop__getsuga {
+  position: absolute;
+  top: calc(-0.12 * var(--getsuga-size));
+  left: calc(-0.16 * var(--getsuga-size));
+  --getsuga-size: min(86vmin, 50rem);
+  width: var(--getsuga-size);
+  height: var(--getsuga-size);
 }
 
 .universe-backdrop__blade {

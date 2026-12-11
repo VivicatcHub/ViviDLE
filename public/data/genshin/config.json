@@ -213,6 +213,8 @@
   "difficulty": { "levels": [1] },
   "hints": ["rarity", "version", "body"],
   "vivreCard": {
+    "name": "Adventurer Handbook",
+    "gender": "masculine",
     "subtitle": "region",
     "highlight": ["element", "weapon", "region", "rarity", "version"],
     "filters": ["element", "weapon", "region", "rarity"]

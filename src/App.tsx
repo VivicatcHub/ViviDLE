@@ -31,6 +31,7 @@ import {
   useDatasetContext,
   useDatasetIndex,
   useFallbackDatasetId,
+  useMaybeDataset,
 } from "@/data/DatasetProvider";
 import { useDatasetTheme } from "@/hooks/useDatasetTheme";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -43,6 +44,7 @@ import { UniversePickerPage } from "@/pages/UniversePickerPage";
 import { UpdatesGate } from "@/pages/UpdatesPage";
 import { ReplayWelcomeLink, WelcomeGate } from "@/pages/WelcomeTour";
 import { useVivreCardOpen } from "@/hooks/useVivreCardOpen";
+import { cardGender, cardWords } from "@/i18n/labels";
 import { applyBrandIcons } from "@/lib/brand";
 import { gameList } from "@/lib/games";
 import { isFirstVisit, isLegacyPath, PICKER_PATH } from "@/lib/universes";
@@ -56,7 +58,8 @@ const BackstagePage = React.lazy(() =>
 );
 
 const NAV = [
-  { path: "vivre-card", key: "nav.vivreCard", icon: IdCard },
+  // Its label is the universe's own name for it: Vivre Card, Pokédex…
+  { path: "vivre-card", key: null, icon: IdCard },
   { path: "game", key: "nav.game", icon: Gamepad2 },
   { path: "stats", key: "nav.stats", icon: BarChart3 },
 ] as const;
@@ -210,6 +213,9 @@ function Shell({
   const wide = useMediaQuery("(min-width: 640px)");
   // The tab wears a lock until today's Easy puzzles are over.
   const { open: vivreCardOpen } = useVivreCardOpen(datasetId ?? "");
+  // Unnamed until the universe's config is in, rather than flashing a generic name.
+  const loaded = useMaybeDataset();
+  const card = cardWords(t, loaded?.config);
   // The colour rides on the index entry, not the config, so the app is already
   // in the right colour while the universe itself is still loading.
   useDatasetTheme(
@@ -263,6 +269,10 @@ function Shell({
                 className={({ isActive }) =>
                   cn(
                     "flex flex-1 items-center justify-center gap-1.5 rounded-lg border px-2 py-2 text-sm font-medium whitespace-nowrap transition-colors sm:flex-none sm:gap-2 sm:px-5",
+                    // "Grande Bibliothèque spirituelle" does not fit a phone
+                    // on one line: that tab alone may take two.
+                    item.key === null &&
+                      "min-w-0 flex-auto text-center leading-tight whitespace-normal",
                     isActive
                       ? "bg-primary text-primary-foreground border-transparent shadow-sm"
                       : "text-muted-foreground hover:bg-accent hover:text-foreground border-transparent",
@@ -271,13 +281,16 @@ function Shell({
               >
                 {item.path === "vivre-card" && !vivreCardOpen ? (
                   <Lock
-                    className="size-4"
-                    aria-label={t("vivreCard.locked.title")}
+                    className="size-4 shrink-0"
+                    aria-label={t("vivreCard.locked.title", {
+                      ...card,
+                      context: cardGender(loaded?.config),
+                    })}
                   />
                 ) : (
-                  <item.icon className="size-4" />
+                  <item.icon className="size-4 shrink-0" />
                 )}
-                {t(item.key)}
+                {item.key ? t(item.key) : loaded && card.card}
               </NavLink>
             ))}
           </nav>

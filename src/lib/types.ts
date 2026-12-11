@@ -1,12 +1,7 @@
 import type { ValueLocalizer } from "./compare";
 
 export type AttributeType =
-  | "image"
-  | "text"
-  | "list"
-  | "number"
-  | "ordinal"
-  | "symbols";
+  "image" | "text" | "list" | "number" | "ordinal" | "symbols";
 
 export interface AttributeDef {
   key: string;
@@ -152,12 +147,21 @@ export interface DatasetConfig {
    */
   hints?: string[];
   vivreCard?: {
+    /**
+     * What this universe calls the file on every character: One Piece's Vivre
+     * Card, the Pokédex. A language file can rename it (`vivreCard.name`).
+     */
+    name?: string;
+    /** The name's grammatical gender, for the languages that agree with it. */
+    gender?: CardGender;
     /** The one field under each card's name — who they belong with. */
     subtitle?: string;
     highlight: string[];
     filters?: string[];
   };
 }
+
+export type CardGender = "masculine" | "feminine";
 
 export type AttributeValue = string | number | string[] | null | undefined;
 

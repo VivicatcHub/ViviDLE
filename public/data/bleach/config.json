@@ -1,0 +1,137 @@
+{
+  "id": "bleach",
+  "name": "Bleach",
+  "nameKey": "name",
+  "imageKey": "image",
+  "locales": ["fr"],
+  "attributes": [
+    { "key": "image", "label": "Photo", "type": "image", "icon": "🖼️" },
+    { "key": "name", "label": "Name", "type": "text", "icon": "📛" },
+    { "key": "gender", "label": "Gender", "type": "text", "icon": "⚧" },
+    { "key": "race", "label": "Race", "type": "list", "icon": "💀" },
+    {
+      "key": "affiliation",
+      "label": "Affiliation",
+      "type": "list",
+      "icon": "🤝"
+    },
+    {
+      "key": "division",
+      "label": "Division",
+      "type": "text",
+      "icon": "🏯"
+    },
+    {
+      "key": "rank",
+      "label": "Rank",
+      "type": "ordinal",
+      "icon": "⭐",
+      "order": [
+        "None",
+        "Royal Guard",
+        "Unseated",
+        "Seated Officer",
+        "Lieutenant",
+        "Captain",
+        "Captain-Commander",
+        "Número",
+        "Privaron Espada",
+        "Espada",
+        "Soldat",
+        "Sternritter",
+        "Schutzstaffel",
+        "Emperor"
+      ],
+      "ladders": [
+        ["Unseated", "Seated Officer", "Lieutenant", "Captain", "Captain-Commander"],
+        ["Número", "Privaron Espada", "Espada"],
+        ["Soldat", "Sternritter", "Schutzstaffel", "Emperor"]
+      ]
+    },
+    { "key": "status", "label": "Status", "type": "text", "icon": "💓" },
+    {
+      "key": "debutArc",
+      "timeline": true,
+      "label": "Debut arc",
+      "type": "ordinal",
+      "icon": "📖",
+      "order": ["Agent of the Shinigami Arc", "Soul Society Arc", "Arrancar Arc", "Hueco Mundo Arc", "Turn Back the Pendulum Arc", "Fake Karakura Town Arc", "Lost Agent Arc", "Thousand-Year Blood War Arc"]
+    },
+    {
+      "key": "height",
+      "label": "Height",
+      "type": "number",
+      "icon": "📏",
+      "unit": "cm"
+    },
+    {
+      "key": "weight",
+      "label": "Weight",
+      "type": "number",
+      "icon": "⚖️",
+      "unit": "kg"
+    },
+    { "key": "shikai", "label": "Shikai", "type": "text", "icon": "🗡️" },
+    { "key": "bankai", "label": "Bankai", "type": "text", "icon": "⚔️" },
+    {
+      "key": "resurreccion",
+      "label": "Resurrección",
+      "type": "text",
+      "icon": "🦇"
+    },
+    { "key": "schrift", "label": "Schrift", "type": "text", "icon": "✒️" },
+    { "key": "fullbring", "label": "Fullbring", "type": "text", "icon": "💍" }
+  ],
+  "games": {
+    "classic": {
+      "tour": "Guess a character: each column turns green, orange or red, and the rank and debut arc point you up or down.",
+      "attributes": [
+        "image",
+        "name",
+        "gender",
+        "race",
+        "affiliation",
+        "division",
+        "rank",
+        "status",
+        "debutArc"
+      ]
+    },
+    "technique": {
+      "kind": "value",
+      "label": "Technique",
+      "description": "Whose release or power is this?",
+      "tour": "A shikai, a bankai, a resurrección, a Schrift or a Fullbring: name the one it belongs to.",
+      "icon": "sword",
+      "hints": ["debutArc", "race", "affiliation"],
+      "attributes": ["shikai", "bankai", "resurreccion", "schrift", "fullbring"],
+      "clue": "quote"
+    },
+    "zoomed": {
+      "tour": "The camera starts on a detail and pulls back with every miss.",
+      "hints": ["gender", "race", "affiliation"],
+      "levels": 6
+    },
+    "hidden": {
+      "tour": "A blurred portrait: each miss sharpens it.",
+      "hints": ["race", "rank", "debutArc"],
+      "levels": 6
+    }
+  },
+  "hints": ["status", "height", "weight", "division"],
+  "vivreCard": {
+    "name": "Great Spirit Library",
+    "gender": "feminine",
+    "subtitle": "affiliation",
+    "highlight": ["race", "affiliation", "rank", "debutArc"],
+    "filters": [
+      "gender",
+      "race",
+      "affiliation",
+      "division",
+      "rank",
+      "status",
+      "debutArc"
+    ]
+  }
+}

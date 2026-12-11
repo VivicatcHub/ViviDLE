@@ -103,6 +103,8 @@
     "emblem": "flag"
   },
   "vivreCard": {
+    "name": "Vivre Card",
+    "gender": "feminine",
     "subtitle": "crew",
     "highlight": ["crew", "origin", "fruitType", "debutSaga"],
     "filters": ["crew", "origin", "fruitType", "gender"]
