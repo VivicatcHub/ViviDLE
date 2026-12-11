@@ -1,32 +1,37 @@
 {
-  "id": "2026-12-09",
-  "date": "2026-12-09",
-  "base": "84616e9e4e09559ff24f3ee3db8156284803219a",
-  "intro": {
-    "fr": "Ce qui a changé depuis votre dernière partie.",
-    "en": "What changed since you last played."
-  },
+  "id": "2026-12-11",
+  "date": "2026-12-11",
+  "base": "f79f338f04a18004064131582bcd9894b9a7de82",
   "gameplay": [
     {
       "title": {
-        "fr": "Trois nouveaux univers",
-        "en": "Three new universes"
+        "fr": "Jujutsu Kaisen et Bleach",
+        "en": "Jujutsu Kaisen and Bleach"
       },
       "body": {
-        "fr": "Demon Slayer, Pokémon et Genshin Impact rejoignent ViviDLE, chacun avec ses quatre mini-jeux.\n\nDemon Slayer : Personnage, Citation, Technique (le nom d'une forme de souffle ou d'un art démoniaque : qui l'utilise ?) et Zoom. Dans la colonne Rang, les flèches ne comparent que deux rangs d'une même échelle : celle des pourfendeurs ou celle des démons.\n\nPokémon : les 1025 Pokémon des neuf générations, sous leur nom dans votre langue. Personnage, Silhouette (une ombre qui s'éclaire à chaque essai), Zoom et Langue inversée (le nom anglais d'un Pokémon : lequel est-ce ?). Le Facile s'en tient à la première génération, le Difficile les mélange toutes.\n\nGenshin Impact : les personnages jouables, en un seul niveau. Personnage, Flou, Constellation et Attaque (le nom d'une compétence ou d'un déchaînement).",
-        "en": "Demon Slayer, Pokémon and Genshin Impact join ViviDLE, each with its four mini games.\n\nDemon Slayer: Character, Quote, Technique (the name of a breathing form or a Blood Demon Art: who uses it?) and Zoom. In the Rank column, arrows only compare two ranks on the same ladder: the Corps' or the demons'.\n\nPokémon: all 1025 Pokémon of the nine generations, under their name in your language. Character, Silhouette (a shadow that lightens with each guess), Zoom and Reverse language (a Pokémon's French name: which one is it?). Easy sticks to the first generation; Hard mixes them all.\n\nGenshin Impact: the playable characters, on a single level. Character, Blurred, Constellation and Attack (the name of a Skill or a Burst)."
+        "fr": "Deux nouveaux univers rejoignent ViviDLE, chacun avec ses quatre mini-jeux.\n\nJujutsu Kaisen : 120 exorcistes, fléaux et sorciers (50 en Facile, tous en Difficile). Personnage, Technique (le nom d'un sort ou d'une extension du territoire : à qui appartient-il ?), Zoom et Jujutsu (une technique en pleine action, floutée, qui se précise à chaque erreur). Dans le classique, les flèches de la classe et de l'arc d'apparition indiquent s'il faut monter ou descendre.\n\nBleach : 258 personnages du manga (80 en Facile, 178 en Difficile). Personnage, Technique (un shikai, un bankai, une resurrección, un Schrift ou un Fullbring, chacun propre à un seul personnage), Zoom et Flou. Dans la colonne Rang, les flèches ne comparent que deux rangs d'une même échelle : le Gotei 13, l'armée des Arrancars ou le Vandenreich.",
+        "en": "Two new universes join ViviDLE, each with its four mini games.\n\nJujutsu Kaisen: 120 sorcerers, curses and curse users (50 on Easy, all of them on Hard). Character, Technique (the name of a cursed technique or a Domain Expansion: whose is it?), Zoom and Jujutsu (a technique in action, blurred, sharpening with every miss). In Classic, the grade and debut arc arrows tell you whether to go higher or lower.\n\nBleach: 258 characters from the manga (80 on Easy, 178 on Hard). Character, Technique (a shikai, bankai, resurrección, Schrift or Fullbring, each one belonging to a single character), Zoom and Blurred. In the Rank column, arrows only compare two ranks on the same ladder: the Gotei 13, the Arrancar army or the Wandenreich."
       }
     },
     {
       "title": {
-        "fr": "Une page pour choisir son univers",
-        "en": "A page to pick your universe"
+        "fr": "Chaque univers a sa Vivre Card",
+        "en": "Every universe names its own Vivre Card"
       },
       "body": {
-        "fr": "Le menu déroulant laisse place à une page qui montre chaque univers avec son logo, son nombre de personnages et où vous en êtes aujourd'hui. Elle s'ouvre avec le bouton de l'univers dans la barre du haut (« Tous les univers » dans le menu ☰ sur téléphone), et vous ramène sur la même page dans l'univers choisi. Un badge « Nouveau » signale ceux que vous n'avez pas encore ouverts.",
-        "en": "The drop-down gives way to a page showing every universe with its logo, its cast size and how far you got today. The universe button in the top bar opens it (\"All universes\" in the ☰ menu on phones), and it takes you to the same page in the universe you pick. A \"New\" badge marks the ones you haven't opened yet."
+        "fr": "La fiche de tous les personnages, qui s'ouvre une fois les énigmes Faciles du jour terminées, porte maintenant le nom qu'elle aurait dans son univers : la Vivre Card reste à One Piece, et l'on ouvre ailleurs le Pokédex, le Bingo Book (Naruto), le Pocket (Tower of God), le Manuel de l'aventurier (Genshin Impact), le Registre des pourfendeurs (Demon Slayer), le Registre des exorcistes (Jujutsu Kaisen) ou la Grande Bibliothèque spirituelle (Bleach). Rien d'autre ne change.",
+        "en": "The file on every character, which opens once the day's Easy puzzles are over, now goes by the name it would have in its universe: One Piece keeps the Vivre Card, and elsewhere you open the Pokédex, the Bingo Book (Naruto), the Pocket (Tower of God), the Adventurer Handbook (Genshin Impact), the Corps Register (Demon Slayer), the Sorcerer Registry (Jujutsu Kaisen) or the Great Spirit Library (Bleach). Nothing else changes."
+      }
+    },
+    {
+      "title": {
+        "fr": "Allumer le décor",
+        "en": "Light up the backdrop"
       },
-      "image": "/data/updates/2026-12-09/picker.webp"
+      "body": {
+        "fr": "Sur ordinateur, le dessin derrière la page s'illumine de temps en temps aux couleurs de l'univers. Appuyez sur N pour l'allumer quand vous voulez (sauf en écrivant dans un champ, et si votre système demande moins d'animations).",
+        "en": "On a computer, the drawing behind the page now and then lights up in the universe's colour. Press N to light it whenever you like (not while typing in a field, nor if your system asks for reduced motion)."
+      }
     }
   ],
   "characters": {
@@ -56,6 +61,16 @@
       "changed": []
     },
     "demonslayer": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "jujutsukaisen": {
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "bleach": {
       "added": [],
       "removed": [],
       "changed": []
