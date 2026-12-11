@@ -1198,10 +1198,24 @@ const NEON_LENGTH = 4_000;
 const between = ([low, high]: [number, number]) =>
   low + Math.random() * (high - low);
 
+/** The key that lights it on demand, between two pulses: N for neon. */
+const NEON_KEY = "n";
+
+/** Typing a name in the search box must not set the page alight. */
+function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable ||
+      ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
+  );
+}
+
 /**
  * Now and then the drawing behind the page lights up like a neon tube or a
  * lightsaber blade, in the universe's colour — rare enough to surprise, often
- * enough to be seen two or three times over a day's puzzles.
+ * enough to be seen two or three times over a day's puzzles. Pressing N lights
+ * it at once, on any screen with a keyboard; the next pulse then comes a full
+ * interval later.
  */
 function useNeonPulse(): boolean {
   const [lit, setLit] = React.useState(false);
@@ -1209,22 +1223,42 @@ function useNeonPulse(): boolean {
     const media = window.matchMedia?.(NEON_MEDIA);
     if (!media) return;
     let timer = 0;
+    let frame = 0;
+    const strike = () => {
+      setLit(true);
+      timer = window.setTimeout(() => {
+        setLit(false);
+        schedule(NEON_EVERY);
+      }, NEON_LENGTH);
+    };
     const schedule = (range: [number, number]) => {
       timer = window.setTimeout(() => {
         // Nobody to see it in a background tab: wait for the next one.
-        if (media.matches && !document.hidden) {
-          setLit(true);
-          timer = window.setTimeout(() => {
-            setLit(false);
-            schedule(NEON_EVERY);
-          }, NEON_LENGTH);
-        } else {
-          schedule(NEON_EVERY);
-        }
+        if (media.matches && !document.hidden) strike();
+        else schedule(NEON_EVERY);
       }, between(range));
     };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() !== NEON_KEY) return;
+      if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTyping(event.target)) return;
+      // Asked for, so the screen size does not matter; reduced motion still does.
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      // Already lit: put the tube out for a frame so the flicker strikes again.
+      setLit(false);
+      frame = window.requestAnimationFrame(() => {
+        frame = window.requestAnimationFrame(strike);
+      });
+    };
     schedule(NEON_FIRST);
-    return () => window.clearTimeout(timer);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
   return lit;
 }
